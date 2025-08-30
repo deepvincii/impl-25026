@@ -24,6 +24,8 @@ export function generateNamasteCodeSystem(dataRows) {
         concept: concepts,
     };
 
+    // console.log(JSON.stringify(codeSystem, null, 2));
+
     return codeSystem;
 }
 
