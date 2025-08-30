@@ -1,6 +1,11 @@
 const express = require("express");
+const csv = require("csv-parser");
+const path = require("path");
+const fs = require("fs");
 const app = express();
+
 const port = 3000;
+const results = [];
 
 app.use(express.json());
 
@@ -29,5 +34,14 @@ app.post("/fhir/bundle", (req, res) => {
 });
 
 app.listen(port, () => {
+    // this is where i ingest NAMASTE.csv
+    const filePath = path.join(__dirname, "/data/NAMASTE.csv");
+
+    fs.createReadStream(filePath)
+        .pipe(csv())
+        .on("data", (data) => results.push(data))
+        .on("end", () => {
+            console.log("Loaded Namaste.csv");
+        });
     console.log(`PS:25026 listening on port ${port}`);
 });
