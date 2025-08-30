@@ -24,6 +24,7 @@ app.get("/", (req, res) => {
     res.json({ status: 200 });
 });
 
+// search
 app.get("/fhir/ValueSet/$expansion", (req, res) => {
     const filterTerm = req.query.filter;
     res.json({
@@ -31,9 +32,11 @@ app.get("/fhir/ValueSet/$expansion", (req, res) => {
     });
 });
 
+// translate
 app.post("/fhir/ConceptMap/$translate", (req, res) => {
     res.json({ message: "FHIR resource response for translate" });
 });
+// ingest bundle
 
 app.post("/fhir/bundle", (req, res) => {
     res.json({ message: "Ingest Bundle, verify bearer to be real" });
