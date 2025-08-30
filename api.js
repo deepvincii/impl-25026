@@ -2,6 +2,12 @@ const express = require("express");
 const csv = require("csv-parser");
 const path = require("path");
 const fs = require("fs");
+const {
+    generateNamasteCodeSystem,
+    generateNamasteToIcdMap,
+} = require("./services/fhirGenerator");
+const { APP_CONFIG } = require("./config/config.js");
+
 const app = express();
 
 const port = 3000;
@@ -42,6 +48,10 @@ app.listen(port, () => {
         .on("data", (data) => results.push(data))
         .on("end", () => {
             console.log("Loaded Namaste.csv");
+
+            // this is where i generate resources CodeSystem, ConceptMap
+            NamasteCodeSystem = generateNamasteCodeSystem(results);
+            namasteToIcdMap = generateNamasteToIcdMap(results);
         });
     console.log(`PS:25026 listening on port ${port}`);
 });
