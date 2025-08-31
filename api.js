@@ -28,39 +28,7 @@ app.get("/", (req, res) => {
 });
 
 // search
-app.get("/fhir/ValueSet/$expansion", (req, res) => {
-    const filterTerm = req.query.filter;
-
-    //!todo
-    // ICD search over web
-
-    // namaste local search
-    const namasteResults = NamasteCodeSystem.concept
-        .filter((c) =>
-            c.display.toLowerCase().includes(filterTerm.toLowerCase())
-        )
-        .map((c) => ({
-            system: "namasteSystem.url",
-            code: c.code,
-            display: c.display,
-        }));
-
-    const valueSetExpansion = {
-        resourceType: "ValueSet",
-        id: "namaste-conditions",
-        version: APP_CONFIG.version,
-        title: APP_CONFIG.appName,
-        publisher: APP_CONFIG.publisher,
-        status: "active",
-        expansion: {
-            timestamp: new Date().toISOString(),
-            total: namasteResults.length,
-            contains: namasteResults,
-        },
-    };
-
-    res.json(valueSetExpansion);
-});
+app.get("/fhir/ValueSet/$expansion", expandValueSet);
 
 // translate
 app.post("/fhir/ConceptMap/$translate", (req, res) => {
@@ -129,7 +97,6 @@ app.post("/fhir/ConceptMap/$translate", (req, res) => {
 // });
 
 // ingest bundle
-
 app.post("/fhir/bundle", (req, res) => {
     res.json({ message: "Ingest Bundle, verify bearer to be real" });
 });
