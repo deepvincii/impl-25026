@@ -3,6 +3,7 @@ const axios = require("axios");
 async function searchICD(filterTerm) {
     let icdResults = [];
 
+    // using ipv4 instead of ipv6 due to DNS issues that doesn't resolves on college wifi
     const url = `https://130.14.65.58/api/icd11_codes/v3/search?terms=${encodeURIComponent(
         filterTerm
     )}&maxList=5`;
