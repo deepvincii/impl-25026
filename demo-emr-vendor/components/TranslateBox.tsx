@@ -1,14 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import NamasteI from "./icons/NamasteI";
 import IconI from "./icons/IcdI";
 import TranslateIcon from "./icons/translateIcon";
 import { useTranslation } from "@/app/context/TranslationContext";
+import CodeSearchDialog from "./CodeSearchDialog";
 import ValidationIcon from "./icons/ValidationIcon";
 
 export default function TranslateBox() {
-    const { sourceCode, translatedCode, loading } = useTranslation();
+    const { sourceCode, translatedCode, loading, translate } = useTranslation();
+    const [dialogOpen, setDialogOpen] = useState(false);
+    const [dialogSystem, setDialogSystem] = useState<'https://example.org/fhir/CodeSystem/namaste' | 'http://id.who.int/icd11/mms'>('https://example.org/fhir/CodeSystem/namaste');
 
     const isNamasteSource =
         sourceCode?.system === "https://example.org/fhir/CodeSystem/namaste";
@@ -55,7 +58,7 @@ export default function TranslateBox() {
                 </div>
             </div>
 
-            <div className="border-l-5 bg-[#eff6ff] p-5 mt-5 rounded-md border-[#60A5FA]">
+            <div className="border-l-5 bg-[#eff6ff] p-5 mt-5 rounded-md border-[#60A5FA] cursor-pointer" onClick={() => { setDialogSystem('https://example.org/fhir/CodeSystem/namaste'); setDialogOpen(true); }}>
                 <h1 className="flex items-center gap-3">
                     <NamasteI />
                     <div className="">
@@ -65,7 +68,7 @@ export default function TranslateBox() {
                         <p>
                             {namasteCode
                                 ? `${namasteCode.code} - ${namasteCode.display}`
-                                : ""}
+                                : "Click to search"}
                         </p>
                     </div>
                 </h1>
@@ -73,7 +76,7 @@ export default function TranslateBox() {
             <div className="bg-[#E5E7EB] p-2 rounded-full mx-auto mt-3 size-10 flex justify-center items-center">
                 <TranslateIcon />
             </div>
-            <div className="border-l-5 bg-[#faf5ff] p-5 mt-3 rounded-md border-[#C084FC]">
+            <div className="border-l-5 bg-[#faf5ff] p-5 mt-3 rounded-md border-[#C084FC] cursor-pointer" onClick={() => { setDialogSystem('http://id.who.int/icd11/mms'); setDialogOpen(true); }}>
                 <h1 className="flex items-center gap-3">
                     <IconI />
                     <div className="">
@@ -81,7 +84,7 @@ export default function TranslateBox() {
                         <p>
                             {icdCode
                                 ? `${icdCode.code} - ${icdCode.display}`
-                                : ""}
+                                : "Click to search"}
                         </p>
                     </div>
                 </h1>
@@ -101,6 +104,12 @@ export default function TranslateBox() {
                     </h1>
                 </div>
             )}
+            <CodeSearchDialog
+                open={dialogOpen}
+                onOpenChange={setDialogOpen}
+                onSelect={translate}
+                system={dialogSystem}
+            />
         </div>
     );
 }
