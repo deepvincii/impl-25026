@@ -12,7 +12,6 @@ export default function BrandIcon(props: Props) {
             viewBox="0 0 16 24"
             {...props}
         >
-            <path stroke="#E5E7EB" d="M16 24H0V0h16z"></path>
             <g clipPath="url(#clip0_2_492)">
                 <path
                     fill="#9CA3AF"
