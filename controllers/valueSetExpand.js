@@ -11,7 +11,7 @@ async function expandValueSet(req, res) {
         searchNAMASTE(query),
     ]);
 
-    const combinedResults = [...icdResults, ...namasteResults];
+    const combinedResults = [...namasteResults, ...icdResults];
 
     const valueSetExpansion = {
         resourceType: "ValueSet",
