@@ -1,0 +1,106 @@
+"use client";
+
+import React from "react";
+import NamasteI from "./icons/NamasteI";
+import IconI from "./icons/IcdI";
+import TranslateIcon from "./icons/translateIcon";
+import { useTranslation } from "@/app/context/TranslationContext";
+import ValidationIcon from "./icons/ValidationIcon";
+
+export default function TranslateBox() {
+    const { sourceCode, translatedCode, loading } = useTranslation();
+
+    const isNamasteSource =
+        sourceCode?.system === "https://example.org/fhir/CodeSystem/namaste";
+
+    const namasteCode = isNamasteSource ? sourceCode : translatedCode;
+    const icdCode = isNamasteSource ? translatedCode : sourceCode;
+
+    return (
+        <div className="border-2 rounded-lg w-full p-5">
+            <div className="flex justify-between ">
+                <h1 className="font-bold text-2xl">Translate Mapping</h1>
+
+                {/* Right side */}
+                <div className="flex space-x-4">
+                    <div className="text-sm bg-[#3B82F6] text-white flex justify-center items-center py-1 px-2 rounded-sm font-semibold">
+                        {loading ? (
+                            <>
+                                <svg
+                                    className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <circle
+                                        className="opacity-25"
+                                        cx="12"
+                                        cy="12"
+                                        r="10"
+                                        stroke="currentColor"
+                                        strokeWidth="4"
+                                    ></circle>
+                                    <path
+                                        className="opacity-75"
+                                        fill="currentColor"
+                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                    ></path>
+                                </svg>
+                                $translate
+                            </>
+                        ) : (
+                            "$translate"
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            <div className="border-l-5 bg-[#eff6ff] p-5 mt-5 rounded-md border-[#60A5FA]">
+                <h1 className="flex items-center gap-3">
+                    <NamasteI />
+                    <div className="">
+                        <h1 className="font-bold text-[#1D4ED8] ">
+                            Namaste Code
+                        </h1>
+                        <p>
+                            {namasteCode
+                                ? `${namasteCode.code} - ${namasteCode.display}`
+                                : ""}
+                        </p>
+                    </div>
+                </h1>
+            </div>
+            <div className="bg-[#E5E7EB] p-2 rounded-full mx-auto mt-3 size-10 flex justify-center items-center">
+                <TranslateIcon />
+            </div>
+            <div className="border-l-5 bg-[#faf5ff] p-5 mt-3 rounded-md border-[#C084FC]">
+                <h1 className="flex items-center gap-3">
+                    <IconI />
+                    <div className="">
+                        <h1 className="font-bold text-[#6B21A8]">ICD Code</h1>
+                        <p>
+                            {icdCode
+                                ? `${icdCode.code} - ${icdCode.display}`
+                                : ""}
+                        </p>
+                    </div>
+                </h1>
+            </div>
+            {translatedCode && (
+                <div className="border-1 border-[#8aebaf] bg-[#effbf4] p-5 mt-5 rounded-md ">
+                    <h1 className="flex items-center gap-3">
+                        <ValidationIcon />
+                        <div className="">
+                            <h1 className="font-bold text-[#166534]">
+                                Validation Status
+                            </h1>
+                        </div>
+                        <p className="text-sm">
+                            Dual coding compliant with India EHR Standards 2016
+                        </p>
+                    </h1>
+                </div>
+            )}
+        </div>
+    );
+}
