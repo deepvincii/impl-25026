@@ -8,12 +8,28 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-let NamasteCodeSystem, namasteToIcdMap;
 const port = 3001;
-const results = [];
+let auditEvents = [];
 
 app.use((req, res, next) => {
-    console.log(`${req.method} ${req.url}`);
+    const auditEntry = {
+        timestamp: new Date().toISOString(),
+        method: req.method,
+        path: req.url,
+        clientIP: req.ip,
+        user: req.headers["x-abha-id"] || "unknown",
+        purposeOfUse: req.headers["x-purpose-of-use"] || "unknown",
+        status: null, // will be updated after response
+    };
+
+    // hook into res.send to capture status
+    const originalSend = res.send;
+    res.send = function (body) {
+        console.log(auditEntry);
+        auditEntry.status = res.statusCode;
+        auditEvents.push(auditEntry);
+        originalSend.call(this, body);
+    };
     next();
 });
 
