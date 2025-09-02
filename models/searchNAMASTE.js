@@ -28,7 +28,7 @@ async function searchNAMASTE(filterTerm) {
                             .includes(filterTerm.toLowerCase())
                     )
                     .map((c) => ({
-                        system: "namasteSystem.url",
+                        system: NamasteCodeSystem.url,
                         code: c.code,
                         display: c.display,
                     }));
