@@ -1,18 +1,12 @@
 const express = require("express");
-const csv = require("csv-parser");
-const path = require("path");
-const fs = require("fs");
-const axios = require("axios");
-const {
-    generateNamasteCodeSystem,
-    generateNamasteToIcdMap,
-} = require("./services/fhirGenerator");
-const { APP_CONFIG } = require("./config/config.js");
+const cors = require("cors");
 
 const { expandValueSet } = require("./controllers/valueSetExpand.js");
+const { translateConcept } = require("./controllers/conceptMapTranslate.js");
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 let NamasteCodeSystem, namasteToIcdMap;
 const port = 3001;
