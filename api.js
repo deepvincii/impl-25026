@@ -49,7 +49,41 @@ app.post("/fhir/ai-search", aiSearch);
 
 // ingest bundle
 app.post("/fhir/bundle", (req, res) => {
-    res.json({ message: "Ingest Bundle, verify bearer to be real" });
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res
+            .status(401)
+            .json({ message: "Unauthorized: Bearer token missing" });
+    }
+
+    const token = authHeader.split(" ")[1];
+    if (token === "demo-oauth-token") {
+        // Placeholder for FHIR validation
+        const bundle = req.body;
+        if (!bundle) {
+            return res
+                .status(400)
+                .json({ message: "Bad Request: Bundle is missing" });
+        }
+
+        if (bundle.resourceType === "Bundle" && Array.isArray(bundle.entry)) {
+            return res
+                .status(200)
+                .json({
+                    message: "Bundle validated and bearer token is valid.",
+                });
+        } else {
+            return res
+                .status(400)
+                .json({
+                    message: "Bad Request: Invalid FHIR Bundle structure.",
+                });
+        }
+    } else {
+        return res
+            .status(403)
+            .json({ message: "Forbidden: Invalid bearer token" });
+    }
 });
 
 app.listen(port, () => {

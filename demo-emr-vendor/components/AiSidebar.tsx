@@ -56,7 +56,13 @@ export default function AiSidebar() {
                 </h2>
             </div>
             <ScrollArea className="flex-1 p-4">
-                <div className="space-y-4">
+                <div className="space-y-4 flex-1 flex flex-col text-center">
+                    {messages.length === 0 && (
+                        <div className="w-full bg-blue-200 p-4 rounded">
+                            Your personal AI Natural Language to ICD-11 and
+                            Namaste codes Processor built in.
+                        </div>
+                    )}
                     {messages.map((msg, index) => (
                         <div
                             key={index}
@@ -64,11 +70,6 @@ export default function AiSidebar() {
                                 msg.role === "user" ? "justify-end" : ""
                             }`}
                         >
-                            {/* {msg.role === 'ai' && (
-                                <Avatar className="w-8 h-8">
-                                    <AvatarFallback>AI</AvatarFallback>
-                                </Avatar>
-                            )} */}
                             <div
                                 className={`rounded-lg p-2 max-w-xs break-words ${
                                     msg.role === "user"
@@ -78,11 +79,6 @@ export default function AiSidebar() {
                             >
                                 {msg.content}
                             </div>
-                            {/* {msg.role === 'user' && (
-                                <Avatar className="w-8 h-8">
-                                    <AvatarFallback>U</AvatarFallback>
-                                </Avatar>
-                            )} */}
                         </div>
                     ))}
                 </div>

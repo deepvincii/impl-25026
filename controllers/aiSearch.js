@@ -15,6 +15,10 @@ async function aiSearch(req, res) {
         const results = await aiService.search(message, topK || 3);
 
         console.log(results);
+
+        // Introduce 400ms delay
+        await new Promise((resolve) => setTimeout(resolve, 400));
+
         return res.status(200).json({
             success: true,
             results: JSON.stringify(results),
