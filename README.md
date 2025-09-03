@@ -6,6 +6,7 @@
 
 -   🎥 [Live Demo](https://impl-25026.vercel.app/)
 -   📄 [API Documentation](#api-documentation)
+-   🎬 [Presentation](https://www.canva.com/design/DAGxzVkgiCU/gCqOwWH1OV-tRlm-_iWbNQ/view?utm_content=DAGxzVkgiCU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h06e2b66f62)
 -   🎨 [Figma Design File](https://www.figma.com/design/NkpGITVFV4lRW93wzSWHNa/Untitled?node-id=0-1&t=oFLQLRql8wee3yCY-1)
 
 ---
