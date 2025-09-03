@@ -3,6 +3,7 @@ const cors = require("cors");
 
 const { expandValueSet } = require("./controllers/valueSetExpand.js");
 const { translateConcept } = require("./controllers/conceptMapTranslate.js");
+const { aiSearch } = require("./controllers/aiSearch.js");
 
 const app = express();
 app.use(express.json());
@@ -42,6 +43,9 @@ app.get("/fhir/ValueSet/$expansion", expandValueSet);
 
 // translate
 app.post("/fhir/ConceptMap/$translate", translateConcept);
+
+// ai search
+app.post("/fhir/ai-search", aiSearch);
 
 // ingest bundle
 app.post("/fhir/bundle", (req, res) => {
