@@ -3,7 +3,7 @@ import React from "react";
 import SearchBar from "@/components/SearchBar";
 export default function SearchBox() {
     return (
-        <div className="max-w-screen-xl flex flex-col p-4 mx-auto border-2 rounded-lg">
+        <div className="flex flex-col p-4 m-8 mb-0 border-2 rounded-lg">
             {/* Left side */}
             <div className="flex justify-between ">
                 <h1 className="font-bold text-2xl">
