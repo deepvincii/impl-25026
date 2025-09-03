@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./custom.css";
 import { TranslationProvider } from "./context/TranslationContext";
+import { ProblemListProvider } from "./context/ProblemListContext";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -29,7 +30,9 @@ export default function RootLayout({
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased}`}
             >
-                <TranslationProvider>{children}</TranslationProvider>
+                <ProblemListProvider>
+                    <TranslationProvider>{children}</TranslationProvider>
+                </ProblemListProvider>
             </body>
         </html>
     );
