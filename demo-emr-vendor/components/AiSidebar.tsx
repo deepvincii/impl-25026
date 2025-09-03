@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function AiSidebar() {
+    const [loading, setLoading] = useState<Boolean>(false);
     const [messages, setMessages] = useState<
         { role: "user" | "ai"; content: string }[]
     >([]);
@@ -19,25 +20,32 @@ export default function AiSidebar() {
             ...messages,
             { role: "user" as const, content: input },
         ];
+        setLoading(true);
         setMessages(newMessages);
         setInput("");
 
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/fhir/ai-search`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ message: input }),
-            });
+            const res = await fetch(
+                `${process.env.NEXT_PUBLIC_API_URL}/fhir/ai-search`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ message: input }),
+                }
+            );
             const data = await res.json();
 
+            setLoading(false);
             setMessages([
                 ...newMessages,
                 { role: "ai" as const, content: data.results },
             ]);
         } catch (err) {
             console.error("AI search failed", err);
+
+            setLoading(false);
             setMessages([
                 ...newMessages,
                 {
@@ -49,13 +57,13 @@ export default function AiSidebar() {
     };
 
     return (
-        <div className="w-90 bg-white border-l border-gray-200 flex flex-col h-screen">
+        <div className="w-90 relative bg-white border-l border-gray-200 flex flex-col h-screen">
             <div className="p-4 border-b">
                 <h2 className="text-lg font-semibold">
                     NamasteSetu ai (v1.0.0)
                 </h2>
             </div>
-            <ScrollArea className="flex-1 p-4">
+            <ScrollArea className="flex-1 p-4 pb-0">
                 <div className="space-y-4 flex-1 flex flex-col text-center">
                     {messages.length === 0 && (
                         <div className="w-full bg-blue-200 p-4 rounded">
@@ -81,7 +89,57 @@ export default function AiSidebar() {
                             </div>
                         </div>
                     ))}
-                </div>
+                </div>{" "}
+                {loading ? (
+                    <div className="bg-blue-400 bottom-0 left-0 right-0 absolute text-white rounded-tl-md rounded-tr-md flex items-center gap-2 text-center px-2">
+                        Processing user Request{" "}
+                        <svg
+                            className="size-4 fill-white"
+                            width="24"
+                            height="24"
+                            stroke="#fff"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <g>
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="9.5"
+                                    fill="none"
+                                    strokeWidth="3"
+                                    strokeLinecap="round"
+                                >
+                                    <animate
+                                        attributeName="stroke-dasharray"
+                                        dur="1.5s"
+                                        calcMode="spline"
+                                        values="0 150;42 150;42 150;42 150"
+                                        keyTimes="0;0.475;0.95;1"
+                                        keySplines="0.42,0,0.58,1;0.42,0,0.58,1;0.42,0,0.58,1"
+                                        repeatCount="indefinite"
+                                    />
+                                    <animate
+                                        attributeName="stroke-dashoffset"
+                                        dur="1.5s"
+                                        calcMode="spline"
+                                        values="0;-16;-59;-59"
+                                        keyTimes="0;0.475;0.95;1"
+                                        keySplines="0.42,0,0.58,1;0.42,0,0.58,1;0.42,0,0.58,1"
+                                        repeatCount="indefinite"
+                                    />
+                                </circle>
+                                <animateTransform
+                                    attributeName="transform"
+                                    type="rotate"
+                                    dur="2s"
+                                    values="0 12 12;360 12 12"
+                                    repeatCount="indefinite"
+                                />
+                            </g>
+                        </svg>
+                    </div>
+                ) : null}
             </ScrollArea>
             <div className="p-4 border-t">
                 <div className="flex gap-2">

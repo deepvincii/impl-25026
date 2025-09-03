@@ -21,6 +21,9 @@ export default function SearchBox() {
                 </div>
             </div>
             <SearchBar />
+            <p className="text-sm text-[#009362] p-1">
+                <span className="font-bold">Guide:</span> type Amavata
+            </p>
         </div>
     );
 }
