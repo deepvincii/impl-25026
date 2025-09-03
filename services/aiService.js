@@ -1,0 +1,97 @@
+const { pipeline } = require("@xenova/transformers");
+const fs = require("fs");
+const { parse } = require("csv-parse/sync");
+
+function cosineSimilarity(v1, v2) {
+    let dotProduct = 0;
+    let v1Magnitude = 0;
+    let v2Magnitude = 0;
+
+    for (let i = 0; i < v1.length; i++) {
+        dotProduct += v1[i] * v2[i];
+        v1Magnitude += v1[i] * v1[i];
+        v2Magnitude += v2[i] * v2[i];
+    }
+
+    v1Magnitude = Math.sqrt(v1Magnitude);
+    v2Magnitude = Math.sqrt(v2Magnitude);
+
+    if (v1Magnitude === 0 || v2Magnitude === 0) {
+        return 0;
+    }
+
+    return dotProduct / (v1Magnitude * v2Magnitude);
+}
+
+class AISearchService {
+    static instance = null;
+    model = null;
+    database = [];
+
+    static async getInstance() {
+        if (this.instance === null) {
+            this.instance = new AISearchService();
+            await this.instance.initialize();
+        }
+        return this.instance;
+    }
+
+    async initialize() {
+        console.log("Initializing AI Service: Loading embedding model...");
+
+        this.model = await pipeline(
+            "feature-extraction",
+            "Xenova/all-MiniLM-L6-v2"
+        );
+
+        console.log("Model loaded. Processing and embedding NAMASTE data...");
+        const csvData = fs.readFileSync("./data/NAMASTE.csv", "utf8");
+        const records = parse(csvData, {
+            columns: true,
+            skip_empty_lines: true,
+            relax_column_count: true,
+        });
+
+        for (const record of records) {
+            const textToEmbed = `${record.DisplayName}. ${record.Definition}`;
+            const embedding = await this.model(textToEmbed, {
+                pooling: "mean",
+                normalize: true,
+            });
+
+            this.database.push({
+                ...record,
+                embedding: Array.from(embedding.data), // yaha store vecs
+            });
+        }
+        console.log(
+            `AI Service ready. ${this.database.length} records embedded.`
+        );
+    }
+
+    async search(query, topK = 2) {
+        if (!this.model) {
+            throw new Error("AI Service not initialized!");
+        }
+
+        const queryEmbedding = await this.model(query, {
+            pooling: "mean",
+            normalize: true,
+        });
+        const queryVector = Array.from(queryEmbedding.data);
+
+        const results = this.database.map((record) => {
+            const confidence = cosineSimilarity(queryVector, record.embedding);
+            const { embedding, ...rest } = record; // exclude embedding
+            return {
+                confidence,
+                ...rest,
+            };
+        });
+
+        results.sort((a, b) => b.confidence - a.confidence);
+        return results.slice(0, topK);
+    }
+}
+
+module.exports = { AISearchService };
