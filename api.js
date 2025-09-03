@@ -9,7 +9,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-const port = 3001;
+const port = process.env.PORT || 3000;
 let auditEvents = [];
 
 app.use((req, res, next) => {
@@ -67,17 +67,13 @@ app.post("/fhir/bundle", (req, res) => {
         }
 
         if (bundle.resourceType === "Bundle" && Array.isArray(bundle.entry)) {
-            return res
-                .status(200)
-                .json({
-                    message: "Bundle validated and bearer token is valid.",
-                });
+            return res.status(200).json({
+                message: "Bundle validated and bearer token is valid.",
+            });
         } else {
-            return res
-                .status(400)
-                .json({
-                    message: "Bad Request: Invalid FHIR Bundle structure.",
-                });
+            return res.status(400).json({
+                message: "Bad Request: Invalid FHIR Bundle structure.",
+            });
         }
     } else {
         return res
