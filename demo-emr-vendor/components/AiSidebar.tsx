@@ -23,7 +23,7 @@ export default function AiSidebar() {
         setInput("");
 
         try {
-            const res = await fetch("http://localhost:3001/fhir/ai-search", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/fhir/ai-search`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

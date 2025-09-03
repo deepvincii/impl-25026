@@ -13,7 +13,7 @@ export default function Nav() {
         <nav className="bg-white border-gray-500 dark:bg-gray-900">
             <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
                 <a
-                    href="https://localhost:3000/"
+                    href={process.env.NEXT_PUBLIC_API_URL}
                     className="flex items-center space-x-3 rtl:space-x-reverse"
                 >
                     <BrandIcon />

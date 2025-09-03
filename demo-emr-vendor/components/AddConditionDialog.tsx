@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import {
     CommandDialog,
     CommandInput,
@@ -8,10 +8,10 @@ import {
     CommandEmpty,
     CommandGroup,
     CommandItem,
-} from '@/components/ui/command';
-import { DialogTitle } from '@/components/ui/dialog';
-import { VisuallyHidden } from '@/components/ui/visually-hidden';
-import { useProblemList } from '@/app/context/ProblemListContext';
+} from "@/components/ui/command";
+import { DialogTitle } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@/components/ui/visually-hidden";
+import { useProblemList } from "@/app/context/ProblemListContext";
 
 interface Code {
     code: string;
@@ -30,8 +30,11 @@ interface AddConditionDialogProps {
     onOpenChange: (open: boolean) => void;
 }
 
-export default function AddConditionDialog({ open, onOpenChange }: AddConditionDialogProps) {
-    const [query, setQuery] = useState('');
+export default function AddConditionDialog({
+    open,
+    onOpenChange,
+}: AddConditionDialogProps) {
+    const [query, setQuery] = useState("");
     const [results, setResults] = useState<ValueSetExpansion | null>(null);
     const [loading, setLoading] = useState(false);
     const { addCondition } = useProblemList();
@@ -46,14 +49,16 @@ export default function AddConditionDialog({ open, onOpenChange }: AddConditionD
             setLoading(true);
             try {
                 const res = await fetch(
-                    `http://localhost:3001/fhir/valueset/$expansion?filter=${encodeURIComponent(
+                    `${
+                        process.env.NEXT_PUBLIC_API_URL
+                    }/fhir/valueset/$expansion?filter=${encodeURIComponent(
                         query
                     )}`
                 );
                 const data = await res.json();
                 setResults(data);
             } catch (err) {
-                console.error('Search failed', err);
+                console.error("Search failed", err);
                 setResults(null);
             } finally {
                 setLoading(false);

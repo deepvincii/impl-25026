@@ -88,7 +88,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
         };
 
         try {
-            await fetch("http://localhost:3001/fhir/bundle", {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL}/fhir/bundle`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

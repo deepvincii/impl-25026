@@ -34,7 +34,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
     const target = isNamaste ? 'http://hl7.org/fhir/sid/icd-11' : 'http://namaste-health.org/fhir/ValueSet/NAMASTE';
 
     try {
-      const res = await fetch('http://localhost:3001/fhir/ConceptMap/$translate', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/fhir/ConceptMap/$translate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

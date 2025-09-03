@@ -31,7 +31,9 @@ export default function SearchBar() {
             setLoading(true);
             try {
                 const res = await fetch(
-                    `http://localhost:3001/fhir/valueset/$expansion?filter=${encodeURIComponent(
+                    `${
+                        process.env.NEXT_PUBLIC_API_URL
+                    }/fhir/valueset/$expansion?filter=${encodeURIComponent(
                         query
                     )}`
                 );
