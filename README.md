@@ -1,13 +1,25 @@
-# Running the Project on Windows / Linux
+# 🚀 [**Live Demo – Click Here**](https://impl-25026.vercel.app/)
 
-> **Prerequisites**:
+---
+
+## 🔗 Quick Links
+
+-   🎥 [Live Demo](https://impl-25026.vercel.app/)
+-   📄 [API Documentation](#api-documentation)
+-   🎨 [Figma Design File](https://www.figma.com/design/NkpGITVFV4lRW93wzSWHNa/Untitled?node-id=0-1&t=oFLQLRql8wee3yCY-1)
+
+---
+
+## 🖥️ Running the Project (Windows / Linux)
+
+> **Prerequisites**
 >
 > -   Node.js **v22+**
 > -   npm **or** pnpm installed
 
 ---
 
-## 1. Start the Microservice (Port 3001)
+### 1. Start the Microservice (Port 3001)
 
 From the **root project folder**:
 
@@ -21,7 +33,7 @@ npm run start   # or pnpm start
 
 ---
 
-## 2. Start the Demo EMR Server
+### 2. Start the Demo EMR Server
 
 Open a **new terminal** and navigate into the demo server folder:
 
@@ -43,7 +55,7 @@ npm run build && npm run start   # or pnpm build && pnpm start
 
 ---
 
-## 3. Access the Application
+### 3. Access the Application
 
 Open your browser and visit:
 
@@ -52,23 +64,20 @@ http://localhost:3000
 ```
 
 (or the port that Next.js chooses for the Demo EMR).
-Got it. You’ve got a **third endpoint** here for ingesting bundles. I’ll fold it into the API doc so everything sits together neatly.
-
-Here’s the updated, polished version of the API documentation:
 
 ---
 
-# API Documentation
+## 📄 API Documentation
 
-## 1. Search Endpoint
+### 1. Search Endpoint
 
-### Search NAMASTE Term
+#### Search NAMASTE Term
 
 ```sh
 curl http://localhost:3001/fhir/valueset/\$expansion?filter=Gal
 ```
 
-### Search ICD-11 Term
+#### Search ICD-11 Term
 
 ```sh
 curl http://localhost:3001/fhir/valueset/\$expansion?filter=diebetes
@@ -76,9 +85,9 @@ curl http://localhost:3001/fhir/valueset/\$expansion?filter=diebetes
 
 ---
 
-## 2. Translate Endpoint
+### 2. Translate Endpoint
 
-### Translate NAMASTE → ICD-11
+#### NAMASTE → ICD-11
 
 ```sh
 curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
@@ -90,7 +99,7 @@ curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
 }'
 ```
 
-### Translate ICD-11 → NAMASTE
+#### ICD-11 → NAMASTE
 
 ```sh
 curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
@@ -102,7 +111,7 @@ curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
 }'
 ```
 
-### Translate a Non-Existent Code
+#### Translate a Non-Existent Code
 
 ```sh
 curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
@@ -116,9 +125,9 @@ curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
 
 ---
 
-## 3. Bundle Ingestion Endpoint
+### 3. Bundle Ingestion Endpoint
 
-### Ingest a FHIR Bundle (with Bearer token)
+#### Ingest a FHIR Bundle (with Bearer token)
 
 ```sh
 curl -X POST http://localhost:3001/fhir/bundle \
@@ -132,10 +141,10 @@ curl -X POST http://localhost:3001/fhir/bundle \
 
 -   Requires `Authorization: Bearer demo-oauth-token`
 -   Validates that the request body is a proper FHIR `Bundle`
--   Responds with `200` if the structure is valid, otherwise `400`
+-   Responds with `200` if valid, otherwise `400`
 
 ---
 
-## References
+## 🎨 Design Reference
 
-[Figma Design File](https://www.figma.com/design/NkpGITVFV4lRW93wzSWHNa/Untitled?node-id=0-1&t=oFLQLRql8wee3yCY-1)
+[Figma File](https://www.figma.com/design/NkpGITVFV4lRW93wzSWHNa/Untitled?node-id=0-1&t=oFLQLRql8wee3yCY-1)
