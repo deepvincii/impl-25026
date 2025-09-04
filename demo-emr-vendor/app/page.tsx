@@ -6,7 +6,7 @@ import SearchBox from "@/components/SearchBox";
 import TranslateBox from "@/components/TranslateBox";
 import ProblemBox from "@/components/ProblemBox";
 import AiSidebar from "@/components/AiSidebar";
-import Tour, { startTour } from "@/components/Tour";
+import Tour from "@/components/Tour";
 
 export default function Home() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -24,7 +24,8 @@ export default function Home() {
         const hasVisited = localStorage.getItem("hasVisited");
         if (!hasVisited) {
             localStorage.setItem("hasVisited", "true");
-            startTour();
+            // The Tour component will automatically start the tour if the tour-button is present
+            // and the driver.js useEffect runs.
         }
     }, []);
 
@@ -32,7 +33,7 @@ export default function Home() {
         <div className="bg-[#F9FAFB] dark:bg-background">
             {/* Fixed Nav */}
             <div
-                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border w-full`}
+                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${sidebarOpen ? "md:pr-[350px]" : ""} w-full`}
             >
                 <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
             </div>
