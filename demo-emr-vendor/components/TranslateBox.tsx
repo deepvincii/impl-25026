@@ -21,11 +21,11 @@ export default function TranslateBox() {
 
     return (
         <div className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
-            <div className="flex justify-between ">
-                <h1 className="font-bold text-2xl dark:text-card-foreground">Translate Mapping</h1>
+            <div className="flex flex-col md:flex-row justify-between ">
+                <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">Translate Mapping</h1>
 
                 {/* Right side */}
-                <div className="flex space-x-4">
+                <div className="flex space-x-4 mt-4 md:mt-0">
                     <div className="text-sm bg-[#3B82F6] text-white flex justify-center items-center py-1 px-2 rounded-sm font-semibold">
                         {loading ? (
                             <>
@@ -65,7 +65,7 @@ export default function TranslateBox() {
                         <h1 className="font-bold text-[#1D4ED8] ">
                             Namaste Code
                         </h1>
-                        <p>
+                        <p className="text-sm md:text-base">
                             {namasteCode
                                 ? `${namasteCode.code} - ${namasteCode.display}`
                                 : "Click to search"}
@@ -81,7 +81,7 @@ export default function TranslateBox() {
                     <IconI />
                     <div className="">
                         <h1 className="font-bold text-[#6B21A8]">ICD Code</h1>
-                        <p>
+                        <p className="text-sm md:text-base">
                             {icdCode
                                 ? `${icdCode.code} - ${icdCode.display}`
                                 : "Click to search"}
@@ -98,7 +98,7 @@ export default function TranslateBox() {
                                 Validation Status
                             </h1>
                         </div>
-                        <p className="text-sm">
+                        <p className="text-xs md:text-sm">
                             Dual coding compliant with India EHR Standards 2016
                         </p>
                     </h1>

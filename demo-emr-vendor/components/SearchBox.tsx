@@ -5,13 +5,13 @@ export default function SearchBox() {
     return (
         <div className="flex flex-col p-4 border-2 rounded-lg dark:bg-card dark:border-border">
             {/* Left side */}
-            <div className="flex justify-between ">
-                <h1 className="font-bold text-2xl dark:text-card-foreground">
+            <div className="flex flex-col md:flex-row justify-between ">
+                <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">
                     Diagnosis Search & Mapping
                 </h1>
 
                 {/* Right side */}
-                <div className="flex space-x-4">
+                <div className="flex space-x-4 mt-4 md:mt-0">
                     <div className="text-sm bg-[#DBEAFE] text-[#1E40AF] py-1 px-2 rounded-sm font-semibold flex justify-center items-center dark:bg-primary dark:text-primary-foreground">
                         NAMASTE
                     </div>

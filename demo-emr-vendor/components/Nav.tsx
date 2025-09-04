@@ -8,8 +8,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 // import { AvatarFallback, AvatarImage } from "@/components/u";
 
 // Optional: Define props interface if you plan to add props later
+interface NavProps {
+    toggleSidebar: () => void;
+}
 
-export default function Nav() {
+export default function Nav({ toggleSidebar }: NavProps) {
     const [mounted, setMounted] = useState(false);
     const { theme, setTheme } = useTheme();
 
@@ -31,30 +34,6 @@ export default function Nav() {
                         </span>
                     </span>
                 </a>
-                <button
-                    data-collapse-toggle="navbar-default"
-                    type="button"
-                    className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-muted-foreground dark:hover:bg-accent dark:focus:ring-ring"
-                    aria-controls="navbar-default"
-                    aria-expanded="false"
-                >
-                    <span className="sr-only">Open main menu</span>
-                    <svg
-                        className="w-5 h-5"
-                        aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 17 14"
-                    >
-                        <path
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M1 1h15M1 7h15M1 13h15"
-                        />
-                    </svg>
-                </button>
                 <div
                     className="hidden w-full md:block md:w-auto"
                     id="navbar-default"
@@ -141,6 +120,14 @@ export default function Nav() {
                                     <AvatarFallback>Doc</AvatarFallback>
                                 </Avatar>
                             </a>
+                        </li>
+                        <li>
+                            <button
+                                onClick={toggleSidebar}
+                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent"
+                            >
+                                <img src="/ai-icon.png" alt="AI Icon" className="h-8 w-8" />
+                            </button>
                         </li>
                     </ul>
                 </div>

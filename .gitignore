@@ -1,1 +1,6 @@
+.next
 node_modules
+.env.local
+
+# audit log
+audit.log

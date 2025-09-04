@@ -67,7 +67,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
         <>
             <Button
                 onClick={() => setOpen(!open)}
-                className="fixed top-4 right-4 z-50"
+                className="fixed top-4 right-4 z-50 md:hidden"
                 variant="outline"
             >
                 {open ? "Close AI" : "Open AI"}

@@ -91,13 +91,13 @@ export default function ProblemBox() {
     return (
         <div className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
             <Toaster richColors position="bottom-right" />
-            <div className="flex justify-between ">
-                <h1 className="font-bold text-2xl dark:text-card-foreground">
+            <div className="flex flex-col md:flex-row justify-between ">
+                <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">
                     Problem List
                 </h1>
 
                 {/* Right side */}
-                <div className="flex space-x-4">
+                <div className="flex space-x-4 mt-4 md:mt-0">
                     <button
                         onClick={() => setDialogOpen(true)}
                         className="text-sm bg-[#F1F5F9] text-[#475569] flex justify-center items-center py-1 px-2 rounded-sm font-semibold dark:bg-secondary dark:text-secondary-foreground dark:hover:bg-secondary/80"
@@ -162,10 +162,10 @@ export default function ProblemBox() {
                                 key={i}
                                 className="border flex justify-start items-center rounded-md p-3 bg-gray-50 text-sm text-gray-800 dark:bg-muted dark:border-border dark:text-muted-foreground"
                             >
-                                <h1 className="font-normal text-xl">
+                                <h1 className="font-normal text-lg md:text-xl">
                                     {condition.display}
                                 </h1>
-                                <kbd className="ml-auto mr-0 bg-muted text-dark-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-normal opacity-100 select-none dark:bg-muted dark:text-muted-foreground">
+                                <kbd className="ml-auto mr-0 bg-muted text-dark-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[8px] md:text-[10px] font-normal opacity-100 select-none dark:bg-muted dark:text-muted-foreground">
                                     {condition.system ==
                                     "https://example.org/fhir/CodeSystem/namaste"
                                         ? "Namaste"
