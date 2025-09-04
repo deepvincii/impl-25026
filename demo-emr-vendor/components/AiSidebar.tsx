@@ -161,7 +161,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                                           item: any,
                                                                           i: number
                                                                       ) => (
-                                                                          <Popover>
+                                                                          <Popover key={i}>
                                                                               <PopoverTrigger
                                                                                   asChild
                                                                               >
