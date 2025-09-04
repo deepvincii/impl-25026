@@ -4,13 +4,15 @@ const cors = require("cors");
 const { expandValueSet } = require("./controllers/valueSetExpand.js");
 const { translateConcept } = require("./controllers/conceptMapTranslate.js");
 const { aiSearch } = require("./controllers/aiSearch.js");
+const fhirBundleUpload = require("./controllers/fhirBundleUpload.js");
+const authMiddleware = require("./middleware/authMiddleware.js");
+const { writeAuditLog } = require("./utils/auditLogger.js");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 const port = process.env.PORT || 3001;
-let auditEvents = [];
 
 app.use((req, res, next) => {
     const auditEntry = {
@@ -26,9 +28,8 @@ app.use((req, res, next) => {
     // hook into res.send to capture status
     const originalSend = res.send;
     res.send = function (body) {
-        console.log(auditEntry);
         auditEntry.status = res.statusCode;
-        auditEvents.push(auditEntry);
+        writeAuditLog(auditEntry);
         originalSend.call(this, body);
     };
     next();
@@ -48,38 +49,19 @@ app.post("/fhir/ConceptMap/$translate", translateConcept);
 app.post("/fhir/ai-search", aiSearch);
 
 // ingest bundle
-app.post("/fhir/bundle", (req, res) => {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        return res
-            .status(401)
-            .json({ message: "Unauthorized: Bearer token missing" });
-    }
+app.post("/fhir/bundle", authMiddleware, fhirBundleUpload);
 
-    const token = authHeader.split(" ")[1];
-    if (token === "demo-oauth-token") {
-        // Placeholder for FHIR validation
-        const bundle = req.body;
-        if (!bundle) {
-            return res
-                .status(400)
-                .json({ message: "Bad Request: Bundle is missing" });
+app.get("/audit-log", (req, res) => {
+    const fs = require("fs");
+    fs.readFile("audit.log", "utf8", (err, data) => {
+        if (err) {
+            console.error(err);
+            res.status(500).send("Error reading audit log");
+            return;
         }
-
-        if (bundle.resourceType === "Bundle" && Array.isArray(bundle.entry)) {
-            return res.status(200).json({
-                message: "Bundle validated and bearer token is valid.",
-            });
-        } else {
-            return res.status(400).json({
-                message: "Bad Request: Invalid FHIR Bundle structure.",
-            });
-        }
-    } else {
-        return res
-            .status(403)
-            .json({ message: "Forbidden: Invalid bearer token" });
-    }
+        res.set("Content-Type", "text/plain");
+        res.send(data);
+    });
 });
 
 app.listen(port, () => {
