@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./custom.css";
+import { ThemeProvider } from "./context/theme-provider";
 import { TranslationProvider } from "./context/TranslationContext";
 import { ProblemListProvider } from "./context/ProblemListContext";
 
@@ -26,13 +27,20 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased}`}
             >
-                <ProblemListProvider>
-                    <TranslationProvider>{children}</TranslationProvider>
-                </ProblemListProvider>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <ProblemListProvider>
+                        <TranslationProvider>{children}</TranslationProvider>
+                    </ProblemListProvider>
+                </ThemeProvider>
             </body>
         </html>
     );
