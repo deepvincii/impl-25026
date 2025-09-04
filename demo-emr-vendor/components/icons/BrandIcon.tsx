@@ -1,9 +1,7 @@
 import React from "react";
 import Image from "next/image";
 
-type Props = React.SVGProps<SVGSVGElement>;
-
-export default function BrandIcon(props: Props) {
+export default function BrandIcon() {
     return (
         <Image
             src="/logo.png"
