@@ -1,6 +1,11 @@
 "use client";
 import { useState } from "react";
 
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@/components/ui/popover";
 import { Dispatch, SetStateAction } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +19,7 @@ interface AiSidebarProps {
 export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
     const [loading, setLoading] = useState<boolean>(false);
     const [messages, setMessages] = useState<
-        { role: "user" | "ai"; content: string }[]
+        { role: "user" | "ai"; content: any }[]
     >([]);
     const [input, setInput] = useState("");
 
@@ -79,7 +84,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                     </h2>
                 </div>
                 <ScrollArea className="flex-1 p-4 pb-0">
-                    <div className="space-y-4 flex-1 flex flex-col text-center">
+                    <div className="space-y-4 flex-1 flex flex-col">
                         {messages.length === 0 && (
                             <div className="w-full bg-blue-200 p-4 rounded dark:bg-primary dark:text-primary-foreground">
                                 Your personal AI Natural Language to ICD-11 and
@@ -100,7 +105,113 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                             : "bg-muted text-muted-foreground"
                                     }`}
                                 >
-                                    {msg.content}
+                                    {Array.isArray(msg.content)
+                                        ? (() => {
+                                              const filteredContent =
+                                                  msg.content.filter(
+                                                      (item: any) =>
+                                                          item.confidence >= 0.3
+                                                  );
+                                              if (
+                                                  filteredContent.length === 0
+                                              ) {
+                                                  return (
+                                                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                                                          No matches found. This
+                                                          may be due to the
+                                                          smaller database used
+                                                          for this hackathon,
+                                                          which might not
+                                                          include all diseases.
+                                                      </p>
+                                                  );
+                                              }
+                                              return (
+                                                  <div>
+                                                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                                                          Hover over a row to
+                                                          see the definition.
+                                                      </p>
+                                                      <table className="w-full text-left">
+                                                          <thead>
+                                                              <tr>
+                                                                  <th className="p-1 text-xs">
+                                                                      Code
+                                                                  </th>
+                                                                  <th className="p-1 text-xs">
+                                                                      Name
+                                                                  </th>
+                                                                  <th className="p-1 text-xs">
+                                                                      Confidence
+                                                                  </th>
+                                                              </tr>
+                                                          </thead>
+                                                          <tbody>
+                                                              {filteredContent
+                                                                  .sort(
+                                                                      (
+                                                                          a: any,
+                                                                          b: any
+                                                                      ) =>
+                                                                          b.confidence -
+                                                                          a.confidence
+                                                                  )
+                                                                  .map(
+                                                                      (
+                                                                          item: any,
+                                                                          i: number
+                                                                      ) => (
+                                                                          <Popover>
+                                                                              <PopoverTrigger
+                                                                                  asChild
+                                                                              >
+                                                                                  <tr
+                                                                                      key={
+                                                                                          i
+                                                                                      }
+                                                                                      className={`${
+                                                                                          i ===
+                                                                                          0
+                                                                                              ? "bg-green-200 dark:bg-green-800"
+                                                                                              : ""
+                                                                                      }`}
+                                                                                  >
+                                                                                      <td className="p-1 text-xs">
+                                                                                          {
+                                                                                              item.NamasteCode
+                                                                                          }
+                                                                                      </td>
+                                                                                      <td className="p-1 text-xs">
+                                                                                          {
+                                                                                              item.DisplayName
+                                                                                          }
+                                                                                      </td>
+                                                                                      <td className="p-1 text-xs">
+                                                                                          {(
+                                                                                              item.confidence *
+                                                                                              100
+                                                                                          ).toFixed(
+                                                                                              2
+                                                                                          )}
+
+                                                                                          %
+                                                                                      </td>
+                                                                                  </tr>
+                                                                              </PopoverTrigger>
+                                                                              <PopoverContent>
+                                                                                  {
+                                                                                      item.Definition
+                                                                                  }
+                                                                              </PopoverContent>
+                                                                          </Popover>
+                                                                      )
+                                                                  )}
+                                                          </tbody>
+                                                      </table>
+                                                  </div>
+                                              );
+                                          })()
+                                        : msg.content}
                                 </div>
                             </div>
                         ))}
@@ -158,6 +269,34 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                     )}
                 </ScrollArea>
                 <div className="p-4 border-t dark:border-border">
+                    <ScrollArea className="w-full whitespace-nowrap rounded-md border mb-2">
+                        <div className="flex w-max space-x-2 p-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                    setInput("joint pains in knees");
+                                }}
+                            >
+                                joint pains in knees
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                    setInput("bad fever ");
+                                }}
+                            >
+                                bad fever
+                            </Button>
+                        </div>
+                    </ScrollArea>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                        For the purpose of this hackathon, we are using a
+                        smaller embedding model. A more computationally powerful
+                        model would result in better embeddings and higher
+                        confidence scores.
+                    </p>
                     <div className="flex gap-2">
                         <Input
                             value={input}
