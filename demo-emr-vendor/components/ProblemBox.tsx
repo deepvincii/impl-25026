@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useProblemList } from "@/app/context/ProblemListContext";
-import { toast, Toaster } from "sonner";
+import { Toaster } from "sonner";
 
 import AddConditionDialog from "./AddConditionDialog";
 import {
