@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { useProblemList } from "@/app/context/ProblemListContext";
+import { toast, Toaster } from "sonner";
+
 import AddConditionDialog from "./AddConditionDialog";
 import {
     AlertDialog,
@@ -87,15 +89,18 @@ export default function ProblemBox() {
     );
 
     return (
-        <div className="border-2 rounded-lg w-full p-5">
+        <div className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
+            <Toaster richColors position="bottom-right" />
             <div className="flex justify-between ">
-                <h1 className="font-bold text-2xl">Problem List</h1>
+                <h1 className="font-bold text-2xl dark:text-card-foreground">
+                    Problem List
+                </h1>
 
                 {/* Right side */}
                 <div className="flex space-x-4">
                     <button
                         onClick={() => setDialogOpen(true)}
-                        className="text-sm bg-[#F1F5F9] text-[#475569] flex justify-center items-center py-1 px-2 rounded-sm font-semibold"
+                        className="text-sm bg-[#F1F5F9] text-[#475569] flex justify-center items-center py-1 px-2 rounded-sm font-semibold dark:bg-secondary dark:text-secondary-foreground dark:hover:bg-secondary/80"
                     >
                         + Add condition
                     </button>
@@ -120,7 +125,7 @@ export default function ProblemBox() {
                                     </div>
                                 </AlertDialogHeader>
                                 <AlertDialogDescription asChild>
-                                    <pre className="mt-2 p-2 bg-gray-100 rounded-md text-xs overflow-auto max-h-60">
+                                    <pre className="mt-2 p-2 bg-gray-100 rounded-md text-xs overflow-auto max-h-60 dark:bg-background dark:text-foreground">
                                         {fhirConditionsJson}
                                     </pre>
                                 </AlertDialogDescription>
@@ -147,18 +152,20 @@ export default function ProblemBox() {
             </div>
             <div className="mt-4">
                 {conditions.length === 0 ? (
-                    <p className="text-gray-500">No conditions added.</p>
+                    <p className="text-gray-500 dark:text-muted-foreground">
+                        No conditions added.
+                    </p>
                 ) : (
                     <ul className="space-y-2">
                         {conditions.map((condition, i) => (
                             <li
                                 key={i}
-                                className="border flex justify-start items-center rounded-md p-3 bg-gray-50 text-sm text-gray-800"
+                                className="border flex justify-start items-center rounded-md p-3 bg-gray-50 text-sm text-gray-800 dark:bg-muted dark:border-border dark:text-muted-foreground"
                             >
                                 <h1 className="font-normal text-xl">
                                     {condition.display}
                                 </h1>
-                                <kbd className="ml-auto mr-0 bg-muted text-dark-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-normal opacity-100 select-none">
+                                <kbd className="ml-auto mr-0 bg-muted text-dark-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-normal opacity-100 select-none dark:bg-muted dark:text-muted-foreground">
                                     {condition.system ==
                                     "https://example.org/fhir/CodeSystem/namaste"
                                         ? "Namaste"

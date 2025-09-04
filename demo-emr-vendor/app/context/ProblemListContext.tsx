@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "sonner";
 
 import { createContext, useState, ReactNode, useContext } from "react";
 
@@ -88,19 +89,45 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
         };
 
         try {
-            await fetch(`${process.env.NEXT_PUBLIC_API_URL}/fhir/bundle`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer mock-abha-token-valid`,
+            let res = await fetch(
+                `${process.env.NEXT_PUBLIC_API_URL}/fhir/bundle`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer mock-abha-token-valid`,
+                    },
+                    body: JSON.stringify(bundle),
+                }
+            );
+
+            let data = await res.json();
+            toast.success(data.message, {
+                description: `Bundle ID: ${data.bundleId}`,
+                action: {
+                    label: "View Audit",
+                    onClick: () => {
+                        window.open(
+                            `${process.env.NEXT_PUBLIC_API_URL}/audit-log`,
+                            "_blank"
+                        );
+                    },
                 },
-                body: JSON.stringify(bundle),
             });
-            alert("Data saved successfully!");
             setConditions([]); // Clear conditions after successful save
         } catch (error) {
+            toast.error("Save failed", {
+                action: {
+                    label: "View audit",
+                    onClick: () => {
+                        window.open(
+                            `${process.env.NEXT_PUBLIC_API_URL}/audit-log`,
+                            "_blank"
+                        );
+                    },
+                },
+            });
             console.error("Failed to save data", error);
-            alert("Failed to save data");
         }
     };
 
