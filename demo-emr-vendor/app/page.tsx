@@ -6,6 +6,7 @@ import SearchBox from "@/components/SearchBox";
 import TranslateBox from "@/components/TranslateBox";
 import ProblemBox from "@/components/ProblemBox";
 import AiSidebar from "@/components/AiSidebar";
+import Tour, { startTour } from "@/components/Tour";
 
 export default function Home() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -17,6 +18,14 @@ export default function Home() {
         checkScreenSize();
         window.addEventListener("resize", checkScreenSize);
         return () => window.removeEventListener("resize", checkScreenSize);
+    }, []);
+
+    useEffect(() => {
+        const hasVisited = localStorage.getItem("hasVisited");
+        if (!hasVisited) {
+            localStorage.setItem("hasVisited", "true");
+            startTour();
+        }
     }, []);
 
     return (
@@ -47,6 +56,7 @@ export default function Home() {
                 {/* Fixed sidebar on the right */}
                 <AiSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
             </div>
+            <Tour />
         </div>
     );
 }

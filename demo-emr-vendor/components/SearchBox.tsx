@@ -3,7 +3,7 @@ import React from "react";
 import SearchBar from "@/components/SearchBar";
 export default function SearchBox() {
     return (
-        <div className="flex flex-col p-4 border-2 rounded-lg dark:bg-card dark:border-border">
+        <div id="search-box" className="flex flex-col p-4 border-2 rounded-lg dark:bg-card dark:border-border">
             {/* Left side */}
             <div className="flex flex-col md:flex-row justify-between ">
                 <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">
@@ -12,10 +12,10 @@ export default function SearchBox() {
 
                 {/* Right side */}
                 <div className="flex space-x-4 mt-4 md:mt-0">
-                    <div className="text-sm bg-[#DBEAFE] text-[#1E40AF] py-1 px-2 rounded-sm font-semibold flex justify-center items-center dark:bg-primary dark:text-primary-foreground">
+                    <div className="text-sm bg-blue-100 text-blue-800 py-1 px-2 rounded-md font-semibold flex justify-center items-center dark:bg-blue-900 dark:text-blue-200">
                         NAMASTE
                     </div>
-                    <div className="text-sm bg-[#F3E8FF] text-[#6B21A8] py-1 px-2 rounded-sm font-semibold flex justify-center items-center dark:bg-secondary dark:text-secondary-foreground">
+                    <div className="text-sm bg-purple-100 text-purple-800 py-1 px-2 rounded-md font-semibold flex justify-center items-center dark:bg-purple-900 dark:text-purple-200">
                         ICD-11
                     </div>
                 </div>

@@ -54,13 +54,21 @@ export default function Nav({ toggleSidebar }: NavProps) {
 
                         <li>
                             <button
+                                id="tour-button"
+                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
+                            >
+                                Tour
+                            </button>
+                        </li>
+                        <li>
+                            <button
                                 onClick={() => {
                                     window.open(
                                         `${process.env.NEXT_PUBLIC_API_URL}/audit-log`,
                                         "_blank"
                                     );
                                 }}
-                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent"
+                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
                                 Audit Log
                             </button>
@@ -83,7 +91,7 @@ export default function Nav({ toggleSidebar }: NavProps) {
                         <li>
                             <button
                                 onClick={toggleSidebar}
-                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent"
+                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
                                 <img src="/ai-icon.png" alt="AI Icon" className="h-8 w-8" />
                             </button>

@@ -89,7 +89,7 @@ export default function ProblemBox() {
     );
 
     return (
-        <div className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
+        <div id="problem-box" className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
             <Toaster richColors position="bottom-right" />
             <div className="flex flex-col md:flex-row justify-between ">
                 <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">
@@ -100,7 +100,7 @@ export default function ProblemBox() {
                 <div className="flex space-x-4 mt-4 md:mt-0">
                     <button
                         onClick={() => setDialogOpen(true)}
-                        className="text-sm bg-[#F1F5F9] text-[#475569] flex justify-center items-center py-1 px-2 rounded-sm font-semibold dark:bg-secondary dark:text-secondary-foreground dark:hover:bg-secondary/80"
+                        className="text-sm bg-blue-500 text-white flex justify-center items-center py-2 px-4 rounded-md font-bold dark:bg-blue-600 dark:hover:bg-blue-700 cursor-pointer"
                     >
                         + Add condition
                     </button>

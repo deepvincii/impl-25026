@@ -74,6 +74,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
             </Button>
 
             <div
+                id="ai-box"
                 className={`fixed top-0 right-0 w-[350px] bg-white border-l border-gray-200 flex flex-col h-screen transition-transform duration-300 ease-in-out dark:bg-background dark:border-border ${
                     open ? "translate-x-0" : "translate-x-full"
                 }`}
@@ -161,7 +162,11 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                                           item: any,
                                                                           i: number
                                                                       ) => (
-                                                                          <Popover key={i}>
+                                                                          <Popover
+                                                                              key={
+                                                                                  i
+                                                                              }
+                                                                          >
                                                                               <PopoverTrigger
                                                                                   asChild
                                                                               >

@@ -20,13 +20,13 @@ export default function TranslateBox() {
     const icdCode = isNamasteSource ? translatedCode : sourceCode;
 
     return (
-        <div className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
+        <div id="translate-box" className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
             <div className="flex flex-col md:flex-row justify-between ">
                 <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">Translate Mapping</h1>
 
                 {/* Right side */}
                 <div className="flex space-x-4 mt-4 md:mt-0">
-                    <div className="text-sm bg-[#3B82F6] text-white flex justify-center items-center py-1 px-2 rounded-sm font-semibold">
+                    <div className="text-sm bg-blue-100 text-blue-800 py-1 px-2 rounded-md font-semibold flex justify-center items-center dark:bg-blue-900 dark:text-blue-200">
                         {loading ? (
                             <>
                                 <svg
