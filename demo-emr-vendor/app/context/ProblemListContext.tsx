@@ -92,7 +92,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer demo-oauth-token`,
+                    Authorization: `Bearer mock-abha-token-valid`,
                 },
                 body: JSON.stringify(bundle),
             });
