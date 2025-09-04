@@ -23,12 +23,14 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
     >([]);
     const [input, setInput] = useState("");
 
-    const handleSend = async () => {
-        if (!input.trim()) return;
+    const handleSend = async (text: string | null) => {
+        const val = text ?? input;
+
+        if (!val.trim()) return;
 
         const newMessages = [
             ...messages,
-            { role: "user" as const, content: input },
+            { role: "user" as const, content: val },
         ];
         setLoading(true);
         setMessages(newMessages);
@@ -40,7 +42,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ message: input }),
+                    body: JSON.stringify({ message: val }),
                 }
             );
             const data = await res.json();
@@ -280,7 +282,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => {
-                                    setInput("joint pains in knees");
+                                    handleSend("joint pains in knees");
                                 }}
                             >
                                 joint pains in knees
@@ -289,7 +291,8 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => {
-                                    setInput("bad fever ");
+                                    console.log(1);
+                                    handleSend("bad fever");
                                 }}
                             >
                                 bad fever
@@ -307,9 +310,11 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             placeholder="Ask something..."
-                            onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                            onKeyDown={(e) =>
+                                e.key === "Enter" && handleSend(null)
+                            }
                         />
-                        <Button onClick={handleSend}>Send</Button>
+                        <Button onClick={() => handleSend(null)}>Send</Button>
                     </div>
                 </div>
             </div>
