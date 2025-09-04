@@ -89,7 +89,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
         };
 
         try {
-            let res = await fetch(
+            const res = await fetch(
                 `${process.env.NEXT_PUBLIC_API_URL}/fhir/bundle`,
                 {
                     method: "POST",
@@ -101,7 +101,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                 }
             );
 
-            let data = await res.json();
+            const data = await res.json();
             toast.success(data.message, {
                 description: `Bundle ID: ${data.bundleId}`,
                 action: {
