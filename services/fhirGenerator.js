@@ -17,6 +17,10 @@ export function generateNamasteCodeSystem(dataRows) {
         publisher: "Ministry of Ayush, Government of India",
         content: "complete",
         caseSensitive: true,
+        meta: {
+            versionId: Date.now().toString(),
+            lastUpdated: new Date().toISOString()
+        },
         text: {
             status: "generated",
             div: '<div xmlns="http://www.w3.org/1999/xhtml">NAMASTE CodeSystem containing standardized AYUSH morbidity and terminologies.</div>',
@@ -54,6 +58,10 @@ export function generateNamasteToIcdMap(dataRows) {
         status: "active",
         date: new Date().toISOString(),
         publisher: "Ministry of Ayush, Government of India",
+        meta: {
+            versionId: Date.now().toString(),
+            lastUpdated: new Date().toISOString()
+        },
         text: {
             status: "generated",
             div: "<div xmlns='http://www.w3.org/1999/xhtml'>NAMASTE to ICD-11 TM2 ConceptMap.</div>",
