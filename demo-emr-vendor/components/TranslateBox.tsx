@@ -20,9 +20,9 @@ export default function TranslateBox() {
     const icdCode = isNamasteSource ? translatedCode : sourceCode;
 
     return (
-        <div className="border-2 rounded-lg w-full p-5">
+        <div className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
             <div className="flex justify-between ">
-                <h1 className="font-bold text-2xl">Translate Mapping</h1>
+                <h1 className="font-bold text-2xl dark:text-card-foreground">Translate Mapping</h1>
 
                 {/* Right side */}
                 <div className="flex space-x-4">
@@ -58,7 +58,7 @@ export default function TranslateBox() {
                 </div>
             </div>
 
-            <div className="border-l-5 bg-[#eff6ff] p-5 mt-5 rounded-md border-[#60A5FA] cursor-pointer" onClick={() => { setDialogSystem('https://example.org/fhir/CodeSystem/namaste'); setDialogOpen(true); }}>
+            <div className="border-l-5 bg-[#eff6ff] p-5 mt-5 rounded-md border-[#60A5FA] cursor-pointer dark:bg-secondary dark:border-border dark:text-secondary-foreground dark:hover:bg-secondary/80" onClick={() => { setDialogSystem('https://example.org/fhir/CodeSystem/namaste'); setDialogOpen(true); }}>
                 <h1 className="flex items-center gap-3">
                     <NamasteI />
                     <div className="">
@@ -73,10 +73,10 @@ export default function TranslateBox() {
                     </div>
                 </h1>
             </div>
-            <div className="bg-[#E5E7EB] p-2 rounded-full mx-auto mt-3 size-10 flex justify-center items-center">
+            <div className="bg-[#E5E7EB] p-2 rounded-full mx-auto mt-3 size-10 flex justify-center items-center dark:bg-muted">
                 <TranslateIcon />
             </div>
-            <div className="border-l-5 bg-[#faf5ff] p-5 mt-3 rounded-md border-[#C084FC] cursor-pointer" onClick={() => { setDialogSystem('http://id.who.int/icd11/mms'); setDialogOpen(true); }}>
+            <div className="border-l-5 bg-[#faf5ff] p-5 mt-3 rounded-md border-[#C084FC] cursor-pointer dark:bg-secondary dark:border-border dark:text-secondary-foreground dark:hover:bg-secondary/80" onClick={() => { setDialogSystem('http://id.who.int/icd11/mms'); setDialogOpen(true); }}>
                 <h1 className="flex items-center gap-3">
                     <IconI />
                     <div className="">
@@ -90,7 +90,7 @@ export default function TranslateBox() {
                 </h1>
             </div>
             {translatedCode && (
-                <div className="border-1 border-[#8aebaf] bg-[#effbf4] p-5 mt-5 rounded-md ">
+                <div className="border-1 border-[#8aebaf] bg-[#effbf4] p-5 mt-5 rounded-md dark:bg-muted dark:border-border dark:text-muted-foreground">
                     <h1 className="flex items-center gap-3">
                         <ValidationIcon />
                         <div className="">
