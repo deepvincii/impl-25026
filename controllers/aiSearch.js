@@ -21,7 +21,7 @@ async function aiSearch(req, res) {
 
         return res.status(200).json({
             success: true,
-            results: JSON.stringify(results),
+            results: results,
         });
     } catch (error) {
         console.error("Error in AI Search Controller:", error);
