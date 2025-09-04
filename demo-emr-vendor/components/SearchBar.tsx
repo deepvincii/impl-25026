@@ -56,7 +56,7 @@ export default function SearchBar() {
     return (
         <div className="relative w-full mt-6">
             {/* Search input */}
-            <div className="flex border justify-center items-center rounded-lg px-3 py-3 gap-2">
+            <div className="flex border justify-center items-center rounded-lg px-3 py-3 gap-2 dark:bg-input dark:border-border">
                 <SearchIcon />
                 <input
                     type="text"
@@ -66,7 +66,7 @@ export default function SearchBar() {
                         setSelectionMade(false);
                     }}
                     placeholder="Search diagnosis (NAMASTE or ICD-11 codes)..."
-                    className="w-full outline-none"
+                    className="w-full outline-none dark:text-foreground"
                 />
                 <div className="bg-[#10B981] text-white py-1.5 text-center px-2 text-sm rounded-md">
                     $expansion
@@ -75,14 +75,14 @@ export default function SearchBar() {
 
             {/* Results */}
             {query && !selectionMade && (
-                <div className="max-h-[200px] overflow-y-scroll bg-white w-100 shadow-lg rounded-2xl p-3 empty:p-0 absolute">
+                <div className="max-h-[200px] overflow-y-scroll bg-white w-100 shadow-lg rounded-2xl p-3 empty:p-0 absolute dark:bg-popover dark:border-border">
                     {/* {loading && <p className="text-gray-500">Loading...</p>} */}
                     {!loading && results && (
                         <ul className="space-y-2">
                             {results.expansion.contains.map((item, i) => (
                                 <li
                                     key={i}
-                                    className="border rounded-md p-3 bg-gray-50 text-sm text-gray-800 active:bg-[#3B82F6] active:text-white hover:bg-[#3B82F6] hover:text-white cursor-pointer"
+                                    className="border rounded-md p-3 bg-gray-50 text-sm text-gray-800 active:bg-[#3B82F6] active:text-white hover:bg-[#3B82F6] hover:text-white cursor-pointer dark:bg-muted dark:border-border dark:text-muted-foreground dark:hover:bg-accent dark:hover:text-accent-foreground dark:active:bg-accent dark:active:text-accent-foreground"
                                     onClick={() => {
                                         setQuery(item.display);
                                         setSelectionMade(true);
