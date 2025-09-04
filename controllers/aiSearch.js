@@ -16,8 +16,7 @@ async function aiSearch(req, res) {
 
         console.log(results);
 
-        // Introduce 400ms delay
-        await new Promise((resolve) => setTimeout(resolve, 400));
+        
 
         return res.status(200).json({
             success: true,
