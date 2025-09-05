@@ -30,7 +30,7 @@ export default function Nav({ toggleSidebar }: NavProps) {
                     <span className="self-center text-2xl font-semibold whitespace-nowrap flex flex-col gap-0 dark:text-foreground">
                         <span className="text-xl">Namaste SETU</span>
                         <span className="text-sm font-light text-gray-500 mt-[-3px]">
-                            NAMASTE + ICD 11 Integration
+                            NAMASTE + ICD-11 Integration
                         </span>
                     </span>
                 </a>
@@ -49,8 +49,6 @@ export default function Nav({ toggleSidebar }: NavProps) {
                                 </div>
                             </a>
                         </li>
-
-                        
 
                         <li>
                             <button
@@ -93,7 +91,11 @@ export default function Nav({ toggleSidebar }: NavProps) {
                                 onClick={toggleSidebar}
                                 className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
-                                <img src="/ai-icon.png" alt="AI Icon" className="h-8 w-8" />
+                                <img
+                                    src="/ai-icon.png"
+                                    alt="AI Icon"
+                                    className="h-8 w-8"
+                                />
                             </button>
                         </li>
                     </ul>
