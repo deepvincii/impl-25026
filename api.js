@@ -8,19 +8,22 @@ const fhirBundleUpload = require("./controllers/fhirBundleUpload.js");
 const authMiddleware = require("./middleware/authMiddleware.js");
 const { writeAuditLog } = require("./utils/auditLogger.js");
 const { AISearchService } = require("./services/aiService.js");
+const getClientIp = require("./utils/getClientIP.js");
+const getISTTimestamp = require("./utils/getISTTimestamp.js");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+app.set("trust proxy", true);
 
 const port = process.env.PORT || 3001;
 
 app.use((req, res, next) => {
     const auditEntry = {
-        timestamp: new Date().toISOString(),
+        timestamp: getISTTimestamp(),
         method: req.method,
         path: req.url,
-        clientIP: req.ip,
+        clientIP: getClientIp(req),
         user: req.headers["x-abha-id"] || "unknown",
         purposeOfUse: req.headers["x-purpose-of-use"] || "unknown",
         status: null, // will be updated after response
@@ -68,9 +71,11 @@ app.get("/audit-log", (req, res) => {
 app.listen(port, () => {
     console.log(`EMR Microservice listening on port ${port}`);
     // Initialize AI Service on startup
-    AISearchService.getInstance().then(() => {
-        console.log("AI Service initialized and ready.");
-    }).catch(error => {
-        console.error("Failed to initialize AI Service:", error);
-    });
+    AISearchService.getInstance()
+        .then(() => {
+            console.log("AI Service initialized and ready.");
+        })
+        .catch((error) => {
+            console.error("Failed to initialize AI Service:", error);
+        });
 });
