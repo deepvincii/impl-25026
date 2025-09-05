@@ -10,6 +10,10 @@ const { writeAuditLog } = require("./utils/auditLogger.js");
 const { AISearchService } = require("./services/aiService.js");
 const getClientIp = require("./utils/getClientIP.js");
 const getISTTimestamp = require("./utils/getISTTimestamp.js");
+const { uploadCsv } = require("./controllers/fileUpload.js");
+const multer = require("multer");
+
+const upload = multer({ storage: multer.memoryStorage() });
 
 const app = express();
 app.use(express.json());
@@ -54,6 +58,9 @@ app.post("/fhir/ai-search", aiSearch);
 
 // ingest bundle
 app.post("/fhir/bundle", authMiddleware, fhirBundleUpload);
+
+// upload csv
+app.post("/upload-csv", upload.single('file'), uploadCsv);
 
 app.get("/audit-log", (req, res) => {
     const fs = require("fs");
