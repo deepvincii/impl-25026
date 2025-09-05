@@ -7,6 +7,7 @@ const { aiSearch } = require("./controllers/aiSearch.js");
 const fhirBundleUpload = require("./controllers/fhirBundleUpload.js");
 const authMiddleware = require("./middleware/authMiddleware.js");
 const { writeAuditLog } = require("./utils/auditLogger.js");
+const { AISearchService } = require("./services/aiService.js");
 
 const app = express();
 app.use(express.json());
@@ -66,4 +67,10 @@ app.get("/audit-log", (req, res) => {
 
 app.listen(port, () => {
     console.log(`EMR Microservice listening on port ${port}`);
+    // Initialize AI Service on startup
+    AISearchService.getInstance().then(() => {
+        console.log("AI Service initialized and ready.");
+    }).catch(error => {
+        console.error("Failed to initialize AI Service:", error);
+    });
 });
