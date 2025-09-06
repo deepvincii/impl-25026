@@ -92,6 +92,31 @@ class AISearchService {
         results.sort((a, b) => b.confidence - a.confidence);
         return results.slice(0, topK);
     }
+
+    async updateData(newData) {
+        console.log("Updating AI Service with new data...");
+        const records = parse(newData, {
+            columns: true,
+            skip_empty_lines: true,
+            relax_column_count: true,
+        });
+
+        for (const record of records) {
+            const textToEmbed = `${record.DisplayName}. ${record.Definition}`;
+            const embedding = await this.model(textToEmbed, {
+                pooling: "mean",
+                normalize: true,
+            });
+
+            this.database.push({
+                ...record,
+                embedding: Array.from(embedding.data),
+            });
+        }
+        console.log(
+            `AI Service updated. ${records.length} new records embedded.`
+        );
+    }
 }
 
 module.exports = { AISearchService };
