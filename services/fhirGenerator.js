@@ -19,7 +19,7 @@ export function generateNamasteCodeSystem(dataRows) {
         caseSensitive: true,
         meta: {
             versionId: Date.now().toString(),
-            lastUpdated: new Date().toISOString()
+            lastUpdated: new Date().toISOString(),
         },
         text: {
             status: "generated",
@@ -42,7 +42,7 @@ export function generateNamasteToIcdMap(dataRows) {
             target: [
                 {
                     code: row.MappedICD11Code,
-                    display: row.MappedICD11DisplayName || row.MappedICD11Code,
+                    display: row.MappedICD11Display,
                     relationship: "equivalent",
                 },
             ],
@@ -60,7 +60,7 @@ export function generateNamasteToIcdMap(dataRows) {
         publisher: "Ministry of Ayush, Government of India",
         meta: {
             versionId: Date.now().toString(),
-            lastUpdated: new Date().toISOString()
+            lastUpdated: new Date().toISOString(),
         },
         text: {
             status: "generated",
