@@ -22,11 +22,14 @@ async function searchNAMASTE(filterTerm) {
                 const NamasteCodeSystem = generateNamasteCodeSystem(results);
 
                 const namasteResults = NamasteCodeSystem.concept
-                    .filter((c) =>
-                        c.display
-                            .toLowerCase()
-                            .includes(filterTerm.toLowerCase())
-                    )
+                    .filter((c) => {
+                        const searchTerm = filterTerm.toLowerCase();
+                        return (
+                            c.display.toLowerCase().includes(searchTerm) ||
+                            (c.definition &&
+                                c.definition.toLowerCase().includes(searchTerm))
+                        );
+                    })
                     .map((c) => ({
                         system: NamasteCodeSystem.url,
                         code: c.code,
