@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import BrandIcon from "./icons/BrandIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import FileUpload from "./FileUpload";
 // import { AvatarFallback, AvatarImage } from "@/components/u";
 
 // Optional: Define props interface if you plan to add props later
@@ -49,7 +50,6 @@ export default function Nav({ toggleSidebar }: NavProps) {
                                 </div>
                             </a>
                         </li>
-
                         <li>
                             <button
                                 id="tour-button"
@@ -71,7 +71,9 @@ export default function Nav({ toggleSidebar }: NavProps) {
                                 Audit Log
                             </button>
                         </li>
-
+                        <li>
+                            <FileUpload />
+                        </li>
                         <li>
                             <a
                                 href="#"
