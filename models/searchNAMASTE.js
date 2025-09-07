@@ -13,7 +13,7 @@ async function searchNAMASTE(filterTerm) {
         let results = [];
 
         fs.createReadStream(filePath)
-            .pipe(csv())
+            .pipe(csv({ skip_empty_lines: true }))
             .on("data", (data) => results.push(data))
             .on("end", () => {
                 console.log("Loaded Namaste.csv");
