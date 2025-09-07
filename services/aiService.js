@@ -27,6 +27,7 @@ class AISearchService {
     static instance = null;
     model = null;
     database = [];
+    isReady = false;
 
     static async getInstance() {
         if (this.instance === null) {
@@ -37,6 +38,7 @@ class AISearchService {
     }
 
     async initialize() {
+        this.isReady = false;
         console.log("Initializing AI Service: Loading embedding model...");
 
         this.model = await pipeline(
@@ -52,6 +54,7 @@ class AISearchService {
             relax_column_count: true,
         });
 
+        this.database = [];
         for (const record of records) {
             const textToEmbed = `${record.DisplayName}. ${record.Definition}`;
             const embedding = await this.model(textToEmbed, {
@@ -67,6 +70,17 @@ class AISearchService {
         console.log(
             `AI Service ready. ${this.database.length} records embedded.`
         );
+        this.isReady = true;
+    }
+
+    async reinitialize() {
+        this.isReady = false;
+        console.log("Reinitializing AI Service...");
+        await this.initialize();
+    }
+
+    getStatus() {
+        return { isReady: this.isReady };
     }
 
     async search(query, topK = 2) {
