@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "./ui/button";
 import { Toaster, toast } from "sonner";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface FileUploadDialogProps {
     open: boolean;
@@ -25,6 +27,8 @@ export default function FileUploadDialog({
     onOpenChange,
 }: FileUploadDialogProps) {
     const [file, setFile] = useState<File | null>(null);
+    const [uploadResponse, setUploadResponse] = useState<any>(null);
+    const [showResults, setShowResults] = useState(false);
 
     const onDrop = useCallback((acceptedFiles: File[]) => {
         if (acceptedFiles.length > 0) {
@@ -56,6 +60,9 @@ export default function FileUploadDialog({
             });
 
             if (response.ok) {
+                const data = await response.json();
+                setUploadResponse(data);
+                setShowResults(true);
                 toast.success("File uploaded successfully!");
                 onOpenChange(false);
             } else {
@@ -69,42 +76,100 @@ export default function FileUploadDialog({
     };
 
     return (
-        <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent>
-                <AlertDialogHeader>
-                    <AlertDialogTitle>Upload CSV File</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        Drag and drop a CSV file here, or click to select a
-                        file.
-                    </AlertDialogDescription>
-                </AlertDialogHeader>
-                <div
-                    {...getRootProps()}
-                    className={`border-2 border-dashed rounded-md p-8 text-center cursor-pointer ${
-                        isDragActive ? "border-primary" : "border-gray-300"
-                    }`}
-                >
-                    <input {...getInputProps()} />
-                    {file ? (
-                        <p>{file.name}</p>
-                    ) : isDragActive ? (
-                        <p>Drop the file here ...</p>
-                    ) : (
-                        <p className="font-medium">
-                            Drag & drop or{" "}
-                            <span className="text-blue-700">Choose files</span>{" "}
-                            to upload
-                        </p>
-                    )}
-                </div>
-                <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleUpload} disabled={!file}>
-                        Upload
-                    </AlertDialogAction>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-            <Toaster />
-        </AlertDialog>
+        <>
+            <AlertDialog open={open} onOpenChange={onOpenChange}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Upload CSV File</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Drag and drop a CSV file here, or click to select a
+                            file.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <div
+                        {...getRootProps()}
+                        className={`border-2 border-dashed rounded-md p-8 text-center cursor-pointer ${
+                            isDragActive ? "border-primary" : "border-gray-300"
+                        }`}
+                    >
+                        <input {...getInputProps()} />
+                        {file ? (
+                            <p>{file.name}</p>
+                        ) : isDragActive ? (
+                            <p>Drop the file here ...</p>
+                        ) : (
+                            <p className="font-medium">
+                                Drag & drop or{" "}
+                                <span className="text-blue-700">
+                                    Choose files
+                                </span>{" "}
+                                to upload
+                            </p>
+                        )}
+                    </div>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={handleUpload}
+                            disabled={!file}
+                        >
+                            Upload
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+                <Toaster />
+            </AlertDialog>
+
+            <AlertDialog open={showResults} onOpenChange={setShowResults}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>FHIR Resources</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            The following FHIR resources were generated based on
+                            the uploaded data.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <Tabs defaultValue="codeSystem">
+                        <TabsList>
+                            <TabsTrigger value="codeSystem">
+                                CodeSystem
+                            </TabsTrigger>
+                            <TabsTrigger value="conceptMap">
+                                ConceptMap
+                            </TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="codeSystem">
+                            <ScrollArea className="h-96 w-full overflow-auto">
+                                <pre className="whitespace-pre-wrap break-words">
+                                    {JSON.stringify(
+                                        uploadResponse?.codeSystem,
+                                        null,
+                                        2
+                                    )}
+                                </pre>
+                            </ScrollArea>
+                        </TabsContent>
+                        <TabsContent value="conceptMap">
+                            <ScrollArea className="h-96 w-full overflow-auto">
+                                <pre className="whitespace-pre-wrap break-words">
+                                    {JSON.stringify(
+                                        uploadResponse?.conceptMap,
+                                        null,
+                                        2
+                                    )}
+                                </pre>
+                            </ScrollArea>
+                        </TabsContent>
+                    </Tabs>
+                    <AlertDialogFooter>
+                        <AlertDialogAction
+                            onClick={() => setShowResults(false)}
+                        >
+                            Close
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+        </>
     );
 }
