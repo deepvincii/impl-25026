@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import SearchBox from "@/components/SearchBox";
 import TranslateBox from "@/components/TranslateBox";
 import ProblemBox from "@/components/ProblemBox";
+import { PatientBox } from "@/components/PatientBox";
 import AiSidebar from "@/components/AiSidebar";
 import Tour from "@/components/Tour";
 
@@ -33,7 +34,9 @@ export default function Home() {
         <div className="bg-[#F9FAFB] dark:bg-background">
             {/* Fixed Nav */}
             <div
-                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${sidebarOpen ? "md:pr-[350px]" : ""} w-full`}
+                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
+                    sidebarOpen ? "md:pr-[350px]" : ""
+                } w-full`}
             >
                 <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
             </div>
@@ -42,14 +45,18 @@ export default function Home() {
             <div className="flex pt-[64px]">
                 {/* Left side: below the fixed nav */}
                 <div
-                    className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${sidebarOpen ? "md:mr-[350px]" : "mr-0"}`}>
+                    className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${
+                        sidebarOpen ? "md:mr-[350px]" : "mr-0"
+                    }`}
+                >
                     <main className="flex-1 p-4 md:p-8 overflow-y-auto">
                         <div className="max-w-screen-xl mx-auto flex flex-col gap-8">
                             <SearchBox />
                             <div className="flex flex-col md:flex-row justify-center gap-8 md:items-start">
+                                <PatientBox />
                                 <ProblemBox />
-                                <TranslateBox />
                             </div>
+                            <TranslateBox />
                         </div>
                     </main>
                 </div>
