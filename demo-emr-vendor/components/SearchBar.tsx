@@ -21,8 +21,29 @@ export default function SearchBar() {
     const [selectionMade, setSelectionMade] = useState(false);
     const { translate } = useTranslation();
 
+    const [isApiReady, setIsApiReady] = useState(false);
+
     useEffect(() => {
-        if (!query.trim()) {
+        const checkApiStatus = async () => {
+            try {
+                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/status`);
+                const data = await res.json();
+                if (data.isReady) {
+                    setIsApiReady(true);
+                } else {
+                    setTimeout(checkApiStatus, 2000);
+                }
+            } catch (error) {
+                console.error("Error checking API status:", error);
+                setTimeout(checkApiStatus, 2000);
+            }
+        };
+
+        checkApiStatus();
+    }, []);
+
+    useEffect(() => {
+        if (!query.trim() || !isApiReady) {
             setResults(null);
             return;
         }
@@ -65,8 +86,9 @@ export default function SearchBar() {
                         setQuery(e.target.value);
                         setSelectionMade(false);
                     }}
-                    placeholder="Search diagnosis (NAMASTE or ICD-11 codes)..."
+                    placeholder={isApiReady ? "Search diagnosis (NAMASTE or ICD-11 codes)..." : "AI Service is initializing..."}
                     className="w-full outline-none dark:text-foreground"
+                    disabled={!isApiReady}
                 />
                 <div className="bg-[#10B981] text-white py-1.5 text-center px-2 text-sm rounded-md">
                     $expansion
