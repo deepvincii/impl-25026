@@ -10,6 +10,7 @@ const { writeAuditLog } = require("./utils/auditLogger.js");
 const { AISearchService } = require("./services/aiService.js");
 const getClientIp = require("./utils/getClientIP.js");
 const getISTTimestamp = require("./utils/getISTTimestamp.js");
+const { createConsent, getConsent } = require("./controllers/consentController.js");
 const { uploadCsv } = require("./controllers/fileUpload.js");
 const { getStatus } = require("./controllers/status.js");
 const multer = require("multer");
@@ -65,6 +66,10 @@ app.post("/upload-csv", upload.single('file'), uploadCsv);
 
 // get status
 app.get("/api/status", getStatus);
+
+// consent
+app.post("/api/fhir/Consent", createConsent);
+app.get("/api/fhir/Consent/:id", getConsent);
 
 app.get("/audit-log", (req, res) => {
     const fs = require("fs");
