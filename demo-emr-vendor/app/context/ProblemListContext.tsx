@@ -9,10 +9,30 @@ interface Code {
     system?: string;
 }
 
+interface Consent {
+    resourceType: "Consent";
+    scope: {
+        coding: {
+            system: string;
+            code: string;
+        }[];
+    };
+    purpose: {
+        system: string;
+        code: string;
+    }[];
+    provision: {
+        period: {
+            start: string;
+            end: string;
+        };
+    };
+}
+
 interface ProblemListContextType {
-    conditions: Code[];
-    addCondition: (condition: Code) => void;
-    saveConditions: (fhirConditions: any[]) => Promise<void>;
+    conditions: { condition: Code; consent?: Consent }[];
+    addCondition: (condition: Code, consent?: Consent) => Promise<void>;
+    saveConditions: () => Promise<void>;
 }
 
 const ProblemListContext = createContext<ProblemListContextType | undefined>(
@@ -20,13 +40,37 @@ const ProblemListContext = createContext<ProblemListContextType | undefined>(
 );
 
 export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
-    const [conditions, setConditions] = useState<Code[]>([]);
+    const [conditions, setConditions] = useState<{ condition: Code; consent?: Consent }[]>([]);
 
-    const addCondition = (condition: Code) => {
-        setConditions((prev) => [...prev, condition]);
+    const addCondition = async (condition: Code, consent?: Consent) => {
+        const res = await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL}/fhir/ConceptMap/$translate`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    source: "http://namaste-health.org/fhir/ValueSet/NAMASTE",
+                    target: "http://hl7.org/fhir/sid/icd-11",
+                    code: condition.code,
+                }),
+            }
+        );
+        const data = await res.json();
+        const match = data.parameter.find((p: any) => p.name === "match");
+        const concept = match?.part?.[0]?.part?.find((p: any) => p.name === "concept");
+        const icdCode = concept?.valueCoding?.code;
+
+        const newCondition = {
+            ...condition,
+            icdCode,
+        };
+
+        setConditions((prev) => [...prev, { condition: newCondition, consent }]);
     };
 
-    const saveConditions = async (fhirConditions: any[]) => {
+    const saveConditions = async () => {
         const patientEntry = {
             fullUrl: "urn:uuid:8c3dce74-c7a4-4b59-8e3d-b4a9a5e8b3c8", // This UUID should ideally be dynamic
             resource: {
@@ -71,21 +115,37 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
             },
         };
 
-        const conditionEntries = fhirConditions.map((condition: any) => ({
-            fullUrl: `urn:uuid:${crypto.randomUUID()}`,
-            resource: condition,
-            request: {
-                method: "POST",
-                url: "Condition",
-            },
-        }));
+        const entries = conditions.flatMap(({ condition, consent }) => {
+            const conditionEntry = {
+                fullUrl: `urn:uuid:${crypto.randomUUID()}`,
+                resource: condition,
+                request: {
+                    method: "POST",
+                    url: "Condition",
+                },
+            };
+
+            if (consent) {
+                const consentEntry = {
+                    fullUrl: `urn:uuid:${crypto.randomUUID()}`,
+                    resource: consent,
+                    request: {
+                        method: "POST",
+                        url: "Consent",
+                    },
+                };
+                return [conditionEntry, consentEntry];
+            }
+
+            return [conditionEntry];
+        });
 
         const bundle = {
             resourceType: "Bundle",
             id: `bundle-transaction-${crypto.randomUUID()}`,
             type: "transaction",
             timestamp: new Date().toISOString(),
-            entry: [patientEntry, encounterEntry, ...conditionEntries],
+            entry: [patientEntry, encounterEntry, ...entries],
         };
 
         try {
