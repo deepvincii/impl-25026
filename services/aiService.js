@@ -43,7 +43,8 @@ class AISearchService {
 
         this.model = await pipeline(
             "feature-extraction",
-            "Xenova/all-MiniLM-L6-v2"
+            "Xenova/bge-large-en-v1.5",
+            { quantized: true }
         );
 
         console.log("Model loaded. Processing and embedding NAMASTE data...");
@@ -56,7 +57,7 @@ class AISearchService {
 
         this.database = [];
         for (const record of records) {
-            const textToEmbed = `${record.DisplayName}. ${record.Definition}`;
+            const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
             const embedding = await this.model(textToEmbed, {
                 pooling: "mean",
                 normalize: true,
@@ -116,7 +117,7 @@ class AISearchService {
         });
 
         for (const record of records) {
-            const textToEmbed = `${record.DisplayName}. ${record.Definition}`;
+            const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
             const embedding = await this.model(textToEmbed, {
                 pooling: "mean",
                 normalize: true,
