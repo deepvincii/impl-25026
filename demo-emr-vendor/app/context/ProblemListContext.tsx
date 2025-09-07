@@ -7,6 +7,7 @@ interface Code {
     code: string;
     display: string;
     system?: string;
+    icdCode?: string;
 }
 
 interface Consent {

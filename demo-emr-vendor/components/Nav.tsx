@@ -1,8 +1,8 @@
 // components/Nav.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useTheme } from "next-themes";
+import React from "react";
+import Image from "next/image";
 import BrandIcon from "./icons/BrandIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import FileUpload from "./FileUpload";
@@ -14,12 +14,6 @@ interface NavProps {
 }
 
 export default function Nav({ toggleSidebar }: NavProps) {
-    const [mounted, setMounted] = useState(false);
-    const { theme, setTheme } = useTheme();
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
     return (
         <nav className="bg-white border-gray-500 dark:bg-background">
             <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -93,10 +87,11 @@ export default function Nav({ toggleSidebar }: NavProps) {
                                 onClick={toggleSidebar}
                                 className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
-                                <img
+                                <Image
                                     src="/ai-icon.png"
                                     alt="AI Icon"
-                                    className="h-8 w-8"
+                                    width={32}
+                                    height={32}
                                 />
                             </button>
                         </li>

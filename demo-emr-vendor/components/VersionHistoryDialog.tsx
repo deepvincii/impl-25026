@@ -73,7 +73,7 @@ export default function VersionHistoryDialog({ open, onOpenChange, condition }: 
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                    <DialogTitle>Version History for "{condition?.display}"</DialogTitle>
+                    <DialogTitle>Version History for &quot;{condition?.display}&quot;</DialogTitle>
                 </DialogHeader>
                 <div className="mt-4">
                     {loading ? (

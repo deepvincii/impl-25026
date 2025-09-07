@@ -72,7 +72,7 @@ export default function SearchBar() {
         }, 0); // debounce: 500ms
 
         return () => clearTimeout(delayDebounce);
-    }, [query]);
+    }, [query, isApiReady]);
 
     return (
         <div className="relative w-full mt-6">
