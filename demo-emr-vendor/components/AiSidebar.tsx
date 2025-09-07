@@ -132,17 +132,19 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                               return (
                                                   <div>
                                                       <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-                                                          Hover over a row to
+                                                          Click over a row to
                                                           see the definition.
                                                       </p>
                                                       <table className="w-full text-left">
                                                           <thead>
                                                               <tr>
                                                                   <th className="p-1 text-xs">
-                                                                      Namaste Code
+                                                                      Namaste
+                                                                      Code
                                                                   </th>
                                                                   <th className="p-1 text-xs">
-                                                                      ICD-11 Code
+                                                                      ICD-11
+                                                                      Code
                                                                   </th>
                                                                   <th className="p-1 text-xs">
                                                                       Name
