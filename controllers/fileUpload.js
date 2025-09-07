@@ -1,5 +1,10 @@
 const fs = require("fs");
 const { AISearchService } = require("../services/aiService.js");
+const { parse } = require("csv-parse/sync");
+const {
+    generateNamasteCodeSystem,
+    generateNamasteToIcdMap,
+} = require("../services/fhirGenerator.js");
 
 function uploadCsv(req, res) {
     if (!req.file) {
@@ -25,16 +30,28 @@ function uploadCsv(req, res) {
             console.log("Uploaded header:", uploadedHeader);
 
             if (existingHeader.length !== uploadedHeader.length) {
-                return res.status(400).send(`CSV column count mismatch. Expected ${existingHeader.length} columns, but got ${uploadedHeader.length}.`);
+                return res
+                    .status(400)
+                    .send(
+                        `CSV column count mismatch. Expected ${existingHeader.length} columns, but got ${uploadedHeader.length}.`
+                    );
             }
 
             for (let i = 0; i < existingHeader.length; i++) {
                 if (existingHeader[i].trim() !== uploadedHeader[i].trim()) {
-                    return res.status(400).send(`CSV header mismatch. Expected header: ${existingHeader.join(",")}. Uploaded header: ${uploadedHeader.join(",")}.`);
+                    return res
+                        .status(400)
+                        .send(
+                            `CSV header mismatch. Expected header: ${existingHeader.join(
+                                ","
+                            )}. Uploaded header: ${uploadedHeader.join(",")}.`
+                        );
                 }
             }
 
-            const contentToAppend = fileContent.substring(fileContent.indexOf("\n") + 1);
+            const contentToAppend = fileContent.substring(
+                fileContent.indexOf("\n") + 1
+            );
             console.log("Content to append:", contentToAppend);
 
             if (!contentToAppend) {
@@ -49,11 +66,28 @@ function uploadCsv(req, res) {
 
                 try {
                     const aiService = await AISearchService.getInstance();
-                    await aiService.updateData(contentToAppend);
-                    res.status(200).send("File uploaded, content appended, and AI service updated.");
+                    await aiService.reinitialize();
+
+                    const csvData = fs.readFileSync(filePath, "utf8");
+                    const records = parse(csvData, {
+                        columns: true,
+                        skip_empty_lines: true,
+                        relax_column_count: true,
+                    });
+
+                    const codeSystem = generateNamasteCodeSystem(records);
+                    const conceptMap = generateNamasteToIcdMap(records);
+
+                    res.status(200).json({
+                        message: "File uploaded, content appended, and AI service reinitialized.",
+                        codeSystem,
+                        conceptMap,
+                    });
                 } catch (aiError) {
                     console.error("Error updating AI service:", aiError);
-                    res.status(500).send("File uploaded, but failed to update AI service.");
+                    res.status(500).send(
+                        "File uploaded, but failed to update AI service."
+                    );
                 }
             });
         } catch (e) {
