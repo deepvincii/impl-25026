@@ -46,7 +46,7 @@ export default function Home() {
                     <main className="flex-1 p-4 md:p-8 overflow-y-auto">
                         <div className="max-w-screen-xl mx-auto flex flex-col gap-8">
                             <SearchBox />
-                            <div className="flex flex-col md:flex-row justify-center gap-8">
+                            <div className="flex flex-col md:flex-row justify-center gap-8 md:items-start">
                                 <ProblemBox />
                                 <TranslateBox />
                             </div>
