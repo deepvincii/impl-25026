@@ -16,36 +16,33 @@ import {
 } from "@/components/ui/table";
 
 export function PatientBox() {
-    const {
-        patients,
-        selectedPatient,
-        deletePatient,
-        selectPatient,
-    } = usePatient();
+    const { patients, selectedPatient, deletePatient, selectPatient } =
+        usePatient();
     const [search, setSearch] = React.useState("");
 
-    const filteredPatients = patients.filter((p) =>
-        p.name && p.name.toLowerCase().includes(search.toLowerCase())
+    const filteredPatients = patients.filter(
+        (p) => p.name && p.name.toLowerCase().includes(search.toLowerCase())
     );
 
     return (
         <div className=" w-full dark:bg-card dark:border-border p-4 border rounded-lg">
             <div className="flex justify-between mb-4">
                 <h2 className="text-lg font-bold">Patients</h2>
-                <div className="flex gap-2">
-                    <Input
-                        type="text"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Search Patients"
-                        className="w-64"
-                    />
-                    <AddPatientDialog />
-                </div>
+            </div>
+            <div className="flex  gap-2">
+                <Input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search Patients"
+                    className="w-full"
+                />
+                <AddPatientDialog />
             </div>
             <Table>
                 <TableHeader>
                     <TableRow>
+                        <TableHead className="w-12"></TableHead>
                         <TableHead>ID</TableHead>
                         <TableHead>Name</TableHead>
                         <TableHead>Age</TableHead>
@@ -57,18 +54,40 @@ export function PatientBox() {
                     {filteredPatients.map((p) => (
                         <TableRow
                             key={p.id}
-                            className={`${selectedPatient?.id === p.id ? "bg-gray-200" : ""}`}
+                            className={`cursor-pointer hover:bg-muted/50 ${
+                                selectedPatient?.id === p.id
+                                    ? "bg-primary/10 border-l-4 rounded-md font-medium"
+                                    : "rounded-lg"
+                            }`}
                             onClick={() => selectPatient(p)}
                         >
-                            <TableCell>{p.id}</TableCell>
-                            <TableCell>{p.name}</TableCell>
+                            <TableCell className="w-12">
+                                {selectedPatient?.id === p.id ? (
+                                    <div className="w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+                                        <div className="w-2 h-2 rounded-full bg-white"></div>
+                                    </div>
+                                ) : (
+                                    <div className="w-4 h-4 rounded-full border-2 border-muted-foreground/30"></div>
+                                )}
+                            </TableCell>
+                            <TableCell className="font-mono text-sm">
+                                {p.id}
+                            </TableCell>
+                            <TableCell className="font-medium">
+                                {p.name}
+                            </TableCell>
                             <TableCell>{p.age}</TableCell>
-                            <TableCell>{p.gender}</TableCell>
+                            <TableCell className="capitalize">
+                                {p.gender}
+                            </TableCell>
                             <TableCell>
                                 <Button
                                     variant="destructive"
                                     size="sm"
-                                    onClick={() => deletePatient(p.id)}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        deletePatient(p.id);
+                                    }}
                                 >
                                     Delete
                                 </Button>

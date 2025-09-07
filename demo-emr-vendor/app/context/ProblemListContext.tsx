@@ -237,10 +237,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                 action: {
                     label: "View Audit",
                     onClick: () => {
-                        window.open(
-                            `${process.env.NEXT_PUBLIC_API_URL}/audit-log`,
-                            "_blank"
-                        );
+                        window.location.href = "/audit";
                     },
                 },
             });
@@ -250,10 +247,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                 action: {
                     label: "View audit",
                     onClick: () => {
-                        window.open(
-                            `${process.env.NEXT_PUBLIC_API_URL}/audit-log`,
-                            "_blank"
-                        );
+                        window.location.href = "/audit";
                     },
                 },
             });
