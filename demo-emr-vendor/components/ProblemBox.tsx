@@ -16,12 +16,27 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+
+import VersionHistoryDialog from "./VersionHistoryDialog"; // Import the new component
+import ConsentDialog from "./ConsentDialog"; // Import the new component
 
 interface Condition {
     code: string;
     display: string;
     system?: string;
+    namasteCode?: string;
+    icdCode?: string;
+    meta?: {
+        versionId: string;
+        lastUpdated: string;
+    };
+    security?: {
+        system: string;
+        code: string;
+    }[];
 }
 
 const generateFhirCondition = (condition: Condition) => {
@@ -81,12 +96,26 @@ const generateFhirCondition = (condition: Condition) => {
 export default function ProblemBox() {
     const { conditions, saveConditions } = useProblemList();
     const [dialogOpen, setDialogOpen] = useState(false);
+    const [historyDialogOpen, setHistoryDialogOpen] = useState(false);
+    const [consentDialogOpen, setConsentDialogOpen] = useState(false);
+    const [selectedCondition, setSelectedCondition] =
+        useState<Condition | null>(null);
 
     const fhirConditionsJson = JSON.stringify(
-        conditions.map(generateFhirCondition),
+        conditions.map(({ condition }) => generateFhirCondition(condition)),
         null,
         2
     );
+
+    const handleHistoryClick = (condition: Condition) => {
+        setSelectedCondition(condition);
+        setHistoryDialogOpen(true);
+    };
+
+    const handleConsentClick = (condition: Condition) => {
+        setSelectedCondition(condition);
+        setConsentDialogOpen(true);
+    };
 
     return (
         <div
@@ -137,13 +166,7 @@ export default function ProblemBox() {
                                         Cancel
                                     </AlertDialogCancel>
                                     <AlertDialogAction
-                                        onClick={() =>
-                                            saveConditions(
-                                                conditions.map(
-                                                    generateFhirCondition
-                                                )
-                                            )
-                                        }
+                                        onClick={() => saveConditions()}
                                     >
                                         Confirm Submission
                                     </AlertDialogAction>
@@ -160,20 +183,86 @@ export default function ProblemBox() {
                     </p>
                 ) : (
                     <ul className="space-y-2">
-                        {conditions.map((condition, i) => (
+                        {conditions.map(({ condition }, i) => (
                             <li
                                 key={i}
-                                className="border flex justify-start items-center rounded-md p-3 bg-gray-50 text-sm text-gray-800 dark:bg-muted dark:border-border dark:text-muted-foreground"
+                                className="border  items-center rounded-md p-3 bg-gray-50 text-sm text-gray-800 dark:bg-muted dark:border-border dark:text-muted-foreground"
                             >
-                                <h1 className="font-normal text-lg md:text-xl">
-                                    {condition.display}
-                                </h1>
-                                <kbd className="ml-auto mr-0 bg-muted text-dark-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[8px] md:text-[10px] font-normal opacity-100 select-none dark:bg-muted dark:text-muted-foreground">
+                                <div className="flex justify-between w-full">
+                                    <div>
+                                        <h1 className="font-semibold text-md md:text-lg">
+                                            {condition.display}
+                                        </h1>
+                                        <p className="text-[#4B5563] ">
+                                            Active since:{" "}
+                                            {new Date().toLocaleDateString()}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <Badge
+                                            variant="outline"
+                                            className="bg-[#FEE2E2] text-[#991B1B]"
+                                        >
+                                            Active
+                                        </Badge>
+                                    </div>
+                                </div>
+                                <div className="flex gap-4 mt-3">
+                                    <div className="bg-[#e0ecfc] p-4 rounded-md  w-full">
+                                        <h1 className="text-[#1E40AF] font-semibold text-md">
+                                            NAMASTE
+                                        </h1>
+                                        <p>{condition.code}</p>
+                                    </div>
+                                    <div className="bg-[#f4eaff] p-4 rounded-md  w-full">
+                                        <h1 className="text-[#6B21A8] font-semibold text-md">
+                                            ICD-11
+                                        </h1>
+                                        <p>{condition.icdCode}</p>
+                                    </div>
+                                </div>
+                                {/* <kbd className="ml-auto mr-4 bg-muted text-dark-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[8px] md:text-[10px] font-normal opacity-100 select-none dark:bg-muted dark:text-muted-foreground">
                                     {condition.system ==
                                     "https://example.org/fhir/CodeSystem/namaste"
                                         ? "Namaste"
                                         : "ICD-11"}
                                 </kbd>
+                                <div className="mt-2 flex justify-between text-xs text-gray-500">
+                                    <div>
+                                        <p className="font-semibold">
+                                            Verification Status
+                                        </p>
+                                        <Badge variant="outline">
+                                            Confirmed
+                                        </Badge>
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold">
+                                            Recorded Date
+                                        </p>
+                                        <p>{new Date().toLocaleDateString()}</p>
+                                    </div>
+                                </div> */}
+                                <div className="mt-4 flex space-x-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() =>
+                                            handleHistoryClick(condition)
+                                        }
+                                    >
+                                        History
+                                    </Button>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() =>
+                                            handleConsentClick(condition)
+                                        }
+                                    >
+                                        View Consent
+                                    </Button>
+                                </div>
                             </li>
                         ))}
                     </ul>
@@ -183,6 +272,20 @@ export default function ProblemBox() {
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
             />
+            {selectedCondition && (
+                <>
+                    <VersionHistoryDialog
+                        open={historyDialogOpen}
+                        onOpenChange={setHistoryDialogOpen}
+                        condition={selectedCondition}
+                    />
+                    <ConsentDialog
+                        open={consentDialogOpen}
+                        onOpenChange={setConsentDialogOpen}
+                        condition={selectedCondition}
+                    />
+                </>
+            )}
         </div>
     );
 }
