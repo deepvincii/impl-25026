@@ -1,7 +1,7 @@
 NamasteCode,DisplayName,System,Definition,MappedICD11Code,MappedICD11Display
 AAE-01-Amavata,Amavata,Ayurveda,"A chronic inflammatory disorder affecting joints, causing pain and swelling, similar to Rheumatoid Arthritis.",FA20,Rheumatoid arthritis
-AAE-02-Sandhigatavata,Sandhigata vata,Ayurveda,"A degenerative joint disease characterized by cartilage loss, leading to pain and stiffness.",FA00.Z,Osteoarthritis," unspecified"
-AAE-03-Vatarakta,Vatarakta,Ayurveda,"A metabolic disorder causing severe joint pain, redness, and tenderness, often in the big toe.",FA25.Z,Gout," unspecified"
+AAE-02-Sandhigatavata,Sandhigata vata,Ayurveda,"A degenerative joint disease characterized by cartilage loss, leading to pain and stiffness.",FA00.Z,Osteoarthritis
+AAE-03-Vatarakta,Vatarakta,Ayurveda,"A metabolic disorder causing severe joint pain, redness, and tenderness, often in the big toe.",FA25.Z,Gout
 AAE-04-Katishula,Katishula,Ayurveda,"Pain localized in the lumbar region, commonly known as low back pain.",ME84.2,Low back pain
 AAE-05-GreevaGraham,Greeva Graham,Ayurveda,"Degenerative condition of the cervical spine causing neck pain, stiffness, and radiating symptoms.",FA01,Spondylosis of cervical spine
 AAN-01-Pakshaghata,Pakshaghata,Ayurveda,"Paralysis or weakness of the limbs on one side of the body, often resulting from a stroke.",8B21,Hemiplegia
@@ -9,7 +9,7 @@ AAN-02-Ardhavabhedaka,Ardhavabhedaka,Ayurveda,"A severe, recurring headache, typ
 AAR-01-Shwasa,Shwasa,Ayurveda,"A chronic respiratory condition characterized by inflammation and narrowing of the airways, causing wheezing.",CA23,Asthma
 AAG-01-Amlapitta,Amlapitta,Ayurveda,"A condition of hyperacidity characterized by indigestion, heartburn, and sour belching.",DA22,Gastro-oesophageal reflux disease
 AAG-02-Grahani,Grahani,Ayurveda,"A functional bowel disorder causing abdominal pain, bloating, and altered bowel habits, similar to IBS.",DD91,Irritable bowel syndrome
-AAG-03-Kamala,Kamala,Ayurveda,A condition characterized by yellowing of the skin and eyes due to high levels of bilirubin.,DB91,Jaundice," unspecified"
+AAG-03-Kamala,Kamala,Ayurveda,A condition characterized by yellowing of the skin and eyes due to high levels of bilirubin.,DB91,Jaundice
 AAD-01-Kitibha,Kitibha,Ayurveda,"A skin condition causing red, itchy, scaly patches, commonly known as Psoriasis.",EA90.0,Psoriasis vulgaris
 AAE-06-Madhumeha,Madhumeha,Ayurveda,A metabolic disease characterized by high blood sugar levels over a prolonged period.,5A11,Type 2 diabetes mellitus
 AAM-01-Medoroga,Medoroga,Ayurveda,A condition of excessive body fat accumulation that presents a risk to health.,5B81,Obesity
@@ -21,17 +21,17 @@ SSE-01-Kaalanjagapadai,Kaalanjaga padai,Siddha,A chronic skin disease causing ce
 SSR-01-IraippuNoi,Iraippu noi,Siddha,"A respiratory condition marked by spasms in the bronchi of the lungs, causing difficulty in breathing.",CA23,Asthma
 SSG-01-Gunmam,Gunmam,Siddha,"Inflammation of the lining of the stomach, often causing abdominal pain and nausea.",DA42,Gastritis
 SSG-02-Malakattu,Malakattu,Siddha,"A condition in which there is difficulty in emptying the bowels, usually associated with hardened feces.",DD93,Constipation
-SSM-01-KeelVayu,Keel vayu,Siddha,"Inflammation of one or more joints, causing pain and stiffness that can worsen with age.",FA20.Z,Rheumatoid arthritis," unspecified"
+SSM-01-KeelVayu,Keel vayu,Siddha,"Inflammation of one or more joints, causing pain and stiffness that can worsen with age.",FA20.Z,Rheumatoid arthritis
 SSM-02-Thandagavadham,Thandagavadham,Siddha,"Pain in the lower back region, often due to muscle strain or spinal issues.",ME84.2,Low back pain
 SSN-01-Manakkovai,Manakkovai,Siddha,"A mental health condition characterized by feelings of worry, anxiety, or fear that are strong enough to interfere with one's daily activities.",6B00,Anxiety
 SSE-03-NeerizhivuNoi,Neerizhivu noi,Siddha,A group of metabolic disorders characterized by a high blood sugar level over a prolonged period of time.,5A11,Type 2 diabetes mellitus
-SSC-01-AthiKuruthiAzhutham,Athi Kuruthi Azhutham,Siddha,A long-term medical condition in which the blood pressure in the arteries is persistently elevated.,BA00.Z,Hypertension," unspecified"
+SSC-01-AthiKuruthiAzhutham,Athi Kuruthi Azhutham,Siddha,A long-term medical condition in which the blood pressure in the arteries is persistently elevated.,BA00.Z,Hypertension
 SSG-03-KudalPun,Kudal pun,Siddha,"A sore that develops on the lining of the oesophagus, stomach, or small intestine.",DA63,Peptic ulcer," site unspecified"
 SSB-01-RathaSogai,Ratha sogai,Siddha,A condition characterized by a deficiency of red cells or of haemoglobin in the blood.,3A00.0,Iron deficiency anaemia
-SSG-04-ManjalKamalai,Manjal kamalai,Siddha,Yellowish pigmentation of the skin and whites of the eyes due to high bilirubin levels.,DB91,Jaundice," unspecified"
+SSG-04-ManjalKamalai,Manjal kamalai,Siddha,Yellowish pigmentation of the skin and whites of the eyes due to high bilirubin levels.,DB91,Jaundice
 SSW-01-Perumbadu,Perumbadu,Siddha,Menstrual periods with abnormally heavy or prolonged bleeding.,GA20.0,Heavy menstrual bleeding
 SSW-02-SoothagaVali,Soothaga vali,Siddha,"Painful menstruation, typically involving abdominal cramps.",GA21.0,Dysmenorrhoea
-USM-01-Waja-ul-Mafasil,Waja-ul-Mafasil,Unani,"A general term for pain and inflammation in the joints, covering conditions like arthritis.",FA20.Z,Rheumatoid arthritis," unspecified"
+USM-01-Waja-ul-Mafasil,Waja-ul-Mafasil,Unani,"A general term for pain and inflammation in the joints, covering conditions like arthritis.",FA20.Z,Rheumatoid arthritis
 USG-01-Amraz-e-Meda,Amraz-e-Meda,Unani,"A general term for disorders of the stomach and digestive system, including indigestion.",DD90,Dyspepsia
 USE-02-Dausadaf,Dausadaf,Unani,A skin disorder that causes skin cells to multiply up to 10 times faster than normal.,EA90.0,Psoriasis vulgaris
 USG-02-Iltehab-e-Kabid,Iltehab-e-Kabid,Unani,"Inflammation of the liver, often caused by a viral infection.",1E50,Viral hepatitis
@@ -40,9 +40,9 @@ USG-03-Qarah-e-Meda,Qarah-e-Meda,Unani,"A sore on the lining of the stomach, als
 USG-04-Ishal-e-Muzmin,Ishal-e-Muzmin,Unani,"A condition of having loose, liquid, or watery bowel movements lasting for more than four weeks.",DD92.0,Chronic diarrhoea
 USE-03-Bars,Bars,Unani,A disease that causes the loss of skin color in blotches.,ED61,Vitiligo
 USI-01-Humma-e-Ijama,Humma-e-Ijama,Unani,An intermittent and remittent fever caused by a protozoan parasite that invades the red blood cells.,1F41,Malaria
-USC-01-Fishar-ud-DamQawi,Fishar-ud-Dam Qawi,Unani,Persistently high arterial blood pressure.,BA00.Z,Hypertension," unspecified"
+USC-01-Fishar-ud-DamQawi,Fishar-ud-Dam Qawi,Unani,Persistently high arterial blood pressure.,BA00.Z,Hypertension
 USE-04-ZiyabetusSukkari,Ziyabetus Sukkari,Unani,A metabolic disorder that causes high blood sugar.,5A11,Type 2 diabetes mellitus
-USN-01-Suda,Suda,Unani,A pain or discomfort in the head or upper neck.,8A80.Z,Headache," unspecified"
+USN-01-Suda,Suda,Unani,A pain or discomfort in the head or upper neck.,8A80.Z,Headache
 USR-01-Sual,Sual,Unani,A reflex action that clears your airway of irritants and mucus.,MD81,Cough
 USI-02-Humma,Humma,Unani,An elevation of body temperature above the normal range of 36.5–37.5 °C (97.7–99.5 °F).,MG41,Fever
 AAG-05-Atisara,Atisara,Ayurveda,"Diarrhea, characterized by frequent loose or liquid bowel movements.",DD71,Infectious colitis
