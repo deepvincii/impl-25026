@@ -3,6 +3,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import BrandIcon from "./icons/BrandIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import FileUpload from "./FileUpload";
@@ -53,17 +54,12 @@ export default function Nav({ toggleSidebar }: NavProps) {
                             </button>
                         </li>
                         <li>
-                            <button
-                                onClick={() => {
-                                    window.open(
-                                        `${process.env.NEXT_PUBLIC_API_URL}/audit-log`,
-                                        "_blank"
-                                    );
-                                }}
+                            <Link
+                                href="/audit"
                                 className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
                                 Audit Log
-                            </button>
+                            </Link>
                         </li>
                         <li>
                             <FileUpload />
