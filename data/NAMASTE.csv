@@ -1,7 +1,7 @@
 NamasteCode,DisplayName,System,Definition,MappedICD11Code,MappedICD11Display
 AAE-01-Amavata,Amavata,Ayurveda,"A chronic inflammatory disorder affecting joints, causing pain and swelling, similar to Rheumatoid Arthritis.",FA20,Rheumatoid arthritis
-AAE-02-Sandhigatavata,Sandhigata vata,Ayurveda,"A degenerative joint disease characterized by cartilage loss, leading to pain and stiffness.",FA00.Z,Osteoarthritis, unspecified
-AAE-03-Vatarakta,Vatarakta,Ayurveda,"A metabolic disorder causing severe joint pain, redness, and tenderness, often in the big toe.",FA25.Z,Gout, unspecified
+AAE-02-Sandhigatavata,Sandhigata vata,Ayurveda,"A degenerative joint disease characterized by cartilage loss, leading to pain and stiffness.",FA00.Z,Osteoarthritis," unspecified"
+AAE-03-Vatarakta,Vatarakta,Ayurveda,"A metabolic disorder causing severe joint pain, redness, and tenderness, often in the big toe.",FA25.Z,Gout," unspecified"
 AAE-04-Katishula,Katishula,Ayurveda,"Pain localized in the lumbar region, commonly known as low back pain.",ME84.2,Low back pain
 AAE-05-GreevaGraham,Greeva Graham,Ayurveda,"Degenerative condition of the cervical spine causing neck pain, stiffness, and radiating symptoms.",FA01,Spondylosis of cervical spine
 AAN-01-Pakshaghata,Pakshaghata,Ayurveda,"Paralysis or weakness of the limbs on one side of the body, often resulting from a stroke.",8B21,Hemiplegia
@@ -9,43 +9,129 @@ AAN-02-Ardhavabhedaka,Ardhavabhedaka,Ayurveda,"A severe, recurring headache, typ
 AAR-01-Shwasa,Shwasa,Ayurveda,"A chronic respiratory condition characterized by inflammation and narrowing of the airways, causing wheezing.",CA23,Asthma
 AAG-01-Amlapitta,Amlapitta,Ayurveda,"A condition of hyperacidity characterized by indigestion, heartburn, and sour belching.",DA22,Gastro-oesophageal reflux disease
 AAG-02-Grahani,Grahani,Ayurveda,"A functional bowel disorder causing abdominal pain, bloating, and altered bowel habits, similar to IBS.",DD91,Irritable bowel syndrome
-AAG-03-Kamala,Kamala,Ayurveda,"A condition characterized by yellowing of the skin and eyes due to high levels of bilirubin.",DB91,Jaundice, unspecified
-AAG-04-Arsha,Arsha,Ayurveda,"Swollen and inflamed veins in the rectum and anus that cause discomfort and bleeding.",DC60,Haemorrhoids
+AAG-03-Kamala,Kamala,Ayurveda,A condition characterized by yellowing of the skin and eyes due to high levels of bilirubin.,DB91,Jaundice," unspecified"
 AAD-01-Kitibha,Kitibha,Ayurveda,"A skin condition causing red, itchy, scaly patches, commonly known as Psoriasis.",EA90.0,Psoriasis vulgaris
-AAD-02-Vicharchika,Vicharchika,Ayurveda,"An inflammatory skin condition resulting in itchy, red, and swollen skin, also known as Eczema.",EC80,Eczema
-AAE-06-Madhumeha,Madhumeha,Ayurveda,"A metabolic disease characterized by high blood sugar levels over a prolonged period.",5A11,Type 2 diabetes mellitus
-AAM-01-Medoroga,Medoroga,Ayurveda,"A condition of excessive body fat accumulation that presents a risk to health.",5B81,Obesity
+AAE-06-Madhumeha,Madhumeha,Ayurveda,A metabolic disease characterized by high blood sugar levels over a prolonged period.,5A11,Type 2 diabetes mellitus
+AAM-01-Medoroga,Medoroga,Ayurveda,A condition of excessive body fat accumulation that presents a risk to health.,5B81,Obesity
 AAR-02-Pratishyaya,Pratishyaya,Ayurveda,"Inflammation of the mucous membranes lining the sinuses, causing nasal congestion and facial pain.",CA01.0,Acute rhinosinusitis
 AAB-01-PanduRoga,Pandu Roga,Ayurveda,"A condition in which the blood lacks adequate healthy red blood cells, leading to fatigue.",3A00,Anaemia
 AAN-03-Anidra,Anidra,Ayurveda,"A sleep disorder characterized by difficulty falling asleep, staying asleep, or both.",7A60,Insomnia
-AAC-01-RaktaGataVata,Rakta Gata Vata,Ayurveda,"A condition of persistently elevated blood pressure in the arteries.",BA00.Z,Hypertension, unspecified
-SSE-01-Kaalanjagapadai,Kaalanjaga padai,Siddha,"A chronic skin disease causing cells to build up rapidly on the surface of the skin.",EA90.0,Psoriasis vulgaris
+AAC-01-RaktaGataVata,Rakta Gata Vata,Ayurveda,A condition of persistently elevated blood pressure in the arteries.,BA00.Z,Hypertension," unspecified"
+SSE-01-Kaalanjagapadai,Kaalanjaga padai,Siddha,A chronic skin disease causing cells to build up rapidly on the surface of the skin.,EA90.0,Psoriasis vulgaris
 SSR-01-IraippuNoi,Iraippu noi,Siddha,"A respiratory condition marked by spasms in the bronchi of the lungs, causing difficulty in breathing.",CA23,Asthma
 SSG-01-Gunmam,Gunmam,Siddha,"Inflammation of the lining of the stomach, often causing abdominal pain and nausea.",DA42,Gastritis
 SSG-02-Malakattu,Malakattu,Siddha,"A condition in which there is difficulty in emptying the bowels, usually associated with hardened feces.",DD93,Constipation
-SSM-01-KeelVayu,Keel vayu,Siddha,"Inflammation of one or more joints, causing pain and stiffness that can worsen with age.",FA20.Z,Rheumatoid arthritis, unspecified
+SSM-01-KeelVayu,Keel vayu,Siddha,"Inflammation of one or more joints, causing pain and stiffness that can worsen with age.",FA20.Z,Rheumatoid arthritis," unspecified"
 SSM-02-Thandagavadham,Thandagavadham,Siddha,"Pain in the lower back region, often due to muscle strain or spinal issues.",ME84.2,Low back pain
-SSE-02-Karappan,Karappan,Siddha,"A general term for inflammatory skin conditions that cause itchiness, dry skin, and rashes.",EC80,Eczema
 SSN-01-Manakkovai,Manakkovai,Siddha,"A mental health condition characterized by feelings of worry, anxiety, or fear that are strong enough to interfere with one's daily activities.",6B00,Anxiety
-SSE-03-NeerizhivuNoi,Neerizhivu noi,Siddha,"A group of metabolic disorders characterized by a high blood sugar level over a prolonged period of time.",5A11,Type 2 diabetes mellitus
-SSC-01-AthiKuruthiAzhutham,Athi Kuruthi Azhutham,Siddha,"A long-term medical condition in which the blood pressure in the arteries is persistently elevated.",BA00.Z,Hypertension, unspecified
-SSG-03-KudalPun,Kudal pun,Siddha,"A sore that develops on the lining of the oesophagus, stomach, or small intestine.",DA63,Peptic ulcer, site unspecified
-SSB-01-RathaSogai,Ratha sogai,Siddha,"A condition characterized by a deficiency of red cells or of haemoglobin in the blood.",3A00.0,Iron deficiency anaemia
-SSG-04-ManjalKamalai,Manjal kamalai,Siddha,"Yellowish pigmentation of the skin and whites of the eyes due to high bilirubin levels.",DB91,Jaundice, unspecified
-SSW-01-Perumbadu,Perumbadu,Siddha,"Menstrual periods with abnormally heavy or prolonged bleeding.",GA20.0,Heavy menstrual bleeding
+SSE-03-NeerizhivuNoi,Neerizhivu noi,Siddha,A group of metabolic disorders characterized by a high blood sugar level over a prolonged period of time.,5A11,Type 2 diabetes mellitus
+SSC-01-AthiKuruthiAzhutham,Athi Kuruthi Azhutham,Siddha,A long-term medical condition in which the blood pressure in the arteries is persistently elevated.,BA00.Z,Hypertension," unspecified"
+SSG-03-KudalPun,Kudal pun,Siddha,"A sore that develops on the lining of the oesophagus, stomach, or small intestine.",DA63,Peptic ulcer," site unspecified"
+SSB-01-RathaSogai,Ratha sogai,Siddha,A condition characterized by a deficiency of red cells or of haemoglobin in the blood.,3A00.0,Iron deficiency anaemia
+SSG-04-ManjalKamalai,Manjal kamalai,Siddha,Yellowish pigmentation of the skin and whites of the eyes due to high bilirubin levels.,DB91,Jaundice," unspecified"
+SSW-01-Perumbadu,Perumbadu,Siddha,Menstrual periods with abnormally heavy or prolonged bleeding.,GA20.0,Heavy menstrual bleeding
 SSW-02-SoothagaVali,Soothaga vali,Siddha,"Painful menstruation, typically involving abdominal cramps.",GA21.0,Dysmenorrhoea
-USM-01-Waja-ul-Mafasil,Waja-ul-Mafasil,Unani,"A general term for pain and inflammation in the joints, covering conditions like arthritis.",FA20.Z,Rheumatoid arthritis, unspecified
+USM-01-Waja-ul-Mafasil,Waja-ul-Mafasil,Unani,"A general term for pain and inflammation in the joints, covering conditions like arthritis.",FA20.Z,Rheumatoid arthritis," unspecified"
 USG-01-Amraz-e-Meda,Amraz-e-Meda,Unani,"A general term for disorders of the stomach and digestive system, including indigestion.",DD90,Dyspepsia
-USE-01-Nar-e-Farsi,Nar-e-Farsi,Unani,"A condition making your skin red and itchy, a form of chronic dermatitis.",EC80,Eczema
-USE-02-Dausadaf,Dausadaf,Unani,"A skin disorder that causes skin cells to multiply up to 10 times faster than normal.",EA90.0,Psoriasis vulgaris
+USE-02-Dausadaf,Dausadaf,Unani,A skin disorder that causes skin cells to multiply up to 10 times faster than normal.,EA90.0,Psoriasis vulgaris
 USG-02-Iltehab-e-Kabid,Iltehab-e-Kabid,Unani,"Inflammation of the liver, often caused by a viral infection.",1E50,Viral hepatitis
-USU-01-Hasat-ul-Kuliya,Hasat-ul-Kuliya,Unani,"Hard deposits made of minerals and salts that form inside the kidneys.",GB80,Nephrolithiasis
+USU-01-Hasat-ul-Kuliya,Hasat-ul-Kuliya,Unani,Hard deposits made of minerals and salts that form inside the kidneys.,GB80,Nephrolithiasis
 USG-03-Qarah-e-Meda,Qarah-e-Meda,Unani,"A sore on the lining of the stomach, also known as a gastric ulcer.",DA63.0,Gastric ulcer
 USG-04-Ishal-e-Muzmin,Ishal-e-Muzmin,Unani,"A condition of having loose, liquid, or watery bowel movements lasting for more than four weeks.",DD92.0,Chronic diarrhoea
-USE-03-Bars,Bars,Unani,"A disease that causes the loss of skin color in blotches.",ED61,Vitiligo
-USI-01-Humma-e-Ijama,Humma-e-Ijama,Unani,"An intermittent and remittent fever caused by a protozoan parasite that invades the red blood cells.",1F41,Malaria
-USC-01-Fishar-ud-DamQawi,Fishar-ud-Dam Qawi,Unani,"Persistently high arterial blood pressure.",BA00.Z,Hypertension, unspecified
-USE-04-ZiyabetusSukkari,Ziyabetus Sukkari,Unani,"A metabolic disorder that causes high blood sugar.",5A11,Type 2 diabetes mellitus
-USN-01-Suda,Suda,Unani,"A pain or discomfort in the head or upper neck.",8A80.Z,Headache, unspecified
-USR-01-Sual,Sual,Unani,"A reflex action that clears your airway of irritants and mucus.",MD81,Cough
-USI-02-Humma,Humma,Unani,"An elevation of body temperature above the normal range of 36.5–37.5 °C (97.7–99.5 °F).",MG41,Fever
+USE-03-Bars,Bars,Unani,A disease that causes the loss of skin color in blotches.,ED61,Vitiligo
+USI-01-Humma-e-Ijama,Humma-e-Ijama,Unani,An intermittent and remittent fever caused by a protozoan parasite that invades the red blood cells.,1F41,Malaria
+USC-01-Fishar-ud-DamQawi,Fishar-ud-Dam Qawi,Unani,Persistently high arterial blood pressure.,BA00.Z,Hypertension," unspecified"
+USE-04-ZiyabetusSukkari,Ziyabetus Sukkari,Unani,A metabolic disorder that causes high blood sugar.,5A11,Type 2 diabetes mellitus
+USN-01-Suda,Suda,Unani,A pain or discomfort in the head or upper neck.,8A80.Z,Headache," unspecified"
+USR-01-Sual,Sual,Unani,A reflex action that clears your airway of irritants and mucus.,MD81,Cough
+USI-02-Humma,Humma,Unani,An elevation of body temperature above the normal range of 36.5–37.5 °C (97.7–99.5 °F).,MG41,Fever
+AAG-05-Atisara,Atisara,Ayurveda,"Diarrhea, characterized by frequent loose or liquid bowel movements.",DD71,Infectious colitis
+AAG-06-Vibandha,Vibandha,Ayurveda,"Constipation, a condition with difficulty in emptying the bowels.",DD93,Constipation
+AAG-07-Chhardi,Chhardi,Ayurveda,"Vomiting, the forceful expulsion of stomach contents.",MD90,Nausea or vomiting
+AAG-08-Agnimandya,Agnimandya,Ayurveda,"Impaired digestive fire leading to indigestion, loss of appetite, and bloating.",DD90,Dyspepsia
+AAE-07-Gridhrasi,Gridhrasi,Ayurveda,"Pain radiating along the sciatic nerve, running down one or both legs from the lower back.",ME84.1,Sciatica
+AAE-08-Manyasthambha,Manyasthambha,Ayurveda,"Stiffness and pain in the neck, often associated with cervical spondylosis.",FA01,Spondylosis of cervical spine
+AAE-09-Janushula,Janushula,Ayurveda,"Pain localized in the knee joint, which can be due to various causes like arthritis or injury.",ME92.0,Knee pain
+AAD-03-Shvitra,Shvitra,Ayurveda,"A condition causing loss of skin color in patches, also known as Vitiligo or Leucoderma.",ED61,Vitiligo
+AAD-04-Dadru,Dadru,Ayurveda,"A fungal infection of the skin characterized by a ring-shaped, red, itchy rash.",1F26,Dermatophytosis
+AAD-05-Pama,Pama,Ayurveda,"A contagious skin infestation caused by a mite, resulting in intense itching.",1G04,Scabies
+AAN-04-Apasmara,Apasmara,Ayurveda,"A neurological disorder marked by sudden recurrent episodes of sensory disturbance or convulsions, i.e., Epilepsy.",8A60,Epilepsy
+AAN-05-Kampavata,Kampavata,Ayurveda,"A progressive nervous system disorder that affects movement, causing tremors and stiffness, similar to Parkinson's disease.",8A00.0,Parkinson disease
+AMN-01-Unmada,Unmada,Ayurveda,"A severe mental disorder characterized by psychosis, disorganized thoughts, and a distorted perception of reality.",6A20,Schizophrenia
+AMN-02-Chittodvega,Chittodvega,Ayurveda,"A mental health condition characterized by feelings of worry, anxiety, or fear.",6B00,Anxiety disorder
+ASR-01-Asrigdara,Asrigdara,Ayurveda,"Excessive or prolonged menstrual bleeding, also known as Menorrhagia.",GA20.0,Heavy menstrual bleeding
+ASR-02-Shwetapradara,Shwetapradara,Ayurveda,"A condition with whitish or yellowish discharge from the vagina, i.e., Leucorrhea.",GA01.0,Leukorrhea
+ASR-03-Vandhyatva,Vandhyatva,Ayurveda,"The inability to conceive after regular unprotected intercourse, corresponding to infertility.",GA30,Female infertility
+AUV-01-Mutrakrichhra,Mutrakrichhra,Ayurveda,"Painful or difficult urination, often a symptom of a urinary tract infection.",GB00,Dysuria
+AUV-02-Ashmari,Ashmari,Ayurveda,"Hard deposits of minerals and salts that form inside the kidneys or bladder, i.e., urinary stones.",GB80,Nephrolithiasis
+AEY-01-Timira,Timira,Ayurveda,"Clouding of the lens in the eye which leads to a decrease in vision, known as a cataract.",9B11,Cataract
+AEY-02-Netrabhishyanda,Netrabhishyanda,Ayurveda,"Inflammation or infection of the outer membrane of the eyeball and the inner eyelid, i.e., Conjunctivitis.",9A00,Conjunctivitis
+AEY-03-Kacha,Kacha,Ayurveda,"A group of eye conditions that damage the optic nerve, often caused by abnormally high pressure in the eye, i.e., Glaucoma.",9C61,Glaucoma
+AEN-01-Karnashula,Karnashula,Ayurveda,"Pain in the ear, also known as earache or otalgia.",AB11,Otalgia
+AEN-02-Tundikeri,Tundikeri,Ayurveda,"Inflammation of the tonsils, typically caused by a viral or bacterial infection.",CA03,Tonsillitis
+AEN-03-Galaganda,Galaganda,Ayurveda,"An abnormal enlargement of the thyroid gland, resulting in a swelling in the neck.",5A00,Goitre
+AGN-01-Jwara,Jwara,Ayurveda,"An elevation of body temperature above the normal range, commonly known as fever.",MG41,Fever
+AGN-02-Shotha,Shotha,Ayurveda,"Swelling caused by excess fluid trapped in the body's tissues, also known as edema.",MG23,Oedema
+AGN-03-Krimi Roga,Krimi Roga,Ayurveda,"Infestation with parasitic worms, particularly intestinal worms.",1F60,Intestinal helminthiasis
+APD-02-Phakka Roga,Phakka Roga,Ayurveda,"A nutritional deficiency disorder in children caused by a lack of vitamin D, leading to soft and weak bones, i.e., Rickets.",5C52.0,Rickets
+AAR-03-Kasa,Kasa,Ayurveda,"A sudden, forceful hacking sound to release air and clear an irritation in the throat or airway, i.e., Cough.",MD81,Cough
+AAR-04-Rajayakshma,Rajayakshma,Ayurveda,"An infectious disease usually caused by Mycobacterium tuberculosis (MTB) bacteria, primarily affecting the lungs.",1B10,Tuberculosis
+AAC-02-Hridroga,Hridroga,Ayurveda,"A general term for a range of conditions affecting the heart, corresponding to heart disease.",BA8Z,"Heart disease, unspecified"
+SSG-05-Azhal Noi,Azhal Noi,Siddha,"A digestive disorder where stomach acid frequently flows back into the tube connecting your mouth and stomach (esophagus).",DA22,Gastro-oesophageal reflux disease
+SSG-06-Seriyamai,Seriyamai,Siddha,"Discomfort in the upper abdomen, described as burning sensation, bloating or gassiness, nausea, or feeling full too quickly.",DD90,Dyspepsia
+SSM-03-Azhal Keel Vayu,Azhal Keel Vayu,Siddha,"A form of inflammatory arthritis characterized by recurrent attacks of a red, tender, hot, and swollen joint, i.e., Gout.",FA25.Z,"Gout, unspecified"
+SSM-04-Elumbu Uruki Noi,Elumbu Uruki Noi,Siddha,"A condition in which bones become weak and brittle, making them more susceptible to fractures.",FB80.1,Osteoporosis
+SSE-04-Venkuttam,Venkuttam,Siddha,"A long-term condition where pale white patches develop on the skin, caused by the lack of melanin.",ED61,Vitiligo
+SSE-05-Themal,Themal,Siddha,"A common fungal infection of the skin that results in small, discolored patches, i.e., Pityriasis versicolor.",1F2D.2,Pityriasis versicolor
+SSE-06-Sori,Sori,Siddha,"An itchy skin condition caused by a tiny burrowing mite called Sarcoptes scabiei.",1G04,Scabies
+SSN-02-Valippu Noi,Valippu Noi,Siddha,"A central nervous system disorder in which brain activity becomes abnormal, causing seizures.",8A60,Epilepsy
+SSN-03-Thalai vali,Thalai vali,Siddha,"Pain in any region of the head, which can occur on one or both sides.",8A80.Z,"Headache, unspecified"
+SSN-04-Pitham,Pitham,Siddha,"A sensation of spinning or dizziness, often associated with problems of the inner ear or brain.",MC11,Vertigo
+SSR-02-Eerumbal,Eerumbal,Siddha,"A reflex action that clears your airway of irritants and mucus, i.e., Cough.",MD81,Cough
+SSR-03-Jaladosham,Jaladosham,Siddha,"A mild viral infection of the nose and throat, commonly known as the common cold.",CA00,Common cold
+SSW-03-Soothaga Kattu,Soothaga Kattu,Siddha,"The absence of menstruation — one or more missed menstrual periods, i.e., Amenorrhea.",GA20.1,Amenorrhoea
+SSW-04-Karuppai Katti,Karuppai Katti,Siddha,"Noncancerous growths of the uterus that often appear during childbearing years, also known as Uterine Fibroids.",GA40.0,Leiomyoma of uterus
+SUV-01-Neerkaduppu,Neerkaduppu,Siddha,"Pain or discomfort when urinating, typically a sharp, burning sensation, i.e., Dysuria.",GB00,Dysuria
+SUV-02-Kalladaippu,Kalladaippu,Siddha,"Solid masses made of crystals that originate in the kidneys, but can be found at any point in the urinary tract.",GB80,Nephrolithiasis
+SEY-01-Kan Pongi Vekkadu,Kan Pongi Vekkadu,Siddha,"Inflammation of the transparent membrane that lines the eyelid and eyeball, i.e., Conjunctivitis.",9A00,Conjunctivitis
+SEY-02-Kan Paarvai Kuraivu,Kan Paarvai Kuraivu,Siddha,"A general term for reduced vision or vision impairment not correctable by standard glasses or contact lenses.",9D90,Visual impairment
+SEY-03-Kan Puraai,Kan Puraai,Siddha,"A dense, cloudy area that forms in the lens of the eye, also known as a cataract.",9B11,Cataract
+SEN-01-Kaadhu Vali,Kaadhu Vali,Siddha,"Pain in one or both ears, which can be sharp, dull, or burning, also known as Otalgia.",AB11,Otalgia
+SEN-02-Mookadaippu,Mookadaippu,Siddha,"A stuffy nose, or nasal congestion, is usually a symptom of another health problem such as a sinus infection.",MA11,Nasal obstruction
+SGN-01-Suram,Suram,Siddha,"A temporary increase in your body temperature, often due to an illness, i.e., Fever.",MG41,Fever
+SGN-02-Veekkam,Veekkam,Siddha,"Puffiness caused by excess fluid trapped in the body's tissues, also known as edema.",MG23,Oedema
+SGN-03-Udal Paruman,Udal Paruman,Siddha,"A complex disease involving an excessive amount of body fat, also known as Obesity.",5B81,Obesity
+SMD-01-Vatha Noi,Vatha Noi,Siddha,"A general term for degenerative disorders, particularly affecting the joints, similar to Osteoarthritis.",FA00.Z,"Osteoarthritis, unspecified"
+SPD-01-Maantham,Maantham,Siddha,"A common pediatric condition in Siddha, characterized by indigestion, fever, and lethargy.",DD90,Dyspepsia
+SPD-02-Kanai,Kanai,Siddha,"A pediatric respiratory condition with wheezing and difficult breathing, similar to Bronchiolitis.",CB20,Bronchiolitis
+SSH-01-Thookaminmai,Thookaminmai,Siddha,"Persistent problems falling and staying asleep, known as Insomnia.",7A60,Insomnia
+SSC-02-Maaradaipu,Maaradaipu,Siddha,"A serious medical emergency in which the blood supply to the heart is suddenly blocked, usually by a blood clot.",BA41.0,Acute myocardial infarction
+SSB-02-Pandu,Pandu,Siddha,"A condition marked by a deficiency of red blood cells or of hemoglobin in the blood, resulting in pallor and weariness.",3A00,Anaemia
+USM-02-Niqris,Niqris,Unani,"A type of arthritis causing sudden, severe attacks of pain, swelling, redness and tenderness in the joints, i.e., Gout.",FA25.Z,"Gout, unspecified"
+USM-03-Waja-ul-Qutn,Waja-ul-Qutn,Unani,"Pain felt in the lower back, also known as lumbago or low back pain.",ME84.2,Low back pain
+USN-02-Sara,Sara,Unani,"A neurological condition involving the brain that makes people more susceptible to having recurrent seizures, i.e., Epilepsy.",8A60,Epilepsy
+USN-03-Malikhuliya,Malikhuliya,Unani,"A mood disorder causing a persistent feeling of sadness and loss of interest, also known as Depression.",6A70,Depressive episode
+USN-04-Nisyan,Nisyan,Unani,"The loss of memories, such as facts, information and experiences, also known as Amnesia.",MB21,Amnesia
+USN-05-Shaqiqa,Shaqiqa,Unani,"A headache that can cause severe throbbing pain or a pulsing sensation, usually on one side of the head, i.e., Migraine.",8A80,Migraine
+USG-06-Qabz,Qabz,Unani,"Infrequent bowel movements or difficult passage of stools that persists for several weeks or longer, i.e., Constipation.",DD93,Constipation
+USG-07-Su-ul-Hazm,Su-ul-Hazm,Unani,"Persistent or recurrent pain or discomfort in the upper abdomen, also known as Indigestion or Dyspepsia.",DD90,Dyspepsia
+USE-05-Bahaq,Bahaq,Unani,"A fungal infection that causes small, discolored patches on the skin, often Pityriasis.",1F2D.2,Pityriasis versicolor
+USE-06-Juzam,Juzam,Unani,"A chronic infectious disease caused by Mycobacterium leprae, primarily affecting the skin and nerves, i.e., Leprosy.",1B21,Leprosy
+USE-07-Jarab,Jarab,Unani,"An infestation of the skin by the human itch mite, i.e., Scabies.",1G04,Scabies
+USR-02-Nazla,Nazla,Unani,"A general term for coryza or the common cold, involving inflammation of the mucous membranes in the nose.",CA00,Common cold
+USR-03-Zeequn Nafas,Zeequn Nafas,Unani,"A condition in which your airways narrow and swell and may produce extra mucus, corresponding to Asthma.",CA23,Asthma
+USC-02-Khafaqan,Khafaqan,Unani,"A fluttering, or a pounding or racing heart, which can be triggered by stress, exercise, or medication, i.e., Palpitations.",MC82,Palpitations
+USC-03-Zof-e-Qalb,Zof-e-Qalb,Unani,"A general term for weakness of the heart, potentially mapping to conditions like Cardiomyopathy or Heart Failure.",BB20,Cardiomyopathy
+UWH-01-Sailan-ur-Rahem,Sailan-ur-Rahem,Unani,"A thick, whitish or yellowish vaginal discharge, also known as Leucorrhea.",GA01.0,Leukorrhea
+UWH-02-Kasrat-e-Tams,Kasrat-e-Tams,Unani,"Menstrual bleeding that is abnormally heavy or prolonged, also known as Menorrhagia.",GA20.0,Heavy menstrual bleeding
+UWH-03-Ehtebas-e-Tams,Ehtebas-e-Tams,Unani,"The absence of menstruation, often defined as missing one or more menstrual periods, i.e., Amenorrhea.",GA20.1,Amenorrhoea
+USU-03-Usr-ul-Baul,Usr-ul-Baul,Unani,"Pain during urination, a common symptom of urinary tract infections.",GB00,Dysuria
+UEY-01-Ramad,Ramad,Unani,"Inflammation of the conjunctiva, the tissue that lines the inside of the eyelids, i.e., Conjunctivitis.",9A00,Conjunctivitis
+UEY-02-Nazul-ul-Ma,Nazul-ul-Ma,Unani,"The clouding of the normally clear lens of the eye, also known as a Cataract.",9B11,Cataract
+UEN-01-Waja-ul-Uzn,Waja-ul-Uzn,Unani,"Pain or discomfort in the ear, also known as Otalgia.",AB11,Otalgia
+UEN-02-Warm-e-Lauzatain,Warm-e-Lauzatain,Unani,"Inflammation of the two oval-shaped pads of tissue at the back of the throat, i.e., Tonsillitis.",CA03,Tonsillitis
+UGN-01-Istisqa,Istisqa,Unani,"The accumulation of fluid in the peritoneal cavity, causing abdominal swelling, i.e., Ascites.",DD31,Ascites
+UGN-02-Yarqan,Yarqan,Unani,"A condition in which the skin, whites of the eyes and mucous membranes turn yellow because of a high level of bilirubin.",DB91,"Jaundice, unspecified"
+UMD-01-Da-ul-Feel,Da-ul-Feel,Unani,"A parasitic disease caused by filarial worms, leading to swelling of limbs, i.e., Elephantiasis (Filariasis).",1F70,Lymphatic filariasis
+UMS-01-Faqr-ud-Dam,Faqr-ud-Dam,Unani,"A decrease in the total amount of red blood cells or hemoglobin in the blood, i.e., Anemia.",3A00,Anaemia
+UMH-01-Sahar,Sahar,Unani,"A disorder characterized by difficulty in falling asleep or staying asleep, i.e., Insomnia.",7A60,Insomnia
