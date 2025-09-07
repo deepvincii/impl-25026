@@ -16,8 +16,6 @@ async function aiSearch(req, res) {
 
         console.log(results);
 
-        
-
         return res.status(200).json({
             success: true,
             results: results,
