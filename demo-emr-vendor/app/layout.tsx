@@ -5,6 +5,7 @@ import "./custom.css";
 import { ThemeProvider } from "./context/theme-provider";
 import { TranslationProvider } from "./context/TranslationContext";
 import { ProblemListProvider } from "./context/ProblemListContext";
+import { PatientProvider } from "./context/PatientContext";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -37,9 +38,11 @@ export default function RootLayout({
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <ProblemListProvider>
-                        <TranslationProvider>{children}</TranslationProvider>
-                    </ProblemListProvider>
+                    <PatientProvider>
+                        <ProblemListProvider>
+                            <TranslationProvider>{children}</TranslationProvider>
+                        </ProblemListProvider>
+                    </PatientProvider>
                 </ThemeProvider>
             </body>
         </html>

@@ -1,7 +1,20 @@
 "use client";
 import { toast } from "sonner";
 
-import { createContext, useState, ReactNode, useContext } from "react";
+import {
+    createContext,
+    useState,
+    ReactNode,
+    useContext,
+    useEffect,
+} from "react";
+import { usePatient } from "./PatientContext";
+
+interface Problem {
+    id: number;
+    patient_id: number;
+    problem: string;
+}
 
 interface Code {
     code: string;
@@ -31,8 +44,9 @@ interface Consent {
 }
 
 interface ProblemListContextType {
-    conditions: { condition: Code; consent?: Consent }[];
+    conditions: Problem[];
     addCondition: (condition: Code, consent?: Consent) => Promise<void>;
+    deleteCondition: (problemId: number) => Promise<void>;
     saveConditions: () => Promise<void>;
 }
 
@@ -41,9 +55,30 @@ const ProblemListContext = createContext<ProblemListContextType | undefined>(
 );
 
 export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
-    const [conditions, setConditions] = useState<{ condition: Code; consent?: Consent }[]>([]);
+    const { selectedPatient } = usePatient();
+    const [conditions, setConditions] = useState<Problem[]>([]);
+
+    useEffect(() => {
+        const fetchProblems = async () => {
+            if (selectedPatient) {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/patients/${selectedPatient.id}/problems`
+                );
+                const data = await res.json();
+                setConditions(data);
+            } else {
+                setConditions([]);
+            }
+        };
+        fetchProblems();
+    }, [selectedPatient]);
 
     const addCondition = async (condition: Code, consent?: Consent) => {
+        if (!selectedPatient) {
+            toast.error("Please select a patient first.");
+            return;
+        }
+
         const res = await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}/fhir/ConceptMap/$translate`,
             {
@@ -60,7 +95,9 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
         );
         const data = await res.json();
         const match = data.parameter.find((p: any) => p.name === "match");
-        const concept = match?.part?.[0]?.part?.find((p: any) => p.name === "concept");
+        const concept = match?.part?.[0]?.part?.find(
+            (p: any) => p.name === "concept"
+        );
         const icdCode = concept?.valueCoding?.code;
 
         const newCondition = {
@@ -68,19 +105,50 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
             icdCode,
         };
 
-        setConditions((prev) => [...prev, { condition: newCondition, consent }]);
+        const problemRes = await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL}/api/patients/${selectedPatient.id}/problems`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    problem: JSON.stringify({
+                        condition: newCondition,
+                        consent,
+                    }),
+                }),
+            }
+        );
+        const problemData = await problemRes.json();
+        setConditions((prev) => [...prev, problemData]);
+    };
+
+    const deleteCondition = async (problemId: number) => {
+        await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL}/api/problems/${problemId}`,
+            {
+                method: "DELETE",
+            }
+        );
+        setConditions((prev) => prev.filter((c) => c.id !== problemId));
     };
 
     const saveConditions = async () => {
+        if (!selectedPatient) {
+            toast.error("Please select a patient first.");
+            return;
+        }
+
         const patientEntry = {
             fullUrl: "urn:uuid:8c3dce74-c7a4-4b59-8e3d-b4a9a5e8b3c8", // This UUID should ideally be dynamic
             resource: {
                 resourceType: "Patient",
-                id: "example-patient", // Example ID
+                id: selectedPatient.id.toString(),
                 name: [
                     {
-                        family: "Doe",
-                        given: ["John"],
+                        family: selectedPatient.name,
+                        given: [selectedPatient.name],
                     },
                 ],
                 gender: "male",
@@ -116,7 +184,8 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
             },
         };
 
-        const entries = conditions.flatMap(({ condition, consent }) => {
+        const entries = conditions.flatMap((p) => {
+            const { condition, consent } = JSON.parse(p.problem);
             const conditionEntry = {
                 fullUrl: `urn:uuid:${crypto.randomUUID()}`,
                 resource: condition,
@@ -175,7 +244,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                     },
                 },
             });
-            setConditions([]); // Clear conditions after successful save
+            // Keep conditions visible after successful save
         } catch (error) {
             toast.error("Save failed", {
                 action: {
@@ -194,7 +263,12 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
 
     return (
         <ProblemListContext.Provider
-            value={{ conditions, addCondition, saveConditions }}
+            value={{
+                conditions,
+                addCondition,
+                deleteCondition,
+                saveConditions,
+            }}
         >
             {children}
         </ProblemListContext.Provider>
