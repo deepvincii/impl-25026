@@ -20,7 +20,8 @@
         "csv-parser": "^3.2.0",
         "express": "^5.1.0",
         "lucide-react": "^0.542.0",
+        "multer": "^1.4.5-lts.1",
         "next-themes": "^0.4.6",
-        "multer": "^1.4.5-lts.1"
+        "sqlite3": "^5.1.7"
     }
 }
