@@ -13,6 +13,8 @@ const getISTTimestamp = require("./utils/getISTTimestamp.js");
 const { createConsent, getConsent } = require("./controllers/consentController.js");
 const { uploadCsv } = require("./controllers/fileUpload.js");
 const { getStatus } = require("./controllers/status.js");
+const { addPatient, getPatients, deletePatient } = require("./controllers/patientController.js");
+const { getProblems, addProblem, deleteProblem } = require("./controllers/problemListController.js");
 const multer = require("multer");
 
 const upload = multer({ storage: multer.memoryStorage() });
@@ -66,6 +68,16 @@ app.post("/upload-csv", upload.single('file'), uploadCsv);
 
 // get status
 app.get("/api/status", getStatus);
+
+// patients
+app.post("/api/patients", addPatient);
+app.get("/api/patients", getPatients);
+app.delete("/api/patients/:id", deletePatient);
+
+// problem lists
+app.get("/api/patients/:patientId/problems", getProblems);
+app.post("/api/patients/:patientId/problems", addProblem);
+app.delete("/api/problems/:problemId", deleteProblem);
 
 // consent
 app.post("/api/fhir/Consent", createConsent);
