@@ -139,7 +139,10 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                           <thead>
                                                               <tr>
                                                                   <th className="p-1 text-xs">
-                                                                      Code
+                                                                      Namaste Code
+                                                                  </th>
+                                                                  <th className="p-1 text-xs">
+                                                                      ICD-11 Code
                                                                   </th>
                                                                   <th className="p-1 text-xs">
                                                                       Name
@@ -186,6 +189,11 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                                                       <td className="p-1 text-xs">
                                                                                           {
                                                                                               item.NamasteCode
+                                                                                          }
+                                                                                      </td>
+                                                                                      <td className="p-1 text-xs">
+                                                                                          {
+                                                                                              item.MappedICD11Code
                                                                                           }
                                                                                       </td>
                                                                                       <td className="p-1 text-xs">
