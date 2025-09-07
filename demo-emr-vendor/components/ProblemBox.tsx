@@ -89,7 +89,10 @@ export default function ProblemBox() {
     );
 
     return (
-        <div id="problem-box" className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border">
+        <div
+            id="problem-box"
+            className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border"
+        >
             <Toaster richColors position="bottom-right" />
             <div className="flex flex-col md:flex-row justify-between ">
                 <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">
