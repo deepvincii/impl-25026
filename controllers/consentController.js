@@ -1,4 +1,4 @@
-const { randomUUID } = require('crypto');
+const { randomUUID } = require("crypto");
 
 const consents = {}; // In-memory storage for consents
 
