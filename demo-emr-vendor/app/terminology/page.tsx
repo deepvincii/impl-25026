@@ -573,7 +573,3 @@ export default function TerminologyPage() {
         </div>
     );
 }
-
-
-
-
