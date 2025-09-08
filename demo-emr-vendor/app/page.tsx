@@ -5,12 +5,15 @@ import Nav from "@/components/Nav";
 import SearchBox from "@/components/SearchBox";
 import TranslateBox from "@/components/TranslateBox";
 import ProblemBox from "@/components/ProblemBox";
+import PatientHistory from "@/components/PatientHistory";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PatientBox } from "@/components/PatientBox";
 import AiSidebar from "@/components/AiSidebar";
 import Tour from "@/components/Tour";
 
 export default function Home() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState<string>("workspace");
 
     useEffect(() => {
         const checkScreenSize = () => {
@@ -28,6 +31,19 @@ export default function Home() {
             // The Tour component will automatically start the tour if the tour-button is present
             // and the driver.js useEffect runs.
         }
+    }, []);
+
+    useEffect(() => {
+        const applyHash = () => {
+            if (window.location.hash === "#history") {
+                setActiveTab("history");
+            } else {
+                setActiveTab("workspace");
+            }
+        };
+        applyHash();
+        window.addEventListener("hashchange", applyHash);
+        return () => window.removeEventListener("hashchange", applyHash);
     }, []);
 
     return (
@@ -52,11 +68,11 @@ export default function Home() {
                     <main className="flex-1 p-4 md:p-8 overflow-y-auto">
                         <div className="max-w-screen-xl mx-auto flex flex-col gap-8">
                             <SearchBox />
+                            <TranslateBox />
                             <div className="flex flex-col md:flex-row justify-center gap-8 md:items-start">
                                 <PatientBox />
                                 <ProblemBox />
                             </div>
-                            <TranslateBox />
                         </div>
                     </main>
                 </div>
