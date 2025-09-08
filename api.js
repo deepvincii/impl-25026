@@ -10,11 +10,22 @@ const { writeAuditLog } = require("./utils/auditLogger.js");
 const { AISearchService } = require("./services/aiService.js");
 const getClientIp = require("./utils/getClientIP.js");
 const getISTTimestamp = require("./utils/getISTTimestamp.js");
-const { createConsent, getConsent } = require("./controllers/consentController.js");
+const {
+    createConsent,
+    getConsent,
+} = require("./controllers/consentController.js");
 const { uploadCsv } = require("./controllers/fileUpload.js");
 const { getStatus } = require("./controllers/status.js");
-const { addPatient, getPatients, deletePatient } = require("./controllers/patientController.js");
-const { getProblems, addProblem, deleteProblem } = require("./controllers/problemListController.js");
+const {
+    addPatient,
+    getPatients,
+    deletePatient,
+} = require("./controllers/patientController.js");
+const {
+    getProblems,
+    addProblem,
+    deleteProblem,
+} = require("./controllers/problemListController.js");
 const multer = require("multer");
 
 const upload = multer({ storage: multer.memoryStorage() });
@@ -64,7 +75,7 @@ app.post("/fhir/ai-search", aiSearch);
 app.post("/fhir/bundle", authMiddleware, fhirBundleUpload);
 
 // upload csv
-app.post("/upload-csv", upload.single('file'), uploadCsv);
+app.post("/upload-csv", upload.single("file"), uploadCsv);
 
 // get status
 app.get("/api/status", getStatus);
@@ -82,6 +93,17 @@ app.delete("/api/problems/:problemId", deleteProblem);
 // consent
 app.post("/api/fhir/Consent", createConsent);
 app.get("/api/fhir/Consent/:id", getConsent);
+
+// FHIR Bundle management
+const {
+    getBundles,
+    getBundleById,
+    getPatientBundles,
+} = require("./controllers/bundleController.js");
+app.get("/api/bundles", getBundles);
+app.get("/api/bundles/:id", getBundleById);
+app.get("/api/patients/:patientId/bundles", getPatientBundles);
+app.post("/api/bundles/upload", fhirBundleUpload);
 
 app.get("/audit-log", (req, res) => {
     const fs = require("fs");

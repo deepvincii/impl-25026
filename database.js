@@ -33,6 +33,34 @@ db.serialize(() => {
     problem TEXT NOT NULL,
     FOREIGN KEY (patient_id) REFERENCES patients (id)
   )`);
+
+    // FHIR Bundles table
+    db.run(`CREATE TABLE IF NOT EXISTS fhir_bundles (
+    id TEXT PRIMARY KEY,
+    patient_id INTEGER,
+    encounter_id TEXT,
+    bundle_type TEXT NOT NULL,
+    status TEXT DEFAULT 'success',
+    timestamp TEXT NOT NULL,
+    bundle_data TEXT NOT NULL,
+    total_resources INTEGER DEFAULT 0,
+    dual_coded_resources INTEGER DEFAULT 0,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (patient_id) REFERENCES patients (id)
+  )`);
+
+    // FHIR Resources table for individual resource tracking
+    db.run(`CREATE TABLE IF NOT EXISTS fhir_resources (
+    id TEXT PRIMARY KEY,
+    bundle_id TEXT,
+    resource_type TEXT NOT NULL,
+    resource_data TEXT NOT NULL,
+    patient_id INTEGER,
+    has_dual_coding BOOLEAN DEFAULT FALSE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (bundle_id) REFERENCES fhir_bundles (id),
+    FOREIGN KEY (patient_id) REFERENCES patients (id)
+  )`);
 });
 
 module.exports = db;
