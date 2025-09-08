@@ -141,7 +141,7 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
         }
 
         const patientEntry = {
-            fullUrl: "urn:uuid:8c3dce74-c7a4-4b59-8e3d-b4a9a5e8b3c8", // This UUID should ideally be dynamic
+            fullUrl: `urn:uuid:${crypto.randomUUID()}`,
             resource: {
                 resourceType: "Patient",
                 id: selectedPatient.id.toString(),
@@ -151,8 +151,20 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                         given: [selectedPatient.name],
                     },
                 ],
-                gender: "male",
-                birthDate: "1980-01-01",
+                gender: selectedPatient.gender || "unknown",
+                birthDate: selectedPatient.age
+                    ? new Date(
+                          new Date().getFullYear() - selectedPatient.age,
+                          0,
+                          1
+                      )
+                          .toISOString()
+                          .split("T")[0]
+                    : "1980-01-01",
+                meta: {
+                    versionId: "1",
+                    lastUpdated: new Date().toISOString(),
+                },
             },
             request: {
                 method: "POST",
@@ -161,9 +173,10 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
         };
 
         const encounterEntry = {
-            fullUrl: "urn:uuid:f4d3e2c1-b0a9-4f8e-8d7c-6b5a4d3e2c1b", // This UUID should ideally be dynamic
+            fullUrl: `urn:uuid:${crypto.randomUUID()}`,
             resource: {
                 resourceType: "Encounter",
+                id: `encounter-${selectedPatient.id}-${Date.now()}`,
                 status: "finished",
                 class: {
                     system: "http://terminology.hl7.org/CodeSystem/v3-ActCode",
@@ -171,11 +184,15 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
                     display: "ambulatory",
                 },
                 subject: {
-                    reference: "urn:uuid:8c3dce74-c7a4-4b59-8e3d-b4a9a5e8b3c8",
+                    reference: `Patient/${selectedPatient.id}`,
                 },
                 period: {
                     start: new Date().toISOString(),
                     end: new Date().toISOString(),
+                },
+                meta: {
+                    versionId: "1",
+                    lastUpdated: new Date().toISOString(),
                 },
             },
             request: {
@@ -186,9 +203,32 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
 
         const entries = conditions.flatMap((p) => {
             const { condition, consent } = JSON.parse(p.problem);
+
+            // Ensure condition has proper FHIR structure
+            const enhancedCondition = {
+                ...condition,
+                id:
+                    condition.id ||
+                    `condition-${
+                        selectedPatient.id
+                    }-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                subject: {
+                    reference: `Patient/${selectedPatient.id}`,
+                },
+                encounter: {
+                    reference: `Encounter/encounter-${
+                        selectedPatient.id
+                    }-${Date.now()}`,
+                },
+                meta: {
+                    versionId: "1",
+                    lastUpdated: new Date().toISOString(),
+                },
+            };
+
             const conditionEntry = {
                 fullUrl: `urn:uuid:${crypto.randomUUID()}`,
-                resource: condition,
+                resource: enhancedCondition,
                 request: {
                     method: "POST",
                     url: "Condition",
@@ -212,9 +252,10 @@ export const ProblemListProvider = ({ children }: { children: ReactNode }) => {
 
         const bundle = {
             resourceType: "Bundle",
-            id: `bundle-transaction-${crypto.randomUUID()}`,
-            type: "transaction",
+            id: `bundle-patient-${selectedPatient.id}-${Date.now()}`,
+            type: "collection",
             timestamp: new Date().toISOString(),
+            total: entries.length + 2, // Patient + Encounter + Conditions
             entry: [patientEntry, encounterEntry, ...entries],
         };
 
