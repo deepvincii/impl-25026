@@ -2,6 +2,16 @@
 
 ---
 
+## Screenshots
+
+| Screenshot 1                                                                  | Screenshot 2                                                                  |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ![Alt text for image 1](assets/Screenshot%20from%202025-09-08%2017-39-30.png) | ![Alt text for image 2](assets/Screenshot%20from%202025-09-08%2017-39-35.png) |
+| Screenshot 3                                                                  | Screenshot 4                                                                  |
+| ![Alt text for image 3](assets/Screenshot%20from%202025-09-08%2017-39-41.png) | ![Alt text for image 4](assets/Screenshot%20from%202025-09-08%2017-39-47.png) |
+
+---
+
 ## 🔗 Quick Links
 
 -   🎥 [Live Demo](https://impl-25026.vercel.app/)
@@ -13,10 +23,10 @@
 
 ## 🖥️ Running the Project (Windows / Linux)
 
-> **Prerequisites**
+>     **Prerequisites**
 >
-> -   Node.js **v22+**
-> -   npm **or** pnpm installed
+>     -	Node.js **v22+**
+>     -	npm **or** pnpm installed
 
 ---
 
@@ -143,6 +153,50 @@ curl -X POST http://localhost:3001/fhir/bundle \
 -   Requires `Authorization: Bearer demo-oauth-token`
 -   Validates that the request body is a proper FHIR `Bundle`
 -   Responds with `200` if valid, otherwise `400`
+
+---
+
+### Other Endpoints
+
+#### AI Search Endpoint
+
+`POST /fhir/ai-search`
+
+#### File Upload Endpoint
+
+`POST /upload-csv`
+
+#### Status Endpoint
+
+`GET /api/status`
+
+#### Patient Management Endpoints
+
+`POST /api/patients`
+`GET /api/patients`
+`DELETE /api/patients/:id`
+
+#### Problem List Endpoints
+
+`GET /api/patients/:patientId/problems`
+`POST /api/patients/:patientId/problems`
+`DELETE /api/problems/:problemId`
+
+#### Consent Management Endpoints
+
+`POST /api/fhir/Consent`
+`GET /api/fhir/Consent/:id`
+
+#### FHIR Bundle Management Endpoints
+
+`GET /api/bundles`
+`GET /api/bundles/:id`
+`GET /api/patients/:patientId/bundles`
+`POST /api/bundles/upload`
+
+#### Audit Log Endpoint
+
+`GET /audit-log`
 
 ---
 
