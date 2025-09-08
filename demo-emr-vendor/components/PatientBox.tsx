@@ -25,11 +25,11 @@ export function PatientBox() {
     );
 
     return (
-        <div className=" w-full dark:bg-card dark:border-border p-4 border rounded-lg">
+        <div className=" w-full max-h-[500px] overflow-scroll dark:bg-card dark:border-border p-4 border rounded-lg">
             <div className="flex justify-between mb-4">
                 <h2 className="text-lg font-bold">Patients</h2>
             </div>
-            <div className="flex  gap-2">
+            <div className="flex sticky top-0 gap-2 bg-white z-10 p-2">
                 <Input
                     type="text"
                     value={search}
@@ -47,7 +47,7 @@ export function PatientBox() {
                         <TableHead>Name</TableHead>
                         <TableHead>Age</TableHead>
                         <TableHead>Gender</TableHead>
-                        <TableHead></TableHead>
+                        <TableHead>Actions</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
