@@ -135,3 +135,4 @@ UGN-02-Yarqan,Yarqan,Unani,"A condition in which the skin, whites of the eyes an
 UMD-01-Da-ul-Feel,Da-ul-Feel,Unani,"A parasitic disease caused by filarial worms, leading to swelling of limbs, i.e., Elephantiasis (Filariasis).",1F70,Lymphatic filariasis
 UMS-01-Faqr-ud-Dam,Faqr-ud-Dam,Unani,"A decrease in the total amount of red blood cells or hemoglobin in the blood, i.e., Anemia.",3A00,Anaemia
 UMH-01-Sahar,Sahar,Unani,"A disorder characterized by difficulty in falling asleep or staying asleep, i.e., Insomnia.",7A60,Insomnia
+TEST-01-TestCondition,Test Condition,Ayurveda,"A test condition for upload functionality.",TEST01,Test ICD Code

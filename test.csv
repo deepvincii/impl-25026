@@ -1,0 +1,5 @@
+NamasteCode,DisplayName,System,Definition,MappedICD11Code,MappedICD11Display
+NC002,"Type 2 Diabetes Mellitus",Endocrinology,"A chronic condition that affects the way the body processes blood sugar (glucose).",5A11,"Type 2 diabetes mellitus"
+NC003,"Essential Hypertension",Cardiology,"High blood pressure with no identifiable cause.",BA00.0,"Essential hypertension"
+NC004,"Chronic Kidney Disease",Nephrology,"Longstanding disease of the kidneys leading to renal failure.",GB61,"Chronic kidney disease"
+NC005,Asthma,Pulmonology,"A respiratory condition marked by spasms in the bronchi of the lungs, causing difficulty in breathing.",CA23,Asthma
