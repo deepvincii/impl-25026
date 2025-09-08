@@ -26,16 +26,18 @@ export default function SearchBar() {
     useEffect(() => {
         const checkApiStatus = async () => {
             try {
-                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/status`);
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/status`
+                );
                 const data = await res.json();
                 if (data.isReady) {
                     setIsApiReady(true);
                 } else {
-                    setTimeout(checkApiStatus, 2000);
+                    setTimeout(checkApiStatus, 7000);
                 }
             } catch (error) {
                 console.error("Error checking API status:", error);
-                setTimeout(checkApiStatus, 2000);
+                setTimeout(checkApiStatus, 7000);
             }
         };
 
@@ -86,7 +88,11 @@ export default function SearchBar() {
                         setQuery(e.target.value);
                         setSelectionMade(false);
                     }}
-                    placeholder={isApiReady ? "Search diagnosis (NAMASTE or ICD-11 codes)..." : "AI Service is initializing..."}
+                    placeholder={
+                        isApiReady
+                            ? "Search diagnosis (NAMASTE or ICD-11 codes)..."
+                            : "AI Service is initializing..."
+                    }
                     className="w-full outline-none dark:text-foreground"
                     disabled={!isApiReady}
                 />
