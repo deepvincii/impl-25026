@@ -49,47 +49,85 @@ function uploadCsv(req, res) {
                 }
             }
 
-            const contentToAppend = fileContent.substring(
-                fileContent.indexOf("\n") + 1
-            );
+            const contentToAppend = fileContent
+                .substring(fileContent.indexOf("\n") + 1)
+                .trim();
             console.log("Content to append:", contentToAppend);
 
             if (!contentToAppend) {
                 return res.status(400).send("No data to append.");
             }
 
-            fs.appendFile(filePath, "\n" + contentToAppend, async (err) => {
-                if (err) {
-                    console.error("Error appending to file:", err);
-                    return res.status(500).send("Error saving file.");
+            // Check if the existing file ends with a newline
+            const existingData = data.trim();
+            const needsNewline = !existingData.endsWith("\n");
+
+            fs.appendFile(
+                filePath,
+                (needsNewline ? "\n" : "") + contentToAppend,
+                async (err) => {
+                    if (err) {
+                        console.error("Error appending to file:", err);
+                        return res.status(500).send("Error saving file.");
+                    }
+
+                    try {
+                        // Generate FHIR resources first (fast operation)
+                        const csvData = fs.readFileSync(filePath, "utf8");
+                        const records = parse(csvData, {
+                            columns: true,
+                            skip_empty_lines: true,
+                            relax_column_count: true,
+                        });
+
+                        const codeSystem = generateNamasteCodeSystem(records);
+                        const conceptMap = generateNamasteToIcdMap(records);
+
+                        // Send response immediately with FHIR resources
+                        res.status(200).json({
+                            message:
+                                "File uploaded and FHIR resources generated successfully.",
+                            codeSystem,
+                            conceptMap,
+                        });
+
+                        // Update AI service in background (slow operation)
+                        const aiService = await AISearchService.getInstance();
+                        const newRecords = parse(contentToAppend, {
+                            columns: true,
+                            skip_empty_lines: true,
+                            relax_column_count: true,
+                        });
+
+                        // Only process new records, not the entire dataset
+                        for (const record of newRecords) {
+                            const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
+                            const embedding = await aiService.model(
+                                textToEmbed,
+                                {
+                                    pooling: "mean",
+                                    normalize: true,
+                                }
+                            );
+
+                            aiService.database.push({
+                                ...record,
+                                embedding: Array.from(embedding.data),
+                            });
+                        }
+
+                        console.log(
+                            `AI Service updated with ${newRecords.length} new records in background.`
+                        );
+                    } catch (aiError) {
+                        console.error("Error updating AI service:", aiError);
+                        // Don't fail the request if AI update fails
+                        console.log(
+                            "AI service update failed, but file upload was successful."
+                        );
+                    }
                 }
-
-                try {
-                    const aiService = await AISearchService.getInstance();
-                    await aiService.reinitialize();
-
-                    const csvData = fs.readFileSync(filePath, "utf8");
-                    const records = parse(csvData, {
-                        columns: true,
-                        skip_empty_lines: true,
-                        relax_column_count: true,
-                    });
-
-                    const codeSystem = generateNamasteCodeSystem(records);
-                    const conceptMap = generateNamasteToIcdMap(records);
-
-                    res.status(200).json({
-                        message: "File uploaded, content appended, and AI service reinitialized.",
-                        codeSystem,
-                        conceptMap,
-                    });
-                } catch (aiError) {
-                    console.error("Error updating AI service:", aiError);
-                    res.status(500).send(
-                        "File uploaded, but failed to update AI service."
-                    );
-                }
-            });
+            );
         } catch (e) {
             console.error("Error processing CSV:", e);
             res.status(500).send("Error processing CSV.");
