@@ -25,7 +25,7 @@ export function PatientBox() {
     );
 
     return (
-        <div className=" w-full max-h-[500px] overflow-scroll dark:bg-card dark:border-border p-4 border rounded-lg">
+        <div id="patient-list-box" className=" w-full max-h-[500px] overflow-scroll dark:bg-card dark:border-border p-4 border rounded-lg">
             <div className="flex justify-between mb-4">
                 <h2 className="text-lg font-bold">Patients</h2>
             </div>
