@@ -10,8 +10,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PatientBox } from "@/components/PatientBox";
 import AiSidebar from "@/components/AiSidebar";
 import Tour from "@/components/Tour";
-import { driver } from "driver.js";
-import "driver.js/dist/driver.css";
 
 export default function Home() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -24,59 +22,6 @@ export default function Home() {
         checkScreenSize();
         window.addEventListener("resize", checkScreenSize);
         return () => window.removeEventListener("resize", checkScreenSize);
-    }, []);
-
-    useEffect(() => {
-        const hasVisited = localStorage.getItem("hasVisited");
-        if (!hasVisited) {
-            localStorage.setItem("hasVisited", "true");
-            const driverObj = driver({
-                showProgress: true,
-                steps: [
-                    {
-                        element: "#search-box",
-                        popover: {
-                            title: "Diagnosis Search & Mapping",
-                            description:
-                                "Search for NAMASTE and ICD-11 codes here.",
-                        },
-                    },
-                    {
-                        element: "#ai-box",
-                        popover: {
-                            title: "AI Sidebar",
-                            description:
-                                "Interact with the AI assistant to get relevant codes and information.",
-                        },
-                    },
-                    {
-                        element: "#patient-list-box",
-                        popover: {
-                            title: "Patient List",
-                            description:
-                                "View and select patients here. To add a condition to a patient, you must first select them from this list.",
-                        },
-                    },
-                    {
-                        element: "#problem-box",
-                        popover: {
-                            title: "Problem List",
-                            description:
-                                "Add conditions to the selected patient's problem list.",
-                        },
-                    },
-                    {
-                        element: "#translate-box",
-                        popover: {
-                            title: "Translate Mapping",
-                            description:
-                                "Translate between NAMASTE and ICD-11 codes.",
-                        },
-                    },
-                ],
-            });
-            driverObj.drive();
-        }
     }, []);
 
     useEffect(() => {
