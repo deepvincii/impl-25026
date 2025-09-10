@@ -1,0 +1,53 @@
+config:
+  target: 'http://localhost:3002'
+  phases:
+    - duration: 10
+      arrivalRate: 5
+      name: "Warm-up Phase"
+    - duration: 20
+      arrivalRate: 15
+      name: "Load Phase"
+    - duration: 10
+      arrivalRate: 5
+      name: "Cool-down Phase"
+  plugins:
+    metrics-by-endpoint:
+      useOnlyRequestNames: true
+scenarios:
+  - name: "Health Check"
+    weight: 40
+    flow:
+      - get:
+          url: "/"
+          capture:
+            - json: "$.status"
+              as: "api_status"
+  - name: "API Status Endpoint"
+    weight: 30
+    flow:
+      - get:
+          url: "/api/status"
+          capture:
+            - json: "$.status"
+              as: "status_response"
+  - name: "FHIR ValueSet Expansion"
+    weight: 20
+    flow:
+      - get:
+          url: "/api/fhir/ValueSet/namaste-codes"
+          qs:
+            _count: 10
+          capture:
+            - json: "$.resourceType"
+              as: "fhir_resource_type"
+  - name: "FHIR ConceptMap Translation"
+    weight: 10
+    flow:
+      - get:
+          url: "/api/fhir/ConceptMap/namaste-to-icd11"
+          qs:
+            source: "NAMASTE"
+            target: "ICD-11"
+          capture:
+            - json: "$.resourceType"
+              as: "conceptmap_type"
