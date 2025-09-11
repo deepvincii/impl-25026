@@ -138,102 +138,58 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                       );
                                                   }
                                                   return (
-                                                      <div>
-                                                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-                                                              Click over a row
-                                                              to see the
-                                                              definition.
+                                                      <div className="space-y-3">
+                                                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                                                              Found {filteredContent.length} mapping suggestion(s):
                                                           </p>
-                                                          <table className="w-full text-left">
-                                                              <thead>
-                                                                  <tr>
-                                                                      <th className="p-1 text-xs">
-                                                                          Namaste
-                                                                          Code
-                                                                      </th>
-                                                                      <th className="p-1 text-xs">
-                                                                          ICD-11
-                                                                          Code
-                                                                      </th>
-                                                                      <th className="p-1 text-xs">
-                                                                          Name
-                                                                      </th>
-                                                                      <th className="p-1 text-xs">
-                                                                          Confidence
-                                                                      </th>
-                                                                  </tr>
-                                                              </thead>
-                                                              <tbody>
-                                                                  {filteredContent
-                                                                      .sort(
-                                                                          (
-                                                                              a: any,
-                                                                              b: any
-                                                                          ) =>
-                                                                              b.confidence -
-                                                                              a.confidence
-                                                                      )
-                                                                      .map(
-                                                                          (
-                                                                              item: any,
-                                                                              i: number
-                                                                          ) => (
-                                                                              <Popover
-                                                                                  key={
-                                                                                      i
-                                                                                  }
-                                                                              >
-                                                                                  <PopoverTrigger
-                                                                                      asChild
-                                                                                  >
-                                                                                      <tr
-                                                                                          key={
-                                                                                              i
-                                                                                          }
-                                                                                          className={`${
-                                                                                              i ===
-                                                                                              0
-                                                                                                  ? "bg-green-200 dark:bg-green-800"
-                                                                                                  : ""
-                                                                                          }`}
-                                                                                      >
-                                                                                          <td className="p-1 text-xs">
-                                                                                              {
-                                                                                                  item.NamasteCode
-                                                                                              }
-                                                                                          </td>
-                                                                                          <td className="p-1 text-xs">
-                                                                                              {
-                                                                                                  item.MappedICD11Code
-                                                                                              }
-                                                                                          </td>
-                                                                                          <td className="p-1 text-xs">
-                                                                                              {
-                                                                                                  item.DisplayName
-                                                                                              }
-                                                                                          </td>
-                                                                                          <td className="p-1 text-xs">
-                                                                                              {(
-                                                                                                  item.confidence *
-                                                                                                  100
-                                                                                              ).toFixed(
-                                                                                                  2
-                                                                                              )}
-
-                                                                                              %
-                                                                                          </td>
-                                                                                      </tr>
-                                                                                  </PopoverTrigger>
-                                                                                  <PopoverContent>
-                                                                                      {
-                                                                                          item.Definition
-                                                                                      }
-                                                                                  </PopoverContent>
-                                                                              </Popover>
-                                                                          )
-                                                                      )}
-                                                              </tbody>
-                                                          </table>
+                                                          {filteredContent
+                                                              .sort(
+                                                                  (
+                                                                      a: any,
+                                                                      b: any
+                                                                  ) =>
+                                                                      b.confidence -
+                                                                      a.confidence
+                                                              )
+                                                              .map(
+                                                                  (
+                                                                      item: any,
+                                                                      i: number
+                                                                  ) => (
+                                                                      <div key={i} className="border rounded-lg p-3 bg-gray-50 dark:bg-gray-800">
+                                                                          <div className="flex items-center justify-between mb-2">
+                                                                              <div className="flex items-center gap-2">
+                                                                                  <span className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                                                                      {item.mappingType || 'inferred'}
+                                                                                  </span>
+                                                                                  <span className="text-xs text-gray-500">
+                                                                                      {(item.confidence * 100).toFixed(1)}%
+                                                                                  </span>
+                                                                              </div>
+                                                                          </div>
+                                                                          
+                                                                          <div className="text-sm font-medium mb-1">
+                                                                              {item.DisplayName} → {item.MappedICD11Display || 'TBD'}
+                                                                          </div>
+                                                                          
+                                                                          <div className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                                                                              {item.NamasteCode} → {item.MappedICD11Code || 'TBD'}
+                                                                          </div>
+                                                                          
+                                                                          {item.evidence && item.evidence.length > 0 && (
+                                                                              <div className="text-xs text-gray-500 mb-2">
+                                                                                  <strong>Evidence:</strong> {item.evidence.map(e => e.content).join(', ')}
+                                                                              </div>
+                                                                          )}
+                                                                          
+                                                                          {item.explanation && (
+                                                                              <div className="text-xs text-gray-600 dark:text-gray-400">
+                                                                                  <strong>Why:</strong> {item.explanation}
+                                                                              </div>
+                                                                          )}
+                                                                      </div>
+                                                                  )
+                                                              )}
                                                       </div>
                                                   );
                                               })()

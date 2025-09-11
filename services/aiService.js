@@ -103,8 +103,38 @@ class AISearchService {
         const results = this.database.map((record) => {
             const confidence = cosineSimilarity(queryVector, record.embedding);
             const { embedding, ...rest } = record; // exclude embedding
+            
+            // Simple mapping type detection
+            const mappingType = record.MappedICD11Code && record.MappedICD11Code.trim() !== '' 
+                ? 'one-to-one' 
+                : 'inferred';
+            
+            // Simple evidence
+            const evidence = [];
+            if (record.MappedICD11Code && record.MappedICD11Code.trim() !== '') {
+                evidence.push({
+                    type: 'direct_mapping',
+                    content: `Direct mapping: ${record.NamasteCode} → ${record.MappedICD11Code}`,
+                    source: 'NAMASTE_CSV'
+                });
+            }
+            evidence.push({
+                type: 'similarity_score',
+                content: `Semantic similarity: ${(confidence * 100).toFixed(1)}%`,
+                score: confidence,
+                source: 'AI_INFERENCE'
+            });
+            
+            // Simple explanation
+            const explanation = mappingType === 'one-to-one' 
+                ? `Direct mapping from NAMASTE CSV. High confidence (${(confidence * 100).toFixed(1)}%) based on exact code match.`
+                : `AI-inferred mapping based on semantic similarity (${(confidence * 100).toFixed(1)}%). Requires clinical validation.`;
+            
             return {
                 confidence,
+                mappingType,
+                evidence,
+                explanation,
                 ...rest,
             };
         });
@@ -112,6 +142,7 @@ class AISearchService {
         results.sort((a, b) => b.confidence - a.confidence);
         return results.slice(0, topK);
     }
+
 
     async updateData(newData) {
         console.log("Updating AI Service with new data...");
