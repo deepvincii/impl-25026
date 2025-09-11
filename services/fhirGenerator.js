@@ -1,4 +1,4 @@
-export function generateNamasteCodeSystem(dataRows) {
+function generateNamasteCodeSystem(dataRows) {
     const concepts = dataRows.map((row) => ({
         code: row.NamasteCode,
         display: row.DisplayName,
@@ -33,7 +33,7 @@ export function generateNamasteCodeSystem(dataRows) {
     return codeSystem;
 }
 
-export function generateNamasteToIcdMap(dataRows) {
+function generateNamasteToIcdMap(dataRows) {
     const elements = dataRows
         .filter((row) => row.MappedICD11Code)
         .map((row) => ({
@@ -79,3 +79,5 @@ export function generateNamasteToIcdMap(dataRows) {
 
     return conceptMap;
 }
+
+module.exports = { generateNamasteCodeSystem, generateNamasteToIcdMap };

@@ -1,4 +1,5 @@
-const { pipeline } = require("@xenova/transformers");
+// Dynamic import for ES module
+let pipeline;
 const fs = require("fs");
 const { parse } = require("csv-parse/sync");
 
@@ -40,6 +41,10 @@ class AISearchService {
     async initialize() {
         this.isReady = false;
         console.log("Initializing AI Service: Loading embedding model...");
+
+        // Dynamic import for ES module
+        const { pipeline: pipelineImport } = await import("@xenova/transformers");
+        pipeline = pipelineImport;
 
         this.model = await pipeline(
             "feature-extraction",
