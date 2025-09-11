@@ -11,8 +11,8 @@ RUN npm install --production
 # Bundle app source (excluding frontend via .dockerignore)
 COPY . .
 
-# Create directory for database and logs
-RUN mkdir -p /usr/src/app/data
+# Create directory for logs
+RUN mkdir -p /usr/src/app/logs
 
 # Expose the correct port (API runs on 3001)
 EXPOSE 3001
@@ -21,5 +21,5 @@ EXPOSE 3001
 ENV NODE_ENV=production
 ENV PORT=3001
 
-# Run the API microservice
-CMD ["node", "api.js"]
+# Run database migration and start the API microservice
+CMD ["sh", "-c", "node migrate.js && node api.js"]

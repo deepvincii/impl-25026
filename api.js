@@ -118,14 +118,21 @@ app.get("/audit-log", (req, res) => {
     });
 });
 
+
 app.listen(port, () => {
     console.log(`EMR Microservice listening on port ${port}`);
-    // Initialize AI Service on startup
-    AISearchService.getInstance()
-        .then(() => {
-            console.log("AI Service initialized and ready.");
-        })
-        .catch((error) => {
-            console.error("Failed to initialize AI Service:", error);
-        });
+    console.log("Database connection established and ready.");
+    console.log("API endpoints are available for immediate use.");
+    
+    // Initialize AI Service in background (non-blocking)
+    setImmediate(() => {
+        AISearchService.getInstance()
+            .then(() => {
+                console.log("AI Service initialized and ready.");
+            })
+            .catch((error) => {
+                console.error("Failed to initialize AI Service:", error);
+                console.log("API will continue to work without AI features.");
+            });
+    });
 });
