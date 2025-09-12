@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Badge } from "@/components/ui/badge";
 import {
     CommandDialog,
     CommandInput,
@@ -42,6 +43,21 @@ export default function CodeSearchDialog({
     const [query, setQuery] = useState("");
     const [results, setResults] = useState<ValueSetExpansion | null>(null);
     const [loading, setLoading] = useState(false);
+    // Inherit global settings from SearchBar via localStorage (SSR-safe)
+    const [useOnline, setUseOnline] = useState<boolean>(false);
+    const [icdVersion, setIcdVersion] = useState<"icd11" | "icd10">("icd11");
+    const [lastLocalFetchAt, setLastLocalFetchAt] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            const savedMode = window.localStorage.getItem("icdSearchMode");
+            setUseOnline(savedMode === "online");
+            const savedVer = window.localStorage.getItem("icdVersion");
+            if (savedVer === "icd10" || savedVer === "icd11") setIcdVersion(savedVer as any);
+            const savedTs = window.localStorage.getItem("icdLocalLastFetchAt");
+            if (savedTs) setLastLocalFetchAt(savedTs);
+        }
+    }, []);
 
     useEffect(() => {
         if (!query.trim()) {
@@ -53,14 +69,15 @@ export default function CodeSearchDialog({
             setLoading(true);
             try {
                 const res = await fetch(
-                    `${
-                        process.env.NEXT_PUBLIC_API_URL
-                    }/fhir/valueset/$expansion?filter=${encodeURIComponent(
-                        query
-                    )}`
+                    `${process.env.NEXT_PUBLIC_API_URL}/fhir/valueset/$expansion?filter=${encodeURIComponent(query)}&mode=${useOnline ? "online" : "offline"}&icd=${icdVersion}`
                 );
                 const data = await res.json();
                 setResults(data);
+                if (!useOnline && typeof window !== "undefined") {
+                    const ts = new Date().toISOString();
+                    window.localStorage.setItem("icdLocalLastFetchAt", ts);
+                    setLastLocalFetchAt(ts);
+                }
             } catch (err) {
                 console.error("Search failed", err);
                 setResults(null);
@@ -70,11 +87,15 @@ export default function CodeSearchDialog({
         }, 500);
 
         return () => clearTimeout(delayDebounce);
-    }, [query]);
+    }, [query, useOnline, icdVersion]);
 
+    // Revert to showing only the requested system's results for this dialog
     const filteredResults = results?.expansion.contains.filter(
         (item) => item.system === system
     );
+    const uniqueResults = filteredResults
+        ? Array.from(new Map(filteredResults.map((i) => [i.code, i])).values())
+        : null;
 
     return (
         <CommandDialog open={open} onOpenChange={onOpenChange}>
@@ -89,11 +110,11 @@ export default function CodeSearchDialog({
             <CommandList>
                 <CommandEmpty>No results found.</CommandEmpty>
                 {loading && <div className="p-4 text-sm">Loading...</div>}
-                {filteredResults && (
+                {uniqueResults && (
                     <CommandGroup heading="Results">
-                        {filteredResults.map((item) => (
+                        {uniqueResults.map((item) => (
                             <CommandItem
-                                key={item.code}
+                                key={`${item.system || ""}-${item.code}`}
                                 onSelect={() => {
                                     onSelect(item);
                                     onOpenChange(false);
