@@ -9,7 +9,7 @@ import CodeSearchDialog from "./CodeSearchDialog";
 import ValidationIcon from "./icons/ValidationIcon";
 
 export default function TranslateBox() {
-    const { sourceCode, translatedCode, loading, translate } = useTranslation();
+    const { sourceCode, translatedCode, aiSuggestion, isAiRecommendation, loading, translate } = useTranslation();
     const [dialogOpen, setDialogOpen] = useState(false);
     const [dialogSystem, setDialogSystem] = useState<
         | "https://example.org/fhir/CodeSystem/namaste"
@@ -66,28 +66,49 @@ export default function TranslateBox() {
                 </div>
             </div>
 
-            <div
-                className="border-l-5 bg-[#eff6ff] p-5 mt-5 rounded-md border-[#60A5FA] cursor-pointer dark:bg-secondary dark:border-border dark:text-secondary-foreground dark:hover:bg-secondary/80"
-                onClick={() => {
-                    setDialogSystem(
-                        "https://example.org/fhir/CodeSystem/namaste"
-                    );
-                    setDialogOpen(true);
-                }}
-            >
-                <h1 className="flex items-center gap-3">
-                    <NamasteI />
-                    <div className="">
-                        <h1 className="font-bold text-[#1D4ED8] ">
-                            Namaste Code
-                        </h1>
-                        <p className="text-sm md:text-base">
-                            {namasteCode
-                                ? `${namasteCode.code} - ${namasteCode.display}`
-                                : "Click to search"}
-                        </p>
+            <div className="mt-5">
+                <div
+                    className="border-l-5 bg-[#eff6ff] p-5 rounded-md border-[#60A5FA] cursor-pointer dark:bg-secondary dark:border-border dark:text-secondary-foreground dark:hover:bg-secondary/80"
+                    onClick={() => {
+                        setDialogSystem(
+                            "https://example.org/fhir/CodeSystem/namaste"
+                        );
+                        setDialogOpen(true);
+                    }}
+                >
+                    <h1 className="flex items-center gap-3">
+                        <NamasteI />
+                        <div className="">
+                            <h1 className="font-bold text-[#1D4ED8]">NAMASTE Code</h1>
+                            <p className="text-sm md:text-base">
+                                {namasteCode
+                                    ? `${namasteCode.code} - ${namasteCode.display}`
+                                    : "Click to search"}
+                            </p>
+                        </div>
+                    </h1>
+                </div>
+
+                {/* Single AI Recommendation inline under NAMASTE when no official mapping */}
+                {!translatedCode && isAiRecommendation && aiSuggestion && (
+                    <div className="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3 dark:border-yellow-800 dark:bg-yellow-900/20">
+                        <div className="flex items-center justify-between">
+                            <div className="text-sm font-semibold text-amber-800 dark:text-yellow-200">AI Recommendation</div>
+                            <span className="text-[10px] text-amber-700 dark:text-yellow-300">No official mapping found</span>
+                        </div>
+                        <div className="mt-2">
+                            <div className="flex items-center gap-3 mb-3">
+                                <span className="inline-flex items-center rounded-full bg-sky-600 text-white px-3 py-1 text-sm font-semibold">NAMASTE</span>
+                                <span className="font-mono text-lg font-bold text-gray-800 dark:text-gray-200 dark:bg-gray-700 px-3 py-1 rounded border">{aiSuggestion.code}</span>
+                            </div>
+                            <div className="text-base font-medium leading-snug text-gray-800 dark:text-gray-200">{aiSuggestion.display}</div>
+                            {((aiSuggestion as any).description || aiSuggestion.definition) && (
+                                <div className="mt-1 text-xs text-gray-600 dark:text-gray-400">{(aiSuggestion as any).description || aiSuggestion.definition}</div>
+                            )}
+                        </div>
+                        <div className="mt-2 text-[11px] text-amber-800 dark:text-yellow-200">AI-suggested closest NAMASTE concept for review.</div>
                     </div>
-                </h1>
+                )}
             </div>
             <div className="bg-[#E5E7EB] p-2 rounded-full mx-auto mt-3 size-10 flex justify-center items-center dark:bg-muted">
                 <TranslateIcon />
@@ -126,6 +147,7 @@ export default function TranslateBox() {
                     </h1>
                 </div>
             )}
+            {/* legacy multi-suggestion block removed */}
             <CodeSearchDialog
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
