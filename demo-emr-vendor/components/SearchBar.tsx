@@ -94,9 +94,12 @@ export default function SearchBar() {
                 // make sure results is always an array
                 setResults(data);
                 if (!useOnline && typeof window !== "undefined") {
-                    const ts = new Date().toISOString();
-                    window.localStorage.setItem("icdLocalLastFetchAt", ts);
-                    setLastLocalFetchAt(ts);
+                    const existingTs = window.localStorage.getItem("icdLocalLastFetchAt");
+                    if (!existingTs) {
+                        const ts = new Date().toISOString();
+                        window.localStorage.setItem("icdLocalLastFetchAt", ts);
+                        setLastLocalFetchAt(ts);
+                    }
                 }
             } catch (err) {
                 console.error("Search failed", err);
@@ -159,7 +162,7 @@ export default function SearchBar() {
                         </div>
                         <div className="flex items-center gap-2">
                             <Switch id="icd-mode" checked={useOnline} onCheckedChange={setUseOnline} aria-label="Toggle ICD source mode" />
-                            <Label htmlFor="icd-mode" className="text-xs flex items-center gap-1">
+                            <Label htmlFor="icd-mode" className={`text-xs flex items-center gap-1 ${useOnline ? "text-emerald-600" : ""}`}>
                                 {useOnline ? (
                                     <>
                                         <Cloud className="h-3.5 w-3.5" /> Source: Online
@@ -220,6 +223,9 @@ export default function SearchBar() {
                                                 )}
                                             </div>
                                         </div>
+                                        {item.system === "https://example.org/fhir/CodeSystem/namaste" && (item as any).definition && (
+                                            <div className="mt-1 text-xs text-gray-600 dark:text-gray-400 line-clamp-2">{(item as any).definition}</div>
+                                        )}
                                     </li>
                                 );
                             })}
