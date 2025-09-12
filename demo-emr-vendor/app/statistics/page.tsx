@@ -21,9 +21,37 @@ import {
   Calendar,
   MapPin,
   Zap,
+  Target,
+  Brain,
+  Clock,
+  Star,
+  TrendingDown,
+  ArrowUpRight,
+  ArrowDownRight,
+  Sparkles,
 } from "lucide-react";
 import Nav from "@/components/Nav";
 import AiSidebar from "@/components/AiSidebar";
+import {
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  RadialBarChart,
+  RadialBar,
+  ComposedChart,
+} from "recharts";
 
 interface StatsData {
   kpis: {
@@ -58,6 +86,63 @@ interface StatsData {
     count: number;
     dual_coded: number;
   }>;
+  // NEW: Enhanced data for visualizations
+  dailyActivity: Array<{
+    date: string;
+    bundles_created: number;
+    resources_created: number;
+    dual_coded_created: number;
+  }>;
+  ageDistribution: Array<{
+    age_group: string;
+    count: number;
+    avg_age: number;
+  }>;
+  bundleEfficiency: {
+    avg_resources_per_bundle: number;
+    avg_dual_coded_per_bundle: number;
+    max_resources_in_bundle: number;
+    min_resources_in_bundle: number;
+    successful_bundles: number;
+    failed_bundles: number;
+    success_rate: number;
+  };
+  peakHours: Array<{
+    hour: number;
+    activity_count: number;
+  }>;
+  resourceComplexity: Array<{
+    resource_type: string;
+    total_count: number;
+    dual_coded_count: number;
+    dual_coding_rate: number;
+    avg_codings_per_resource: number;
+  }>;
+  translationMetrics: {
+    patients_with_translations: number;
+    total_translations: number;
+    successful_translations: number;
+    translation_success_rate: number;
+  };
+  insights: {
+    dataQuality: {
+      dualCodingRate: number;
+      translationSuccessRate: number;
+      bundleSuccessRate: number;
+      avgResourcesPerBundle: number;
+    };
+    systemEfficiency: {
+      patientsPerDay: number;
+      conditionsPerPatient: number;
+      resourcesPerBundle: number;
+      dualCodingEfficiency: number;
+    };
+    growthMetrics: {
+      totalDataPoints: number;
+      dataDensity: number;
+      systemMaturity: number;
+    };
+  };
 }
 
 export default function StatisticsPage() {
@@ -196,9 +281,9 @@ export default function StatisticsPage() {
                 </p>
               </div>
 
-              {/* Key Performance Indicators */}
+              {/* Enhanced Key Performance Indicators with Wow Factor */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-                <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
+                <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
@@ -206,13 +291,19 @@ export default function StatisticsPage() {
                         <p className="text-3xl font-bold text-blue-800 dark:text-blue-200">
                           {data.kpis?.totalPatients?.toLocaleString() || 0}
                         </p>
+                        <div className="flex items-center mt-2">
+                          <TrendingUp className="h-4 w-4 text-green-500 mr-1" />
+                          <span className="text-sm text-green-600 dark:text-green-400">
+                            {data.insights?.systemEfficiency?.patientsPerDay || 0} patients/day
+                          </span>
+                        </div>
                       </div>
                       <Users className="h-8 w-8 text-blue-600" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700">
+                <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
@@ -220,13 +311,19 @@ export default function StatisticsPage() {
                         <p className="text-3xl font-bold text-green-800 dark:text-green-200">
                           {data.kpis?.totalConditions?.toLocaleString() || 0}
                         </p>
+                        <div className="flex items-center mt-2">
+                          <Target className="h-4 w-4 text-green-500 mr-1" />
+                          <span className="text-sm text-green-600 dark:text-green-400">
+                            {data.insights?.systemEfficiency?.conditionsPerPatient || 0} per patient
+                          </span>
+                        </div>
                       </div>
                       <Heart className="h-8 w-8 text-green-600" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
+                <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
@@ -234,13 +331,19 @@ export default function StatisticsPage() {
                         <p className="text-3xl font-bold text-purple-800 dark:text-purple-200">
                           {data.kpis?.totalBundles?.toLocaleString() || 0}
                         </p>
+                        <div className="flex items-center mt-2">
+                          <Zap className="h-4 w-4 text-purple-500 mr-1" />
+                          <span className="text-sm text-purple-600 dark:text-purple-400">
+                            {data.bundleEfficiency?.success_rate || 0}% success rate
+                          </span>
+                        </div>
                       </div>
                       <FileText className="h-8 w-8 text-purple-600" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 border-orange-200 dark:border-orange-700">
+                <Card className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 border-orange-200 dark:border-orange-700 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
@@ -248,6 +351,12 @@ export default function StatisticsPage() {
                         <p className="text-3xl font-bold text-orange-800 dark:text-orange-200">
                           {data.kpis?.totalResources?.toLocaleString() || 0}
                         </p>
+                        <div className="flex items-center mt-2">
+                          <Database className="h-4 w-4 text-orange-500 mr-1" />
+                          <span className="text-sm text-orange-600 dark:text-orange-400">
+                            {data.insights?.systemEfficiency?.resourcesPerBundle || 0} per bundle
+                          </span>
+                        </div>
                       </div>
                       <Database className="h-8 w-8 text-orange-600" />
                     </div>
@@ -256,9 +365,9 @@ export default function StatisticsPage() {
               </div>
 
 
-              {/* Main Content Grid */}
+              {/* Top Conditions and Resource Distribution */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                {/* Top 5 Medical Conditions */}
+                {/* Top 5 Medical Conditions with Chart */}
                 <Card className="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 border-red-200 dark:border-red-700">
                   <CardHeader>
                     <CardTitle className="text-2xl font-bold text-red-800 dark:text-red-200 flex items-center">
@@ -267,17 +376,41 @@ export default function StatisticsPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-6">
-                    <div className="space-y-3">
+                    <div className="h-64 mb-4">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.topConditions || []}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis 
+                            dataKey="name" 
+                            tick={{ fontSize: 10 }}
+                            angle={-45}
+                            textAnchor="end"
+                            height={80}
+                          />
+                          <YAxis tick={{ fontSize: 12 }} />
+                          <Tooltip 
+                            contentStyle={{ 
+                              backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                              border: '1px solid #e2e8f0',
+                              borderRadius: '8px',
+                              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                            }}
+                          />
+                          <Bar dataKey="count" fill="#ef4444" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="space-y-2">
                       {(data.topConditions || []).map((condition, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div key={index} className="flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
                           <div className="flex items-center">
-                            <div className="w-8 h-8 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mr-3">
-                              <span className="text-red-600 dark:text-red-400 font-bold text-sm">{index + 1}</span>
+                            <div className="w-6 h-6 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mr-3">
+                              <span className="text-red-600 dark:text-red-400 font-bold text-xs">{index + 1}</span>
                             </div>
-                            <span className="font-medium text-gray-800 dark:text-gray-200">{condition.name}</span>
+                            <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">{condition.name}</span>
                           </div>
-                          <Badge variant="secondary" className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
-                            {condition.count} cases
+                          <Badge variant="secondary" className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 text-xs">
+                            {condition.count}
                           </Badge>
                         </div>
                       ))}
@@ -285,79 +418,128 @@ export default function StatisticsPage() {
                   </CardContent>
                 </Card>
 
-                {/* Resource Type Distribution */}
-                <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
+                {/* Resource Type Distribution with Chart */}
+                <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-900/20 dark:to-indigo-800/20 border-indigo-200 dark:border-indigo-700">
                   <CardHeader>
-                    <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-200 flex items-center">
+                    <CardTitle className="text-2xl font-bold text-indigo-800 dark:text-indigo-200 flex items-center">
                       <Database className="h-6 w-6 mr-2" />
                       Resource Type Distribution
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-6">
-                    {(data.resourceTypeStats || []).length > 0 ? (
-                      <div className="space-y-3">
-                        {(data.resourceTypeStats || []).map((stat, index) => (
-                          <div key={index} className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                            <div className="flex items-center">
-                              <Database className="h-5 w-5 text-purple-500 mr-2" />
-                              <span className="font-medium text-gray-800 dark:text-gray-200">{stat.resource_type}</span>
-                            </div>
-                            <div className="flex items-center space-x-2">
-                              <Badge variant="outline" className="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
-                                {stat.count} total
-                              </Badge>
-                              {stat.dual_coded > 0 && (
-                                <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
-                                  {stat.dual_coded} dual-coded
-                                </Badge>
-                              )}
-                            </div>
+                    <div className="h-64 mb-4">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={data.resourceTypeStats || []}
+                            cx="50%"
+                            cy="50%"
+                            labelLine={false}
+                            label={({ resource_type, count, percent }) => `${resource_type}: ${count}`}
+                            outerRadius={80}
+                            fill="#8884d8"
+                            dataKey="count"
+                          >
+                            {(data.resourceTypeStats || []).map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={[
+                                '#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#3b82f6'
+                              ][index % 6]} />
+                            ))}
+                          </Pie>
+                          <Tooltip 
+                            contentStyle={{ 
+                              backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                              border: '1px solid #e2e8f0',
+                              borderRadius: '8px',
+                              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                            }}
+                          />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="space-y-2">
+                      {(data.resourceTypeStats || []).map((stat, index) => (
+                        <div key={index} className="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <div className="flex items-center">
+                            <Database className="h-4 w-4 text-indigo-500 mr-2" />
+                            <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">{stat.resource_type}</span>
                           </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-8">
-                        <Database className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                        <p className="text-gray-500 dark:text-gray-400">No resource type data available</p>
-                      </div>
-                    )}
+                          <div className="flex items-center space-x-1">
+                            <Badge variant="outline" className="bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 text-xs">
+                              {stat.count}
+                            </Badge>
+                            {stat.dual_coded > 0 && (
+                              <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 text-xs">
+                                {stat.dual_coded}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </CardContent>
                 </Card>
               </div>
 
-              {/* Secondary Content Grid */}
+              {/* Final Insights and Performance Metrics */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Monthly Trends */}
+                {/* Monthly Trends with Chart */}
                 <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700">
                   <CardHeader>
                     <CardTitle className="text-2xl font-bold text-green-800 dark:text-green-200 flex items-center">
                       <TrendingUp className="h-6 w-6 mr-2" />
-                      Monthly Trends
+                      Monthly Trends (6 Months)
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-6">
-                    {(data.monthlyTrends || []).length > 0 ? (
-                      <div className="space-y-3">
-                        {(data.monthlyTrends || []).slice(0, 6).map((trend, index) => (
-                          <div key={index} className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                            <div className="flex items-center">
-                              <Calendar className="h-5 w-5 text-green-500 mr-2" />
-                              <span className="font-medium text-gray-800 dark:text-gray-200">
-                                {new Date(trend.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                              </span>
-                            </div>
-                            <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
-                              {trend.count} conditions
-                            </Badge>
+                    <div className="h-64 mb-4">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={data.monthlyTrends || []}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis 
+                            dataKey="month" 
+                            tick={{ fontSize: 12 }}
+                            tickFormatter={(value) => new Date(value).toLocaleDateString('en-US', { month: 'short' })}
+                          />
+                          <YAxis tick={{ fontSize: 12 }} />
+                          <Tooltip 
+                            contentStyle={{ 
+                              backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                              border: '1px solid #e2e8f0',
+                              borderRadius: '8px',
+                              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                            }}
+                            labelFormatter={(value) => new Date(value).toLocaleDateString('en-US', { 
+                              month: 'long', 
+                              year: 'numeric' 
+                            })}
+                          />
+                          <Line 
+                            type="monotone" 
+                            dataKey="count" 
+                            stroke="#10b981" 
+                            strokeWidth={3}
+                            dot={{ fill: '#10b981', strokeWidth: 2, r: 5 }}
+                            name="Conditions"
+                          />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="space-y-2">
+                      {(data.monthlyTrends || []).slice(0, 6).map((trend, index) => (
+                        <div key={index} className="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <div className="flex items-center">
+                            <Calendar className="h-4 w-4 text-green-500 mr-2" />
+                            <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">
+                              {new Date(trend.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                            </span>
                           </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-8">
-                        <TrendingUp className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                        <p className="text-gray-500 dark:text-gray-400">No trend data available</p>
-                      </div>
-                    )}
+                          <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 text-xs">
+                            {trend.count} conditions
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
                   </CardContent>
                 </Card>
 
@@ -367,22 +549,52 @@ export default function StatisticsPage() {
                     <CardHeader>
                       <CardTitle className="text-xl font-bold text-blue-800 dark:text-blue-200 flex items-center">
                         <FileText className="h-5 w-5 mr-2" />
-                        Bundle Status
+                        Bundle Status Overview
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-6">
-                      <div className="space-y-3">
+                      <div className="h-48 mb-4">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={data.bundleStats || []}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              label={({ status, count, percent }) => `${status}: ${count}`}
+                              outerRadius={60}
+                              fill="#8884d8"
+                              dataKey="count"
+                            >
+                              {(data.bundleStats || []).map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={[
+                                  '#10b981', '#ef4444', '#f59e0b', '#6b7280'
+                                ][index % 4]} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              contentStyle={{ 
+                                backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                                border: '1px solid #e2e8f0',
+                                borderRadius: '8px',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                              }}
+                            />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      </div>
+                      <div className="space-y-2">
                         {(data.bundleStats || []).map((stat, index) => (
-                          <div key={index} className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <div key={index} className="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
                             <div className="flex items-center">
                               {stat.status === 'success' ? (
-                                <CheckCircle2 className="h-5 w-5 text-green-500 mr-2" />
+                                <CheckCircle2 className="h-4 w-4 text-green-500 mr-2" />
                               ) : (
-                                <AlertCircle className="h-5 w-5 text-red-500 mr-2" />
+                                <AlertCircle className="h-4 w-4 text-red-500 mr-2" />
                               )}
-                              <span className="font-medium text-gray-800 dark:text-gray-200 capitalize">{stat.status}</span>
+                              <span className="font-medium text-gray-800 dark:text-gray-200 capitalize text-sm">{stat.status}</span>
                             </div>
-                            <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                            <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 text-xs">
                               {stat.count} bundles
                             </Badge>
                           </div>
@@ -399,14 +611,47 @@ export default function StatisticsPage() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-6">
-                      <div className="space-y-3">
+                      <div className="h-48 mb-4">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={(data.genderStats || []).map(stat => ({
+                                ...stat,
+                                gender: stat.gender.toLowerCase()
+                              }))}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              label={({ gender, count, percent }) => `${gender}: ${count} (${percent ? (percent * 100).toFixed(0) : 0}%)`}
+                              outerRadius={60}
+                              fill="#8884d8"
+                              dataKey="count"
+                            >
+                              {(data.genderStats || []).map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={[
+                                  '#ec4899', '#3b82f6', '#6b7280'
+                                ][index % 3]} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              contentStyle={{ 
+                                backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                                border: '1px solid #e2e8f0',
+                                borderRadius: '8px',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                              }}
+                            />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      </div>
+                      <div className="space-y-2">
                         {(data.genderStats || []).map((stat, index) => (
-                          <div key={index} className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <div key={index} className="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
                             <div className="flex items-center">
-                              <Users className="h-5 w-5 text-pink-500 mr-2" />
-                              <span className="font-medium text-gray-800 dark:text-gray-200 capitalize">{stat.gender}</span>
+                              <Users className="h-4 w-4 text-pink-500 mr-2" />
+                              <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">{stat.gender.toLowerCase()}</span>
                             </div>
-                            <Badge className="bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200">
+                            <Badge className="bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200 text-xs">
                               {stat.count} patients
                             </Badge>
                           </div>
@@ -416,6 +661,48 @@ export default function StatisticsPage() {
                   </Card>
                 </div>
               </div>
+
+              {/* Performance Summary Card */}
+              <Card className="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 dark:from-indigo-900/20 dark:via-purple-900/20 dark:to-pink-900/20 border-indigo-200 dark:border-indigo-700">
+                <CardHeader>
+                  <CardTitle className="text-3xl font-bold text-indigo-800 dark:text-indigo-200 flex items-center justify-center">
+                    <Sparkles className="h-8 w-8 mr-3" />
+                    System Performance Summary
+                    <Sparkles className="h-8 w-8 ml-3" />
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="text-center">
+                      <div className="text-4xl font-bold text-indigo-800 dark:text-indigo-200 mb-2">
+                        {data.insights?.dataQuality?.dualCodingRate || 0}%
+                      </div>
+                      <p className="text-indigo-600 dark:text-indigo-400 font-medium">Dual Coding Success Rate</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        {data.dualCoding?.dualCodedResources || 0} of {data.dualCoding?.totalResources || 0} resources
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-4xl font-bold text-purple-800 dark:text-purple-200 mb-2">
+                        {data.bundleEfficiency?.success_rate || 0}%
+                      </div>
+                      <p className="text-purple-600 dark:text-purple-400 font-medium">Bundle Processing Success</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        {data.bundleEfficiency?.successful_bundles || 0} successful bundles
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-4xl font-bold text-pink-800 dark:text-pink-200 mb-2">
+                        {data.insights?.growthMetrics?.systemMaturity || 0}%
+                      </div>
+                      <p className="text-pink-600 dark:text-pink-400 font-medium">System Maturity Score</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        Based on data quality and efficiency metrics
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
             </div>
           </main>
