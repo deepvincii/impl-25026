@@ -300,8 +300,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                         </div>
                     </ScrollArea>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-                        For the purpose of this hackathon, we are using a
-                        smaller embedding model. A more computationally powerful
+                        A more computationally powerful
                         model would result in better embeddings and higher
                         confidence scores.
                     </p>

@@ -27,6 +27,7 @@ const {
     deleteProblem,
 } = require("./controllers/problemListController.js");
 const multer = require("multer");
+const { getStatsSummary } = require("./controllers/statsController.js");
 
 const upload = multer({ storage: multer.memoryStorage() });
 
@@ -117,6 +118,9 @@ app.get("/audit-log", (req, res) => {
         res.send(data);
     });
 });
+
+// statistics
+app.get("/api/stats/summary", getStatsSummary);
 
 
 app.listen(port, () => {

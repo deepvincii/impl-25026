@@ -33,6 +33,7 @@ import Link from "next/link";
 import { useProblemList } from "@/app/context/ProblemListContext";
 import { usePatient } from "@/app/context/PatientContext";
 import AiSidebar from "@/components/AiSidebar";
+import Nav from "@/components/Nav";
 // Using native select instead of custom component
 
 interface FHIRBundle {
@@ -103,7 +104,7 @@ export default function BundleManagerPage() {
     );
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [sidebarOpen, setSidebarOpen] = useState(true);
 
     // Problem list context
     const { conditions } = useProblemList();
@@ -724,6 +725,15 @@ export default function BundleManagerPage() {
 
     return (
         <div className="bg-[#F9FAFB] dark:bg-background">
+            {/* Fixed Nav */}
+            <div
+                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
+                    sidebarOpen ? "md:pr-[350px]" : ""
+                } w-full`}
+            >
+                <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+            </div>
+
             {/* Main content area */}
             <div className="flex pt-[64px]">
                 {/* Left side: below the fixed nav */}

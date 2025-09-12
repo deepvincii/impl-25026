@@ -8,7 +8,8 @@
         "start": "node api.js",
         "watch": "node --watch api.js",
         "migrate": "node migrate.js",
-        "dev": "node migrate.js && node --watch api.js"
+        "dev": "node migrate.js && node --watch api.js",
+        "seed": "node scripts/seed-mock.js 500"
     },
     "keywords": [],
     "author": "",
@@ -21,11 +22,12 @@
         "cors": "^2.8.5",
         "csv-parse": "^6.1.0",
         "csv-parser": "^3.2.0",
+        "dotenv": "^16.4.5",
         "express": "^5.1.0",
         "lucide-react": "^0.542.0",
         "multer": "^1.4.5-lts.1",
         "next-themes": "^0.4.6",
-        "pg": "^8.11.3",
-        "dotenv": "^16.4.5"
+        "node-fetch": "^3.3.2",
+        "pg": "^8.11.3"
     }
 }

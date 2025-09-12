@@ -18,8 +18,8 @@ export default function Nav({ toggleSidebar }: NavProps) {
     return (
         <nav className="bg-white border-gray-500 dark:bg-background">
             <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-                <a
-                    href={process.env.NEXT_PUBLIC_API_URL}
+                <Link
+                    href="/"
                     className="flex items-center space-x-3 rtl:space-x-reverse"
                 >
                     <BrandIcon />
@@ -29,7 +29,7 @@ export default function Nav({ toggleSidebar }: NavProps) {
                             NAMASTE + ICD-11 Integration
                         </span>
                     </span>
-                </a>
+                </Link>
                 <div
                     className="hidden w-full md:block md:w-auto"
                     id="navbar-default"
@@ -47,14 +47,6 @@ export default function Nav({ toggleSidebar }: NavProps) {
                         </li> */}
                         <li>
                             <Link
-                                href="/terminology"
-                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
-                            >
-                                Terminology
-                            </Link>
-                        </li>
-                        <li>
-                            <Link
                                 href="/bundles"
                                 className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
@@ -67,6 +59,14 @@ export default function Nav({ toggleSidebar }: NavProps) {
                                 className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
                             >
                                 Patient History
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                href="/statistics"
+                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
+                            >
+                                Statistics
                             </Link>
                         </li>
                         <li>
