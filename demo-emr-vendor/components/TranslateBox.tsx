@@ -5,11 +5,16 @@ import NamasteI from "./icons/NamasteI";
 import IconI from "./icons/IcdI";
 import TranslateIcon from "./icons/translateIcon";
 import { useTranslation } from "@/app/context/TranslationContext";
+import { useProblemList } from "@/app/context/ProblemListContext";
+import { usePatient } from "@/app/context/PatientContext";
 import CodeSearchDialog from "./CodeSearchDialog";
 import ValidationIcon from "./icons/ValidationIcon";
+import { toast, Toaster } from "sonner";
 
 export default function TranslateBox() {
     const { sourceCode, translatedCode, aiSuggestion, isAiRecommendation, loading, translate } = useTranslation();
+    const { addCondition } = useProblemList();
+    const { selectedPatient } = usePatient();
     const [dialogOpen, setDialogOpen] = useState(false);
     const [dialogSystem, setDialogSystem] = useState<
         | "https://example.org/fhir/CodeSystem/namaste"
@@ -22,11 +27,37 @@ export default function TranslateBox() {
     const namasteCode = isNamasteSource ? sourceCode : translatedCode;
     const icdCode = isNamasteSource ? translatedCode : sourceCode;
 
+    const handleAddToProblemList = async () => {
+        if (!selectedPatient) {
+            toast.error("Please select a patient first.");
+            return;
+        }
+
+        if (!namasteCode || !icdCode) {
+            toast.error("Both NAMASTE and ICD codes are required to add to problem list.");
+            return;
+        }
+
+        try {
+            // Add NAMASTE code
+            await addCondition(namasteCode);
+            
+            // Add ICD code
+            await addCondition(icdCode);
+            
+            toast.success("Both codes added to problem list successfully!");
+        } catch (error) {
+            console.error("Error adding codes to problem list:", error);
+            toast.error("Failed to add codes to problem list.");
+        }
+    };
+
     return (
         <div
             id="translate-box"
             className="border-2 rounded-lg w-full p-5 dark:bg-card dark:border-border"
         >
+            <Toaster richColors position="bottom-right" />
             <div className="flex flex-col md:flex-row justify-between ">
                 <h1 className="font-bold text-xl md:text-2xl dark:text-card-foreground">
                     Translate Mapping
@@ -102,9 +133,6 @@ export default function TranslateBox() {
                                 <span className="font-mono text-lg font-bold text-gray-800 dark:text-gray-200 dark:bg-gray-700 px-3 py-1 rounded border">{aiSuggestion.code}</span>
                             </div>
                             <div className="text-base font-medium leading-snug text-gray-800 dark:text-gray-200">{aiSuggestion.display}</div>
-                            {((aiSuggestion as any).description || aiSuggestion.definition) && (
-                                <div className="mt-1 text-xs text-gray-600 dark:text-gray-400">{(aiSuggestion as any).description || aiSuggestion.definition}</div>
-                            )}
                         </div>
                         <div className="mt-2 text-[11px] text-amber-800 dark:text-yellow-200">AI-suggested closest NAMASTE concept for review.</div>
                     </div>
@@ -134,17 +162,29 @@ export default function TranslateBox() {
             </div>
             {translatedCode && (
                 <div className="border-1 border-[#8aebaf] bg-[#effbf4] p-5 mt-5 rounded-md dark:bg-muted dark:border-border dark:text-muted-foreground">
-                    <h1 className="flex items-center gap-3">
-                        <ValidationIcon />
-                        <div className="">
-                            <h1 className="font-bold text-[#166534]">
-                                Validation Status
-                            </h1>
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <ValidationIcon />
+                            <div className="">
+                                <h1 className="font-bold text-[#166534]">
+                                    Validation Status
+                                </h1>
+                                <p className="text-xs md:text-sm">
+                                    Dual coding compliant with India EHR Standards 2016
+                                </p>
+                            </div>
                         </div>
-                        <p className="text-xs md:text-sm">
-                            Dual coding compliant with India EHR Standards 2016
-                        </p>
-                    </h1>
+                        <button
+                            onClick={handleAddToProblemList}
+                            disabled={!selectedPatient || !namasteCode || !icdCode}
+                            className="bg-green-600 hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2"
+                        >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                            Add to Problem List
+                        </button>
+                    </div>
                 </div>
             )}
             {/* legacy multi-suggestion block removed */}

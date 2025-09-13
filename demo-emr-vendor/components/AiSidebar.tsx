@@ -178,7 +178,7 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                                           
                                                                           {item.evidence && item.evidence.length > 0 && (
                                                                               <div className="text-xs text-gray-500 mb-2">
-                                                                                  <strong>Evidence:</strong> {item.evidence.map(e => e.content).join(', ')}
+                                                                                  <strong>Evidence:</strong> {item.evidence.map((e: any) => e.content).join(', ')}
                                                                               </div>
                                                                           )}
                                                                           
