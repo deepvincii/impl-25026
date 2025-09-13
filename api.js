@@ -122,6 +122,18 @@ app.get("/audit-log", (req, res) => {
 // statistics
 app.get("/api/stats/summary", getStatsSummary);
 
+// Test endpoint for debugging
+app.get("/api/test", async (req, res) => {
+    try {
+        const db = require("./database.js");
+        const result = await db.query("SELECT COUNT(*) as count FROM patients");
+        res.json({ success: true, count: result.rows[0].count });
+    } catch (error) {
+        console.error("Test error:", error);
+        res.status(500).json({ error: error.message });
+    }
+});
+
 
 app.listen(port, () => {
     console.log(`EMR Microservice listening on port ${port}`);

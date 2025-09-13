@@ -25,6 +25,7 @@ async function searchNAMASTE(filterTerm) {
                     .filter((c) => {
                         const searchTerm = filterTerm.toLowerCase();
                         return (
+                            (c.code && c.code.toLowerCase().includes(searchTerm)) ||
                             c.display.toLowerCase().includes(searchTerm) ||
                             (c.definition &&
                                 c.definition.toLowerCase().includes(searchTerm))
@@ -34,6 +35,7 @@ async function searchNAMASTE(filterTerm) {
                         system: NamasteCodeSystem.url,
                         code: c.code,
                         display: c.display,
+                        definition: c.definition || undefined,
                     }));
 
                 resolve(namasteResults);
