@@ -392,6 +392,16 @@ export default function BundleManagerPage() {
             }
         } catch (error) {
             console.error("Error fetching bundles:", error);
+            // Set empty stats when there's an error
+            setStats({
+                totalPatients: patients?.length || localPatients.length || 0,
+                totalBundles: 0,
+                successfulBundles: 0,
+                pendingBundles: 0,
+                errorBundles: 0,
+                totalResources: 0,
+                dualCodedResources: 0,
+            });
         } finally {
             setLoading(false);
         }

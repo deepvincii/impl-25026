@@ -195,28 +195,20 @@ const getBundles = async (req, res) => {
 
         const bundlesResult = await db.query(query, params);
 
-        // Calculate statistics
-        const statsResult = await db.query(`
-            SELECT 
-                COUNT(*) as totalBundles,
-                SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) as successfulBundles,
-                SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pendingBundles,
-                SUM(CASE WHEN status = 'error' THEN 1 ELSE 0 END) as errorBundles,
-                SUM(total_resources) as totalResources,
-                SUM(dual_coded_resources) as dualCodedResources
-             FROM fhir_bundles
-        `);
+        // Calculate statistics - use the actual data from bundlesResult instead of separate query
+        const bundles = bundlesResult.rows;
+        const stats = {
+            totalBundles: bundles.length,
+            successfulBundles: bundles.filter(b => b.status === 'success').length,
+            pendingBundles: bundles.filter(b => b.status === 'pending').length,
+            errorBundles: bundles.filter(b => b.status === 'error').length,
+            totalResources: bundles.reduce((sum, b) => sum + (b.total_resources || 0), 0),
+            dualCodedResources: bundles.reduce((sum, b) => sum + (b.dual_coded_resources || 0), 0),
+        };
 
         res.json({
             bundles: bundlesResult.rows,
-            stats: statsResult.rows[0] || {
-                totalBundles: 0,
-                successfulBundles: 0,
-                pendingBundles: 0,
-                errorBundles: 0,
-                totalResources: 0,
-                dualCodedResources: 0,
-            },
+            stats: stats,
         });
     } catch (error) {
         console.error("Error fetching bundles:", error);
