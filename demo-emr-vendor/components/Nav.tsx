@@ -78,6 +78,14 @@ export default function Nav({ toggleSidebar }: NavProps) {
                             </Link>
                         </li>
                         <li>
+                            <Link
+                                href="/change-tracker"
+                                className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-foreground md:dark:hover:text-primary dark:hover:bg-accent dark:hover:text-accent-foreground md:dark:hover:bg-transparent cursor-pointer"
+                            >
+                                Change Tracker
+                            </Link>
+                        </li>
+                        <li>
                             <FileUpload />
                         </li>
                         <li>
