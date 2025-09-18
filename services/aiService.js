@@ -1,4 +1,3 @@
-// Dynamic import for ES module
 let pipeline;
 const fs = require("fs");
 const { parse } = require("csv-parse/sync");
