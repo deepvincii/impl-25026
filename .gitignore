@@ -6,3 +6,4 @@ namaste-cli
 
 # audit log
 audit.log
+.env
