@@ -15,6 +15,7 @@ interface TranslationContextType {
   aiSuggestion: Code | null;
   isAiRecommendation: boolean;
   loading: boolean;
+  mappingType: string | null;
   translate: (code: Code) => void;
 }
 
@@ -25,6 +26,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const [translatedCode, setTranslatedCode] = useState<Code | null>(null);
   const [aiSuggestion, setAiSuggestion] = useState<Code | null>(null);
   const [isAiRecommendation, setIsAiRecommendation] = useState(false);
+  const [mappingType, setMappingType] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const translate = async (codeToTranslate: Code) => {
@@ -33,6 +35,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
     setTranslatedCode(null); // Clear previous translation
     setAiSuggestion(null);
     setIsAiRecommendation(false);
+    setMappingType(null);
 
     await new Promise(resolve => setTimeout(resolve, 1000));
 
@@ -61,8 +64,10 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
         const matchParameter = data.parameter.find((p: any) => p.name === 'match');
         const firstMatch = matchParameter?.part?.[0];
         const conceptPart = firstMatch?.part?.find((p: any) => p.name === 'concept');
+        const equivalencePart = firstMatch?.part?.find((p: any) => p.name === 'equivalence');
         if (conceptPart?.valueCoding) {
           setTranslatedCode(conceptPart.valueCoding);
+          setMappingType(equivalencePart?.valueCode || 'equivalent');
           hasOfficial = true;
         }
       }
@@ -87,6 +92,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
             (suggested as any).description = first.definition || first.description || first.snippet || undefined;
             setAiSuggestion(suggested as any);
             setIsAiRecommendation(true);
+            setMappingType('broader mapping');
           }
         } catch (e) {
           // swallow AI errors silently for UX
@@ -100,7 +106,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <TranslationContext.Provider value={{ sourceCode, translatedCode, aiSuggestion, isAiRecommendation, loading, translate }}>
+    <TranslationContext.Provider value={{ sourceCode, translatedCode, aiSuggestion, isAiRecommendation, loading, mappingType, translate }}>
       {children}
     </TranslationContext.Provider>
   );
