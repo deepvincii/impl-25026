@@ -22,7 +22,7 @@ async function translateConcept(req, res) {
                 const element = group.element.find(e => e.code === code);
                 if (element) {
                     matches = element.target.map(t => ({
-                        equivalence: t.equivalence,
+                        equivalence: t.equivalence || "equivalent",
                         concept: {
                             code: t.code,
                             display: t.display,
@@ -36,7 +36,7 @@ async function translateConcept(req, res) {
                     const target = element.target.find(t => t.code === code);
                     if (target) {
                         matches.push({
-                            equivalence: target.equivalence,
+                            equivalence: target.equivalence || "equivalent",
                             concept: {
                                 code: element.code,
                                 display: element.display,
