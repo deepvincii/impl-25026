@@ -16,6 +16,8 @@ import {
 import { Toaster, toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ChevronDown, ChevronRight } from "lucide-react";
 
 interface FileUploadDialogProps {
     open: boolean;
@@ -29,6 +31,7 @@ export default function FileUploadDialog({
     const [file, setFile] = useState<File | null>(null);
     const [uploadResponse, setUploadResponse] = useState<any>(null);
     const [showResults, setShowResults] = useState(false);
+    const [showSample, setShowSample] = useState(false);
 
     const onDrop = useCallback((acceptedFiles: File[]) => {
         if (acceptedFiles.length > 0) {
@@ -86,6 +89,40 @@ export default function FileUploadDialog({
                             file.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
+                    
+                    <div className="mb-3">
+                        <Collapsible open={showSample} onOpenChange={setShowSample}>
+                            <CollapsibleTrigger className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900">
+                                {showSample ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                View Sample CSV Structure
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="mt-2">
+                                <div className="bg-gray-50 border rounded-md p-3">
+                                    <p className="text-xs text-gray-600 mb-2">
+                                        Required structure with exact column headers:
+                                    </p>
+                                    <div className="bg-white border rounded p-2 font-mono text-xs overflow-x-auto max-h-32">
+                                        <div className="text-gray-500 mb-1 text-xs">Headers:</div>
+                                        <div className="text-blue-600 font-semibold text-xs break-all">
+                                            NamasteCode,DisplayName,System,Definition,MappedICD11Code,MappedICD11Display
+                                        </div>
+                                        <div className="text-gray-500 mt-2 mb-1 text-xs">Sample:</div>
+                                        <div className="space-y-1">
+                                            <div className="text-gray-700 text-xs break-all">
+                                                AAE-01-Amavata,Amavata,Ayurveda,"Chronic inflammatory disorder affecting joints",FA20,Rheumatoid arthritis
+                                            </div>
+                                            <div className="text-gray-700 text-xs break-all">
+                                                AAE-02-Sandhigatavata,Sandhigata vata,Ayurveda,"Degenerative joint disease with cartilage loss",FA00.Z,Osteoarthritis
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="mt-2 text-xs text-gray-500">
+                                        <strong>Note:</strong> 6 columns required. Use quotes for fields with commas.
+                                    </div>
+                                </div>
+                            </CollapsibleContent>
+                        </Collapsible>
+                    </div>
                     <div
                         {...getRootProps()}
                         className={`border-2 border-dashed rounded-md p-8 text-center cursor-pointer ${
