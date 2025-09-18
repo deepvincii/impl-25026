@@ -182,11 +182,12 @@ export default function AiSidebar({ open, setOpen }: AiSidebarProps) {
                                                                               </div>
                                                                           )}
                                                                           
-                                                                          {item.explanation && (
+                                                                          {item.definition && (
                                                                               <div className="text-xs text-gray-600 dark:text-gray-400">
-                                                                                  <strong>Why:</strong> {item.explanation}
+                                                                                  <strong>Definition:</strong> {item.definition}
                                                                               </div>
                                                                           )}
+                                                                          
                                                                       </div>
                                                                   )
                                                               )}
