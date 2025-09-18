@@ -28,7 +28,6 @@ import {
   TrendingDown,
   ArrowUpRight,
   ArrowDownRight,
-  Sparkles,
 } from "lucide-react";
 import Nav from "@/components/Nav";
 import AiSidebar from "@/components/AiSidebar";
@@ -661,48 +660,6 @@ export default function StatisticsPage() {
                   </Card>
                 </div>
               </div>
-
-              {/* Performance Summary Card */}
-              <Card className="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 dark:from-indigo-900/20 dark:via-purple-900/20 dark:to-pink-900/20 border-indigo-200 dark:border-indigo-700">
-                <CardHeader>
-                  <CardTitle className="text-3xl font-bold text-indigo-800 dark:text-indigo-200 flex items-center justify-center">
-                    <Sparkles className="h-8 w-8 mr-3" />
-                    System Performance Summary
-                    <Sparkles className="h-8 w-8 ml-3" />
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-8">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-indigo-800 dark:text-indigo-200 mb-2">
-                        {data.insights?.dataQuality?.dualCodingRate || 0}%
-                      </div>
-                      <p className="text-indigo-600 dark:text-indigo-400 font-medium">Dual Coding Success Rate</p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        {data.dualCoding?.dualCodedResources || 0} of {data.dualCoding?.totalResources || 0} resources
-                      </p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-purple-800 dark:text-purple-200 mb-2">
-                        {data.bundleEfficiency?.success_rate || 0}%
-                      </div>
-                      <p className="text-purple-600 dark:text-purple-400 font-medium">Bundle Processing Success</p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        {data.bundleEfficiency?.successful_bundles || 0} successful bundles
-                      </p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-pink-800 dark:text-pink-200 mb-2">
-                        {data.insights?.growthMetrics?.systemMaturity || 0}%
-                      </div>
-                      <p className="text-pink-600 dark:text-pink-400 font-medium">System Maturity Score</p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        Based on data quality and efficiency metrics
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
 
             </div>
           </main>
