@@ -12,7 +12,7 @@ import ValidationIcon from "./icons/ValidationIcon";
 import { toast, Toaster } from "sonner";
 
 export default function TranslateBox() {
-    const { sourceCode, translatedCode, aiSuggestion, isAiRecommendation, loading, translate } = useTranslation();
+    const { sourceCode, translatedCode, aiSuggestion, isAiRecommendation, loading, mappingType, translate } = useTranslation();
     const { addCondition } = useProblemList();
     const { selectedPatient } = usePatient();
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -26,6 +26,20 @@ export default function TranslateBox() {
 
     const namasteCode = isNamasteSource ? sourceCode : translatedCode;
     const icdCode = isNamasteSource ? translatedCode : sourceCode;
+
+    const getMappingTypeDisplay = (type: string | null) => {
+        if (!type) return null;
+        if (type === 'broader mapping') return 'Broader Mapping';
+        if (type === 'equivalent') return 'One-to-One';
+        return type.charAt(0).toUpperCase() + type.slice(1);
+    };
+
+    const getMappingTypeBadgeStyle = (type: string | null) => {
+        if (!type) return '';
+        if (type === 'broader mapping') return 'bg-orange-100 text-orange-800 border-orange-200';
+        if (type === 'equivalent') return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+    };
 
     const handleAddToProblemList = async () => {
         if (!selectedPatient) {
@@ -124,7 +138,14 @@ export default function TranslateBox() {
                 {!translatedCode && isAiRecommendation && aiSuggestion && (
                     <div className="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3 dark:border-yellow-800 dark:bg-yellow-900/20">
                         <div className="flex items-center justify-between">
-                            <div className="text-sm font-semibold text-amber-800 dark:text-yellow-200">AI Recommendation</div>
+                            <div className="flex items-center gap-2">
+                                <div className="text-sm font-semibold text-amber-800 dark:text-yellow-200">AI Recommendation</div>
+                                {mappingType && (
+                                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${getMappingTypeBadgeStyle(mappingType)}`}>
+                                        {getMappingTypeDisplay(mappingType)}
+                                    </span>
+                                )}
+                            </div>
                             <span className="text-[10px] text-amber-700 dark:text-yellow-300">No official mapping found</span>
                         </div>
                         <div className="mt-2">
@@ -166,9 +187,16 @@ export default function TranslateBox() {
                         <div className="flex items-center gap-3">
                             <ValidationIcon />
                             <div className="">
-                                <h1 className="font-bold text-[#166534]">
-                                    Validation Status
-                                </h1>
+                                <div className="flex items-center gap-2">
+                                    <h1 className="font-bold text-[#166534]">
+                                        Validation Status
+                                    </h1>
+                                    {mappingType && (
+                                        <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${getMappingTypeBadgeStyle(mappingType)}`}>
+                                            {getMappingTypeDisplay(mappingType)}
+                                        </span>
+                                    )}
+                                </div>
                                 <p className="text-xs md:text-sm">
                                     Dual coding compliant with India EHR Standards 2016
                                 </p>
