@@ -44,6 +44,7 @@ function generateNamasteToIcdMap(dataRows) {
                     code: row.MappedICD11Code,
                     display: row.MappedICD11Display,
                     relationship: "equivalent",
+                    equivalence: "equivalent",
                 },
             ],
         }));
