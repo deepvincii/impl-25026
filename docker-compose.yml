@@ -1,0 +1,40 @@
+# Main Docker Compose file - Full Stack Setup
+# This file references the docker directory for better organization
+
+version: '3.8'
+
+services:
+  namaste-app:
+    build: 
+      context: .
+      dockerfile: docker/Dockerfile.simple
+    ports:
+      - "3001:3001"  # Backend API
+      - "3000:3000"  # Frontend Next.js
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - NEXT_PORT=3000
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/namaste_db?sslmode=disable
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    volumes:
+      - ./logs:/usr/src/app/logs
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=namaste_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
