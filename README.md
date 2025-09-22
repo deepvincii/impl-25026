@@ -1,205 +1,236 @@
-# 🚀 [**Live Demo – Click Here**](https://impl-25026.vercel.app/)
+# NAMASTE EMR Microservice
 
----
+A comprehensive Electronic Medical Record (EMR) microservice with AI-powered medical coding and terminology translation capabilities.
 
-## Screenshots
-
-| Screenshot 1                                                                  | Screenshot 2                                                                  |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| ![Alt text for image 1](assets/Screenshot%20from%202025-09-08%2017-39-30.png) | ![Alt text for image 2](assets/Screenshot%20from%202025-09-08%2017-39-35.png) |
-| Screenshot 3                                                                  | Screenshot 4                                                                  |
-| ![Alt text for image 3](assets/Screenshot%20from%202025-09-08%2017-39-41.png) | ![Alt text for image 4](assets/Screenshot%20from%202025-09-08%2017-39-47.png) |
-
----
-
-## 🔗 Quick Links
-
--   🎥 [Live Demo](https://impl-25026.vercel.app/)
--   📄 [API Documentation](#api-documentation)
--   🎬 [Presentation](https://www.canva.com/design/DAGxzVkgiCU/gCqOwWH1OV-tRlm-_iWbNQ/view?utm_content=DAGxzVkgiCU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h06e2b66f62)
--   🎨 [Figma Design File](https://www.figma.com/design/NkpGITVFV4lRW93wzSWHNa/Untitled?node-id=0-1&t=oFLQLRql8wee3yCY-1)
-
----
-
-## 🖥️ Running the Project (Windows / Linux)
-
->     **Prerequisites**
->
->     -	Node.js **v22+**
->     -	npm **or** pnpm installed
-
----
-
-### 1. Start the Microservice (Port 3001)
-
-From the **root project folder**:
-
-```sh
-# Install dependencies
-npm install   # or pnpm install
-
-# Start microservice on port 3001
-npm run start   # or pnpm start
-```
-
----
-
-### 2. Start the Demo EMR Server
-
-Open a **new terminal** and navigate into the demo server folder:
-
-```sh
-cd demo-emr-vendor
-```
-
-Install dependencies:
-
-```sh
-npm install   # or pnpm install
-```
-
-Build and start the Demo EMR:
-
-```sh
-npm run build && npm run start   # or pnpm build && pnpm start
-```
-
----
-
-### 3. Access the Application
-
-Open your browser and visit:
+## Project Structure
 
 ```
-http://localhost:3000
+├── api.js                          # Main API server
+├── database.js                     # Database connection
+├── config/                         # Configuration files
+├── controllers/                     # API route handlers
+├── models/                         # Data models
+├── services/                       # Business logic services
+├── middleware/                     # Express middleware
+├── utils/                          # Utility functions
+├── data/                          # Static data files
+├── logs/                          # Application logs
+├── scripts/                       # Utility scripts
+│   ├── migration/                 # Database migration scripts
+│   └── seed/                      # Data seeding scripts
+├── docker/                        # Docker configuration files
+├── docs/                          # Documentation
+├── demo-emr-vendor/               # Frontend Next.js application
+├── load-testing/                  # Performance testing
+└── namaste-cli/                   # CLI tools
 ```
 
-(or the port that Next.js chooses for the Demo EMR).
+## Quick Start
 
----
+### Prerequisites
+- Docker and Docker Compose
+- Node.js 18+ (for local development)
+- pnpm (for frontend development)
 
-## 📄 API Documentation
+### Docker Setup (Recommended)
 
-### 1. Search Endpoint
+#### Full Stack (Backend + Frontend)
+```bash
+# Start all services
+docker-compose up -d
 
-#### Search NAMASTE Term
+# View logs
+docker-compose logs -f
 
-```sh
-curl http://localhost:3001/fhir/valueset/\$expansion?filter=Gal
+# Stop services
+docker-compose down
 ```
 
-#### Search ICD-11 Term
+#### API Only
+```bash
+# Start API only
+docker-compose -f docker-compose.api-only.yml up -d
 
-```sh
-curl http://localhost:3001/fhir/valueset/\$expansion?filter=diebetes
+# View logs
+docker-compose -f docker-compose.api-only.yml logs -f
+
+# Stop services
+docker-compose -f docker-compose.api-only.yml down
 ```
 
----
+### Local Development
 
-### 2. Translate Endpoint
+1. **Install dependencies:**
+   ```bash
+   pnpm install
+   cd demo-emr-vendor && pnpm install
+   ```
 
-#### NAMASTE → ICD-11
+2. **Set up environment:**
+   ```bash
+   cp env.example .env
+   # Edit .env with your database configuration
+   ```
 
-```sh
-curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
--H "Content-Type: application/json" \
--d '{
-  "source": "http://namaste-health.org/fhir/ValueSet/NAMASTE",
-  "target": "http://hl7.org/fhir/sid/icd-11",
-  "code": "AAE-01-Amavata"
-}'
+3. **Run database migration:**
+   ```bash
+   node scripts/migration/migrate.js
+   ```
+
+4. **Start backend:**
+   ```bash
+   node api.js
+   ```
+
+5. **Start frontend (in another terminal):**
+   ```bash
+   cd demo-emr-vendor
+   pnpm dev
+   ```
+
+## UI Preview
+
+| Dashboard | AI Coding & Search |
+|---|---|
+| ![Dashboard](assets/Screenshot%20from%202025-09-08%2017-39-30.png) | ![AI Coding & Search](assets/Screenshot%20from%202025-09-08%2017-39-35.png) |
+
+| Terminology & Translation | FHIR Bundles |
+|---|---|
+| ![Terminology & Translation](assets/Screenshot%20from%202025-09-08%2017-39-41.png) | ![FHIR Bundles](assets/Screenshot%20from%202025-09-08%2017-39-47.png) |
+
+| Audit & Statistics |
+|---|
+| ![Audit & Statistics](assets/Screenshot%20from%202025-09-08%2017-39-52.png) |
+
+## Documentation
+
+- [Quick Start Guide](docs/README.md) - Complete setup and usage instructions
+
+## Configuration
+
+### Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `NODE_ENV` | Environment mode | `development` |
+| `PORT` | Backend API port | `3001` |
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://postgres:password@localhost:5432/namaste_db` |
+
+### Database
+
+The application uses PostgreSQL as the primary database. Database migrations are automatically run on startup when using Docker.
+
+## Development
+
+### API Endpoints
+
+#### Core API
+- `GET /` - Root endpoint
+- `GET /api/status` - Health check
+- `GET /api/test` - Test endpoint with database count
+
+#### Patient Management
+- `GET /api/patients` - List all patients
+- `POST /api/patients` - Create new patient
+- `DELETE /api/patients/:id` - Delete patient by ID
+
+#### Problem Lists
+- `GET /api/patients/:patientId/problems` - Get problems for specific patient
+- `POST /api/patients/:patientId/problems` - Add problem to patient
+- `DELETE /api/problems/:problemId` - Delete problem by ID
+
+#### FHIR Operations
+- `GET /fhir/ValueSet/$expansion` - Expand value set
+- `POST /fhir/ConceptMap/$translate` - Translate concept
+- `POST /fhir/ai-search` - AI-powered medical code search
+- `POST /fhir/bundle` - Upload FHIR bundle (authenticated)
+
+#### Bundle Management
+- `GET /api/bundles` - List all bundles
+- `GET /api/bundles/:id` - Get bundle by ID
+- `GET /api/patients/:patientId/bundles` - Get bundles for specific patient
+- `POST /api/bundles/upload` - Upload FHIR bundle
+
+#### Consent Management
+- `POST /api/fhir/Consent` - Create consent
+- `GET /api/fhir/Consent/:id` - Get consent by ID
+
+#### File Operations
+- `POST /upload-csv` - Upload CSV file
+
+#### Statistics & Monitoring
+- `GET /api/stats/summary` - Get statistics summary
+- `GET /audit-log` - View audit log
+
+### Frontend
+
+The frontend is a Next.js application located in `demo-emr-vendor/`. It provides a modern web interface for the EMR system.
+
+## Testing
+
+### Load Testing
+```bash
+cd load-testing
+# Run load tests
+./test-local-api.sh
 ```
 
-#### ICD-11 → NAMASTE
+### API Testing
+```bash
+# Test API health
+curl http://localhost:3001/api/status
 
-```sh
-curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
--H "Content-Type: application/json" \
--d '{
-  "source": "http://hl7.org/fhir/sid/icd-11",
-  "target": "http://namaste-health.org/fhir/ValueSet/NAMASTE",
-  "code": "FA20"
-}'
+# Test frontend
+curl http://localhost:3000
 ```
 
-#### Translate a Non-Existent Code
+## Features
 
-```sh
-curl -X POST http://localhost:3001/fhir/ConceptMap/\$translate \
--H "Content-Type: application/json" \
--d '{
-  "source": "http://namaste-health.org/fhir/ValueSet/NAMASTE",
-  "target": "http://hl7.org/fhir/sid/icd-11",
-  "code": "NON-EXISTENT-CODE"
-}'
-```
+- **AI-Powered Medical Coding**: Intelligent search and mapping of medical codes
+- **Terminology Translation**: Multi-language medical terminology support
+- **Patient Management**: Complete patient record management
+- **Problem List Management**: Medical problem tracking and coding
+- **FHIR Integration**: Standards-compliant healthcare data exchange
+- **Audit Logging**: Comprehensive activity tracking
+- **Real-time Statistics**: Live system metrics and analytics
 
----
+## Security
 
-### 3. Bundle Ingestion Endpoint
+- Input validation and sanitization
+- SQL injection prevention
+- CORS configuration
+- Audit logging for compliance
+- Environment-based configuration
 
-#### Ingest a FHIR Bundle (with Bearer token)
+## Monitoring
 
-```sh
-curl -X POST http://localhost:3001/fhir/bundle \
--H "Content-Type: application/json" \
--H "Authorization: Bearer demo-oauth-token" \
--d '{
-  "resourceType": "Bundle",
-  "entry": []
-}'
-```
+- Health check endpoints
+- Comprehensive logging
+- Performance metrics
+- Error tracking
 
--   Requires `Authorization: Bearer demo-oauth-token`
--   Validates that the request body is a proper FHIR `Bundle`
--   Responds with `200` if valid, otherwise `400`
+## Contributing
 
----
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-### Other Endpoints
+## License
 
-#### AI Search Endpoint
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-`POST /fhir/ai-search`
+## Support
 
-#### File Upload Endpoint
+For support and questions:
+- Check the documentation in the `docs/` directory
+- Review the API endpoints and examples
+- Check the logs for error details
 
-`POST /upload-csv`
+## Updates
 
-#### Status Endpoint
-
-`GET /api/status`
-
-#### Patient Management Endpoints
-
-`POST /api/patients`
-`GET /api/patients`
-`DELETE /api/patients/:id`
-
-#### Problem List Endpoints
-
-`GET /api/patients/:patientId/problems`
-`POST /api/patients/:patientId/problems`
-`DELETE /api/problems/:problemId`
-
-#### Consent Management Endpoints
-
-`POST /api/fhir/Consent`
-`GET /api/fhir/Consent/:id`
-
-#### FHIR Bundle Management Endpoints
-
-`GET /api/bundles`
-`GET /api/bundles/:id`
-`GET /api/patients/:patientId/bundles`
-`POST /api/bundles/upload`
-
-#### Audit Log Endpoint
-
-`GET /audit-log`
-
----
-
-## 🎨 Design Reference
-
-[Figma File](https://www.figma.com/design/NkpGITVFV4lRW93wzSWHNa/Untitled?node-id=0-1&t=oFLQLRql8wee3yCY-1)
+- **v1.0.0**: Initial release with core EMR functionality
+- **v1.1.0**: Added AI-powered medical coding
+- **v1.2.0**: Enhanced frontend with modern UI
+- **v1.3.0**: Docker containerization and deployment improvements
