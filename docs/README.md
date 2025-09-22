@@ -91,6 +91,46 @@ pnpm run watch              # Watch mode
 | `PORT` | Backend API port | `3001` |
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql://postgres:password@postgres:5432/namaste_db?sslmode=disable` |
 
+## API Endpoints
+
+#### Core API
+- `GET /` - Root endpoint
+- `GET /api/status` - Health check
+- `GET /api/test` - Test endpoint with database count
+
+#### Patient Management
+- `GET /api/patients` - List all patients
+- `POST /api/patients` - Create new patient
+- `DELETE /api/patients/:id` - Delete patient by ID
+
+#### Problem Lists
+- `GET /api/patients/:patientId/problems` - Get problems for specific patient
+- `POST /api/patients/:patientId/problems` - Add problem to patient
+- `DELETE /api/problems/:problemId` - Delete problem by ID
+
+#### FHIR Operations
+- `GET /fhir/ValueSet/$expansion` - Expand value set
+- `POST /fhir/ConceptMap/$translate` - Translate concept
+- `POST /fhir/ai-search` - AI-powered medical code search
+- `POST /fhir/bundle` - Upload FHIR bundle (authenticated)
+
+#### Bundle Management
+- `GET /api/bundles` - List all bundles
+- `GET /api/bundles/:id` - Get bundle by ID
+- `GET /api/patients/:patientId/bundles` - Get bundles for specific patient
+- `POST /api/bundles/upload` - Upload FHIR bundle
+
+#### Consent Management
+- `POST /api/fhir/Consent` - Create consent
+- `GET /api/fhir/Consent/:id` - Get consent by ID
+
+#### File Operations
+- `POST /upload-csv` - Upload CSV file
+
+#### Statistics & Monitoring
+- `GET /api/stats/summary` - Get statistics summary
+- `GET /audit-log` - View audit log
+
 ## Testing
 
 ```bash
