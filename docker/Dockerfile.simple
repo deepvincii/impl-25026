@@ -1,0 +1,79 @@
+FROM node:18-slim
+
+# Install pnpm globally
+RUN npm install -g pnpm@9.15.4
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Copy package files
+COPY package*.json pnpm-lock.yaml ./
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Install frontend dependencies
+WORKDIR /usr/src/app/demo-emr-vendor
+COPY demo-emr-vendor/package*.json demo-emr-vendor/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# Install TypeScript globally
+RUN npm install -g typescript
+
+# Go back to root directory
+WORKDIR /usr/src/app
+
+# Copy source code
+COPY . .
+
+# Create logs directory
+RUN mkdir -p /usr/src/app/logs
+
+# Set environment variables
+ENV NODE_ENV=production
+ENV PORT=3001
+ENV NEXT_PORT=3000
+
+# Expose ports
+EXPOSE 3001 3000
+
+# Create startup script
+RUN echo '#!/bin/bash\n\
+set -e\n\
+\n\
+echo "🚀 Starting NAMASTE Application..."\n\
+\n\
+# Function to handle shutdown gracefully\n\
+cleanup() {\n\
+    echo "🛑 Shutting down services..."\n\
+    kill $BACKEND_PID $FRONTEND_PID 2>/dev/null || true\n\
+    wait $BACKEND_PID $FRONTEND_PID 2>/dev/null || true\n\
+    exit 0\n\
+}\n\
+\n\
+# Set up signal handlers\n\
+trap cleanup SIGTERM SIGINT\n\
+\n\
+# Start backend API\n\
+echo "📡 Starting backend API on port 3001..."\n\
+node scripts/migration/migrate.js && node api.js &\n\
+BACKEND_PID=$!\n\
+\n\
+# Wait for backend to be ready\n\
+echo "⏳ Waiting for backend to be ready..."\n\
+sleep 10\n\
+\n\
+# Start frontend Next.js app\n\
+echo "🎨 Starting frontend on port 3000..."\n\
+cd demo-emr-vendor && PORT=3000 pnpm build && PORT=3000 pnpm start &\n\
+FRONTEND_PID=$!\n\
+\n\
+echo "✅ Both services started successfully!"\n\
+echo "   Backend API: http://localhost:3001"\n\
+echo "   Frontend: http://localhost:3000"\n\
+\n\
+# Wait for both processes\n\
+wait $BACKEND_PID $FRONTEND_PID' > /usr/src/app/start.sh && chmod +x /usr/src/app/start.sh
+
+# Start both services
+CMD ["/usr/src/app/start.sh"]

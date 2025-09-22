@@ -1,0 +1,57 @@
+FROM node:18-slim
+
+# Install pnpm globally
+RUN npm install -g pnpm@9.15.4
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Copy package files
+COPY package*.json pnpm-lock.yaml ./
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Copy source code
+COPY . .
+
+# Create logs directory
+RUN mkdir -p /usr/src/app/logs
+
+# Set environment variables
+ENV NODE_ENV=production
+ENV PORT=3001
+
+# Expose port
+EXPOSE 3001
+
+# Create startup script for API only
+RUN echo '#!/bin/bash\n\
+set -e\n\
+\n\
+echo "🚀 Starting NAMASTE API..."\n\
+\n\
+# Function to handle shutdown gracefully\n\
+cleanup() {\n\
+    echo "🛑 Shutting down API..."\n\
+    kill $API_PID 2>/dev/null || true\n\
+    wait $API_PID 2>/dev/null || true\n\
+    exit 0\n\
+}\n\
+\n\
+# Set up signal handlers\n\
+trap cleanup SIGTERM SIGINT\n\
+\n\
+# Start backend API\n\
+echo "📡 Starting backend API on port 3001..."\n\
+node scripts/migration/migrate.js && node api.js &\n\
+API_PID=$!\n\
+\n\
+echo "✅ API started successfully!"\n\
+echo "   Backend API: http://localhost:3001"\n\
+\n\
+# Wait for the process\n\
+wait $API_PID' > /usr/src/app/start.sh && chmod +x /usr/src/app/start.sh
+
+# Start the API
+CMD ["/usr/src/app/start.sh"]
