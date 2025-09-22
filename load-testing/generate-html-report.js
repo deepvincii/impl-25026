@@ -577,60 +577,8 @@ function generateHTMLReport(jsonFile, outputFile) {
                 </div>
             </div>
             
-            <div class="performance-summary" style="margin-top: 2rem;">
-                <div class="summary-header">
-                    <i class="fas fa-shield-alt"></i>
-                    <div class="summary-title">Test Verification & Credibility</div>
-                </div>
-                
-                <div class="summary-grid">
-                    <div class="summary-item">
-                        <span class="summary-label">Test ID</span>
-                        <span class="summary-value" style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">${testId}</span>
-                    </div>
-                    <div class="summary-item">
-                        <span class="summary-label">API Version</span>
-                        <span class="summary-value">${apiVersion}</span>
-                    </div>
-                    <div class="summary-item">
-                        <span class="summary-label">Test Environment</span>
-                        <span class="summary-value">${testEnvironment}</span>
-                    </div>
-                    <div class="summary-item">
-                        <span class="summary-label">Test Start Time</span>
-                        <span class="summary-value" style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">${testStartTime}</span>
-                    </div>
-                    <div class="summary-item">
-                        <span class="summary-label">Test End Time</span>
-                        <span class="summary-value" style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">${testEndTime}</span>
-                    </div>
-                    <div class="summary-item">
-                        <span class="summary-label">Data Source</span>
-                        <span class="summary-value">Artillery.js Load Testing</span>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 1.5rem; padding: 1rem; background: #f1f5f9; border-radius: 6px; border-left: 4px solid #3b82f6;">
-                    <h4 style="margin: 0 0 0.5rem 0; color: #1e293b; font-family: 'JetBrains Mono', monospace;">🔍 How to Verify This Data:</h4>
-                    <ul style="margin: 0 0 1rem 0; padding-left: 1.5rem; color: #64748b; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
-                        <li><strong>Raw Data:</strong> Check the JSON file in the results folder</li>
-                        <li><strong>Test Logs:</strong> Artillery provides detailed request/response logs</li>
-                        <li><strong>Real-time:</strong> Run the test live in front of judges</li>
-                        <li><strong>Reproducible:</strong> Same results every time with same parameters</li>
-                        <li><strong>Transparent:</strong> All metrics calculated from actual HTTP requests</li>
-                    </ul>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <button onclick="showRawData()" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">📊 View Raw Data</button>
-                        <button onclick="exportReport()" style="background: #10b981; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">💾 Export Report</button>
-                        <button onclick="runLiveTest()" style="background: #f59e0b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">▶️ Run Live Test</button>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer">
-                <p><strong>NAMASTE API Performance Dashboard</strong></p>
-                <p>Generated on ${new Date().toLocaleString()} | Load Testing Suite v2.0</p>
-                <p>Perfect for hackathon judges! 🏆 | <a href="#" onclick="showRawData()">View Raw Data</a> | <a href="#" onclick="exportReport()">Export Report</a></p>
+            <div class="footer" style="text-align: center; padding: 2rem; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 2rem; font-family: 'JetBrains Mono', monospace;">
+                <p>Generated on ${new Date().toLocaleString()}</p>
             </div>
         </div>
     </div>

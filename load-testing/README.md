@@ -31,7 +31,7 @@ artillery run real-api-quick-test.yml --output real-api-test.json
 
 #### 3. Run Comprehensive Test (4 minutes)
 ```bash
-artillery run real-api-load-test.yml --output real-api-comprehensive.json
+    artillery run real-api-load-test.yml --output real-api-comprehensive.json
 ```
 
 #### 4. Generate Professional HTML Report

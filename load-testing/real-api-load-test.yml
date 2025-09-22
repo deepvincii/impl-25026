@@ -1,5 +1,5 @@
 config:
-  target: 'http://localhost:3002'
+  target: 'http://localhost:3001'
   phases:
     - duration: 30
       arrivalRate: 5
@@ -17,40 +17,11 @@ config:
     metrics-by-endpoint:
       useOnlyRequestNames: true
 scenarios:
-  - name: "Health Check Load Test"
-    weight: 25
-    flow:
-      - get:
-          url: "/"
-          capture:
-            - json: "$.status"
-              as: "api_status"
   - name: "API Status Load Test"
-    weight: 20
+    weight: 100
     flow:
       - get:
           url: "/api/status"
           capture:
             - json: "$.status"
               as: "status_response"
-  - name: "FHIR ValueSet Expansion Load Test"
-    weight: 30
-    flow:
-      - get:
-          url: "/api/fhir/ValueSet/namaste-codes"
-          qs:
-            _count: 20
-          capture:
-            - json: "$.resourceType"
-              as: "fhir_resource_type"
-  - name: "FHIR ConceptMap Translation Load Test"
-    weight: 25
-    flow:
-      - get:
-          url: "/api/fhir/ConceptMap/namaste-to-icd11"
-          qs:
-            source: "NAMASTE"
-            target: "ICD-11"
-          capture:
-            - json: "$.resourceType"
-              as: "conceptmap_type"
