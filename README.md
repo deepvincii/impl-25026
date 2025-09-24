@@ -32,6 +32,15 @@ A comprehensive Electronic Medical Record (EMR) microservice with AI-powered med
 - Node.js 18+ (for local development)
 - pnpm (for frontend development)
 
+### Setup
+
+1. Install postgres:15 instance on docker
+   ```bash
+   docker run --name my-postgres -e POSTGRES_PASSWORD=password -e POSTGRES_USER=postgres -e POSTGRES_DB=namaste_db -p 5432:5432 -d postgres
+   ```
+2. Run `pnpm migrate` to create a table and schema.
+3. Run `pnpm seed` to generate a row of 500 mock patient data.
+
 ### Docker Setup (Recommended)
 
 #### Full Stack (Backend + Frontend)
