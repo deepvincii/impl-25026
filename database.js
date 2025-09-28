@@ -3,12 +3,17 @@ require('dotenv').config();
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL || 'postgresql://localhost:5432/namaste_db',
-    ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+    ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('neon.tech') 
+        ? { rejectUnauthorized: false } 
+        : process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
     max: process.env.NODE_ENV === 'production' ? 10 : 20,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    connectionTimeoutMillis: 30000, // Increased from 2000 to 30000 (30 seconds)
     statement_timeout: 30000,
     query_timeout: 30000,
+    // Additional Neon-specific settings
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 0,
 });
 
 pool.on('connect', () => {
