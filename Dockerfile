@@ -46,8 +46,8 @@ COPY scripts ./scripts
 
 # Copy built frontend
 COPY --from=frontend-builder /app/demo-emr-vendor/.next/standalone ./
-COPY --from=frontend-builder /app/demo-emr-vendor/.next/static ./demo-emr-vendor/.next/static
-COPY --from=frontend-builder /app/demo-emr-vendor/public ./demo-emr-vendor/public
+COPY --from=frontend-builder /app/demo-emr-vendor/.next/static ./.next/static
+COPY --from=frontend-builder /app/demo-emr-vendor/public ./public
 
 # Create logs directory
 RUN mkdir -p logs
@@ -64,4 +64,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:3001/status || exit 1
 
 # Start both services
-CMD ["sh", "-c", "node api.js & node demo-emr-vendor/server.js"]
+CMD ["sh", "-c", "node api.js & node server.js"]
