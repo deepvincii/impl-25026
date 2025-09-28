@@ -1,6 +1,8 @@
 let pipeline;
 const fs = require("fs");
 const { parse } = require("csv-parse/sync");
+const { createReadStream } = require("fs");
+const { parse: parseStream } = require("csv-parse");
 
 function cosineSimilarity(v1, v2) {
     let dotProduct = 0;
@@ -28,6 +30,9 @@ class AISearchService {
     model = null;
     database = [];
     isReady = false;
+    batchSize = parseInt(process.env.AI_BATCH_SIZE) || 10; // Process embeddings in batches
+    modelName = process.env.AI_MODEL_NAME || "Xenova/all-MiniLM-L6-v2"; // Smaller model by default
+    isProcessing = false;
 
     static async getInstance() {
         if (this.instance === null) {
@@ -39,6 +44,7 @@ class AISearchService {
 
     async initialize() {
         this.isReady = false;
+        this.isProcessing = true;
         console.log("Initializing AI Service: Loading embedding model...");
 
         // Dynamic import for ES module
@@ -47,35 +53,90 @@ class AISearchService {
 
         this.model = await pipeline(
             "feature-extraction",
-            "Xenova/bge-large-en-v1.5",
+            this.modelName, // Configurable model
             { quantized: true }
         );
 
-        console.log("Model loaded. Processing and embedding NAMASTE data...");
-        const csvData = fs.readFileSync("./data/NAMASTE.csv", "utf8");
-        const records = parse(csvData, {
-            columns: true,
-            skip_empty_lines: true,
-            relax_column_count: true,
-        });
-
+        console.log("Model loaded. Processing and embedding NAMASTE data in batches...");
         this.database = [];
-        for (const record of records) {
+        
+        await this.processCsvInBatches("./data/NAMASTE.csv");
+        
+        console.log(
+            `AI Service ready. ${this.database.length} records embedded.`
+        );
+        this.isReady = true;
+        this.isProcessing = false;
+    }
+
+    async processCsvInBatches(filePath) {
+        return new Promise((resolve, reject) => {
+            const records = [];
+            let processedCount = 0;
+            
+            const stream = createReadStream(filePath)
+                .pipe(parseStream({
+                    columns: true,
+                    skip_empty_lines: true,
+                    relax_column_count: true,
+                }));
+
+            stream.on('data', (record) => {
+                records.push(record);
+                
+                // Process in batches
+                if (records.length >= this.batchSize) {
+                    stream.pause();
+                    this.processBatch(records.splice(0, this.batchSize))
+                        .then(() => {
+                            processedCount += this.batchSize;
+                            console.log(`Processed ${processedCount} records...`);
+                            stream.resume();
+                        })
+                        .catch(reject);
+                }
+            });
+
+            stream.on('end', async () => {
+                // Process remaining records
+                if (records.length > 0) {
+                    try {
+                        await this.processBatch(records);
+                        processedCount += records.length;
+                        console.log(`Processed final batch of ${records.length} records.`);
+                    } catch (error) {
+                        reject(error);
+                        return;
+                    }
+                }
+                resolve();
+            });
+
+            stream.on('error', reject);
+        });
+    }
+
+    async processBatch(records) {
+        const batchPromises = records.map(async (record) => {
             const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
             const embedding = await this.model(textToEmbed, {
                 pooling: "mean",
                 normalize: true,
             });
 
-            this.database.push({
+            return {
                 ...record,
-                embedding: Array.from(embedding.data), // yaha store vecs
-            });
+                embedding: Array.from(embedding.data),
+            };
+        });
+
+        const batchResults = await Promise.all(batchPromises);
+        this.database.push(...batchResults);
+        
+        // Force garbage collection if available
+        if (global.gc) {
+            global.gc();
         }
-        console.log(
-            `AI Service ready. ${this.database.length} records embedded.`
-        );
-        this.isReady = true;
     }
 
     async reinitialize() {
@@ -85,7 +146,12 @@ class AISearchService {
     }
 
     getStatus() {
-        return { isReady: this.isReady };
+        return { 
+            isReady: this.isReady, 
+            isProcessing: this.isProcessing,
+            totalRecords: this.database.length,
+            batchSize: this.batchSize
+        };
     }
 
     async search(query, topK = 2) {
@@ -151,18 +217,13 @@ class AISearchService {
             relax_column_count: true,
         });
 
-        for (const record of records) {
-            const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
-            const embedding = await this.model(textToEmbed, {
-                pooling: "mean",
-                normalize: true,
-            });
-
-            this.database.push({
-                ...record,
-                embedding: Array.from(embedding.data),
-            });
+        // Process new data in batches
+        for (let i = 0; i < records.length; i += this.batchSize) {
+            const batch = records.slice(i, i + this.batchSize);
+            await this.processBatch(batch);
+            console.log(`Updated batch ${Math.floor(i / this.batchSize) + 1}/${Math.ceil(records.length / this.batchSize)}`);
         }
+        
         console.log(
             `AI Service updated. ${records.length} new records embedded.`
         );

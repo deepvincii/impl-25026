@@ -99,21 +99,36 @@ function uploadCsv(req, res) {
                             relax_column_count: true,
                         });
 
-                        // Only process new records, not the entire dataset
-                        for (const record of newRecords) {
-                            const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
-                            const embedding = await aiService.model(
-                                textToEmbed,
-                                {
-                                    pooling: "mean",
-                                    normalize: true,
-                                }
-                            );
+                        // Process new records in batches to reduce memory usage
+                        const batchSize = aiService.batchSize;
+                        for (let i = 0; i < newRecords.length; i += batchSize) {
+                            const batch = newRecords.slice(i, i + batchSize);
+                            
+                            const batchPromises = batch.map(async (record) => {
+                                const textToEmbed = `System: ${record.System}, Name: ${record.DisplayName}, Definition: ${record.Definition}`;
+                                const embedding = await aiService.model(
+                                    textToEmbed,
+                                    {
+                                        pooling: "mean",
+                                        normalize: true,
+                                    }
+                                );
 
-                            aiService.database.push({
-                                ...record,
-                                embedding: Array.from(embedding.data),
+                                return {
+                                    ...record,
+                                    embedding: Array.from(embedding.data),
+                                };
                             });
+
+                            const batchResults = await Promise.all(batchPromises);
+                            aiService.database.push(...batchResults);
+                            
+                            console.log(`Processed batch ${Math.floor(i / batchSize) + 1}/${Math.ceil(newRecords.length / batchSize)} of new records`);
+                            
+                            // Force garbage collection if available
+                            if (global.gc) {
+                                global.gc();
+                            }
                         }
 
                         console.log(
