@@ -22,6 +22,7 @@ import {
     Eye,
 } from "lucide-react";
 import Link from "next/link";
+import AppLayout from "@/components/AppLayout";
 
 interface AuditEntry {
     timestamp: string;
@@ -306,7 +307,7 @@ export default function AuditLogsPage() {
     ].sort();
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-background">
+        <AppLayout>
             <div className="max-w-7xl mx-auto p-6">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
@@ -667,6 +668,6 @@ export default function AuditLogsPage() {
                     </CardContent>
                 </Card>
             </div>
-        </div>
+        </AppLayout>
     );
 }

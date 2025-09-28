@@ -29,8 +29,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
 } from "lucide-react";
-import Nav from "@/components/Nav";
-import AiSidebar from "@/components/AiSidebar";
+import AppLayout from "@/components/AppLayout";
 import {
   LineChart,
   Line,
@@ -171,104 +170,46 @@ export default function StatisticsPage() {
 
   if (loading) {
     return (
-      <div className="bg-[#F9FAFB] dark:bg-background min-h-screen">
-        {/* Fixed Nav */}
-        <div
-          className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
-            sidebarOpen ? "md:pr-[350px]" : ""
-          } w-full`}
-        >
-          <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-        </div>
-
-        {/* Main content area */}
-        <div className="flex pt-[64px]">
-          <div
-            className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${
-              sidebarOpen ? "md:mr-[350px]" : "mr-0"
-            }`}
-          >
-            <main className="flex-1 p-4 md:p-8 overflow-y-auto">
-              <div className="max-w-screen-xl mx-auto">
-                <div className="flex items-center justify-center min-h-[60vh]">
-                  <div className="text-center">
-                    <div className="relative">
-                      <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
-                      <div className="w-16 h-16 border-4 border-transparent border-t-purple-600 rounded-full animate-spin absolute top-0 left-1/2 transform -translate-x-1/2"></div>
-                    </div>
-                    <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300">Loading Statistics...</h2>
-                    <p className="text-gray-500 dark:text-gray-400 mt-2">Fetching medical data and analytics</p>
-                  </div>
+      <AppLayout>
+        <div className="p-4 md:p-8">
+          <div className="max-w-screen-xl mx-auto">
+            <div className="flex items-center justify-center min-h-[60vh]">
+              <div className="text-center">
+                <div className="relative">
+                  <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
+                  <div className="w-16 h-16 border-4 border-transparent border-t-purple-600 rounded-full animate-spin absolute top-0 left-1/2 transform -translate-x-1/2"></div>
                 </div>
+                <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300">Loading Statistics...</h2>
+                <p className="text-gray-500 dark:text-gray-400 mt-2">Fetching medical data and analytics</p>
               </div>
-            </main>
+            </div>
           </div>
-
-          {/* Fixed sidebar on the right */}
-          <AiSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
         </div>
-      </div>
+      </AppLayout>
     );
   }
 
   if (!data) {
     return (
-      <div className="bg-[#F9FAFB] dark:bg-background min-h-screen">
-        {/* Fixed Nav */}
-        <div
-          className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
-            sidebarOpen ? "md:pr-[350px]" : ""
-          } w-full`}
-        >
-          <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-        </div>
-
-        {/* Main content area */}
-        <div className="flex pt-[64px]">
-          <div
-            className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${
-              sidebarOpen ? "md:mr-[350px]" : "mr-0"
-            }`}
-          >
-            <main className="flex-1 p-4 md:p-8 overflow-y-auto">
-              <div className="max-w-screen-xl mx-auto">
-                <div className="flex items-center justify-center min-h-[60vh]">
-                  <div className="text-center">
-                    <Database className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                    <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300">No Data Available</h2>
-                  </div>
-                </div>
+      <AppLayout>
+        <div className="p-4 md:p-8">
+          <div className="max-w-screen-xl mx-auto">
+            <div className="flex items-center justify-center min-h-[60vh]">
+              <div className="text-center">
+                <Database className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300">No Data Available</h2>
               </div>
-            </main>
+            </div>
           </div>
-
-          {/* Fixed sidebar on the right */}
-          <AiSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
         </div>
-      </div>
+      </AppLayout>
     );
   }
 
   return (
-    <div className="bg-[#F9FAFB] dark:bg-background min-h-screen">
-      {/* Fixed Nav */}
-      <div
-        className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
-          sidebarOpen ? "md:pr-[350px]" : ""
-        } w-full`}
-      >
-        <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-      </div>
-
-      {/* Main content area */}
-      <div className="flex pt-[64px]">
-        <div
-          className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${
-            sidebarOpen ? "md:mr-[350px]" : "mr-0"
-          }`}
-        >
-          <main className="flex-1 p-4 md:p-8 overflow-y-auto">
-            <div className="max-w-screen-xl mx-auto space-y-8">
+    <AppLayout>
+      <div className="p-4 md:p-8">
+        <div className="max-w-screen-xl mx-auto space-y-8">
               {/* Header */}
               <div className="text-center mb-8">
                 <div className="flex items-center justify-center mb-4">
@@ -661,13 +602,8 @@ export default function StatisticsPage() {
                 </div>
               </div>
 
-            </div>
-          </main>
         </div>
-
-        {/* Fixed sidebar on the right */}
-        <AiSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
       </div>
-    </div>
+    </AppLayout>
   );
 }

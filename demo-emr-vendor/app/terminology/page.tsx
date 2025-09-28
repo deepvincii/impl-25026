@@ -21,6 +21,7 @@ import {
     Info,
 } from "lucide-react";
 import Link from "next/link";
+import AppLayout from "@/components/AppLayout";
 
 interface TerminologyStats {
     namasteCodes: number;
@@ -149,7 +150,8 @@ export default function TerminologyPage() {
     );
 
     return (
-        <div className="container mx-auto p-4 md:p-8">
+        <AppLayout>
+            <div className="container mx-auto p-4 md:p-8">
             <div className="flex items-center justify-between mb-6">
                 <Link
                     href="/"
@@ -570,6 +572,7 @@ export default function TerminologyPage() {
                     </Card>
                 </TabsContent>
             </Tabs>
-        </div>
+            </div>
+        </AppLayout>
     );
 }

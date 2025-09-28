@@ -32,8 +32,7 @@ import {
 import Link from "next/link";
 import { useProblemList } from "@/app/context/ProblemListContext";
 import { usePatient } from "@/app/context/PatientContext";
-import AiSidebar from "@/components/AiSidebar";
-import Nav from "@/components/Nav";
+import AppLayout from "@/components/AppLayout";
 // Using native select instead of custom component
 
 interface FHIRBundle {
@@ -734,25 +733,8 @@ export default function BundleManagerPage() {
     };
 
     return (
-        <div className="bg-[#F9FAFB] dark:bg-background">
-            {/* Fixed Nav */}
-            <div
-                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
-                    sidebarOpen ? "md:pr-[350px]" : ""
-                } w-full`}
-            >
-                <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-            </div>
-
-            {/* Main content area */}
-            <div className="flex pt-[64px]">
-                {/* Left side: below the fixed nav */}
-                <div
-                    className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${
-                        sidebarOpen ? "md:mr-[350px]" : "mr-0"
-                    }`}
-                >
-                    <div className="container mx-auto p-4 md:p-8 pt-20">
+        <AppLayout>
+            <div className="container mx-auto p-4 md:p-8">
                         <div className="flex items-center justify-between mb-6">
                             <Link
                                 href="/"
@@ -1459,83 +1441,8 @@ export default function BundleManagerPage() {
                                 </Card>
                             </TabsContent>
 
-                            {/* <TabsContent value="upload" className="space-y-4">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2">
-                                <Upload className="w-5 h-5" />
-                                Upload FHIR Bundle
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-4">
-                                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-                                    <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                                    <h3 className="text-lg font-semibold mb-2">
-                                        Upload FHIR Bundle
-                                    </h3>
-                                    <p className="text-gray-600 mb-4">
-                                        Upload a FHIR R4 compliant Bundle JSON
-                                        file with dual coding (NAMASTE + ICD-11)
-                                    </p>
-                                    <input
-                                        type="file"
-                                        accept=".json"
-                                        onChange={handleFileUpload}
-                                        disabled={uploading}
-                                        className="hidden"
-                                        id="bundle-upload"
-                                    />
-                                    <label htmlFor="bundle-upload">
-                                        <Button asChild disabled={uploading}>
-                                            <span>
-                                                {uploading ? (
-                                                    <>
-                                                        <Activity className="w-4 h-4 mr-2 animate-spin" />
-                                                        Uploading...
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <Plus className="w-4 h-4 mr-2" />
-                                                        Choose File
-                                                    </>
-                                                )}
-                                            </span>
-                                        </Button>
-                                    </label>
-                                </div>
-
-                                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                                    <h4 className="font-semibold text-blue-800 mb-2">
-                                        Bundle Requirements
-                                    </h4>
-                                    <ul className="text-sm text-blue-700 space-y-1">
-                                        <li>• Must be FHIR R4 compliant</li>
-                                        <li>
-                                            • Should include Patient, Condition,
-                                            and Encounter resources
-                                        </li>
-                                        <li>
-                                            • Conditions should have dual coding
-                                            (NAMASTE + ICD-11)
-                                        </li>
-                                        <li>
-                                            • Must include proper resource
-                                            references
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent> */}
                         </Tabs>
                     </div>
-                </div>
-
-                {/* Fixed sidebar on the right */}
-                <AiSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
-            </div>
-        </div>
+        </AppLayout>
     );
 }
