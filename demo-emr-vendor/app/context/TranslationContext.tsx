@@ -86,10 +86,10 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
             const suggested: Code = {
               system: 'https://example.org/fhir/CodeSystem/namaste',
               code: first.code || first.NamasteCode || first.id || 'NAMASTE-SUGGEST',
-              display: first.definition || first.text || first.title || '',
+              display: first.DisplayName || first.definition || first.text || first.title || '',
             };
             // attach optional description if provided by AI
-            (suggested as any).description = first.definition || first.description || first.snippet || undefined;
+            (suggested as any).description = first.Definition || first.definition || first.description || first.snippet || undefined;
             setAiSuggestion(suggested as any);
             setIsAiRecommendation(true);
             setMappingType('broader mapping');

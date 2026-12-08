@@ -1,0 +1,186 @@
+/* mono-metal-ui design system, pasted unchanged from the skill (references/globals.css), minus its @import "tailwindcss" which globals.css already does. */
+
+/*
+ * Design system taken value-for-value from https://inhouse-tau.vercel.app (Tailwind v4 build, Dec 2026):
+ * the theme tokens, the dark :root and light [data-theme=light] variable sets, and the component classes
+ * (track, knob, cta, tile, frame, btn-line, groove, key, glyph, switch, nav rail/pill) are copied from its
+ * stylesheet. Only the names of a few Reply Desk-specific additions at the bottom are ours.
+ */
+
+@theme {
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+
+  --color-shell: #050505;
+  --color-panel: #1b1b1b;
+  --color-well: #141414;
+  --color-line: #353535;
+  --color-ink: #fff;
+  --color-ink-2: #9a9a9a;
+  --color-ink-3: #858585;
+  --color-soft: #c9c9c9;
+  --color-dim: #959595;
+  --color-live: #b8f34a;
+  --color-error: #ff8a8a;
+  --color-tint: #fff;
+  --color-seam: #000000b3;
+
+  --ease-out-soft: cubic-bezier(.22, .8, .26, 1);
+  --ease-ui: cubic-bezier(.23, 1, .32, 1);
+
+  /* @wide: is the site's 65rem container breakpoint (the 3-column workbench switches on there). */
+  --container-wide: 65rem;
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+}
+
+@layer components {
+  .track { background: var(--track-fill); box-shadow: var(--track-shadow); }
+  .knob { background: var(--knob-fill) padding-box, var(--knob-rim) border-box; box-shadow: var(--knob-shadow); transition: filter .12s linear, transform 90ms var(--ease-out-soft); border: 1.5px solid #0000; }
+  button.knob:hover { filter: brightness(var(--knob-hover)); }
+  button.knob:active { filter: brightness(var(--knob-press)); transform: translateY(1px); }
+  .cta { color: var(--cta-ink); background: var(--cta-fill) padding-box, var(--cta-rim) border-box; box-shadow: var(--cta-shadow); }
+  button.cta:hover, a.cta:hover { filter: brightness(var(--cta-hover)); }
+  button.cta:active, a.cta:active { filter: brightness(var(--cta-press)); transform: translateY(1px); }
+  .tile { background: var(--tile-fill); box-shadow: var(--tile-shadow); }
+  .stage-grid { background-image: radial-gradient(var(--stage-dot) 1px, transparent 1.2px); background-size: 20px 20px; }
+  .frame { background: var(--frame-fill); box-shadow: var(--frame-shadow); }
+  .btn-line { background: var(--line-fill); box-shadow: inset 0 0 0 1px var(--line-edge); transition: background .12s linear, transform 90ms var(--ease-out-soft); }
+  .btn-line:hover { background: var(--line-fill-hover); }
+  .btn-line:active { transform: translateY(1px); }
+  .groove { background: linear-gradient(var(--groove-dark) 0 1px, var(--groove-lit) 1px 2px); height: 2px; }
+  .groove-v { background: linear-gradient(90deg, var(--groove-dark) 0 1px, var(--groove-lit) 1px 2px); width: 2px; }
+  .key { min-width: 18px; height: 18px; color: var(--color-ink-2); background: var(--key-fill); box-shadow: var(--key-shadow); border-radius: 5px; justify-content: center; align-items: center; padding: 0 4px; font-size: 12px; font-weight: 500; line-height: 1; display: inline-flex; }
+  .glyph svg { stroke: url(#metal-dim); }
+  .glyph-on svg { stroke: url(#metal); }
+  .stage { background: var(--stage); }
+  .live-dot { background: var(--color-live); box-shadow: var(--live-glow); }
+
+  .switch { background: var(--track-fill); width: 32px; height: 18px; box-shadow: var(--track-shadow); border-radius: 99px; flex: none; position: relative; transition: background-color .2s var(--ease-out-soft); }
+  .switch:after { content: ""; background: var(--knob-fill) padding-box, var(--knob-rim) border-box; width: 12px; height: 12px; box-shadow: 0 0 0 1px var(--groove-dark), 0 1px 2px #0000004d; transition: transform .2s var(--ease-out-soft), scale .1s var(--ease-out-soft); border: 1px solid #0000; border-radius: 50%; position: absolute; top: 3px; left: 3px; }
+  [aria-checked=true] > .switch { background: var(--range-fill); }
+  [aria-checked=true] > .switch:after { transform: translate(14px); }
+  @media (hover: hover) {
+    [role=switch]:hover > .switch { box-shadow: var(--track-shadow), 0 0 0 4px color-mix(in srgb, var(--color-ink) 9%, transparent); }
+  }
+  [role=switch]:active > .switch { box-shadow: var(--track-shadow), 0 0 0 4px color-mix(in srgb, var(--color-ink) 16%, transparent); }
+  [role=switch]:active > .switch:after { scale: .82; }
+
+  .quiet-dim { transition: opacity .18s linear; }
+  .dim-group:has(.dim-item:hover) .dim-item:not(:hover) { opacity: .42; }
+}
+
+:root {
+  color-scheme: dark;
+  --selection: #ffffff38; --focus: #fff; --scrim: #0009;
+  --track-fill: linear-gradient(#0c0c0c, #1a1a1a);
+  --track-shadow: inset 0 2px 3px #000000bf, 0 1px 0 #2c2c2c, 0 8px 16px -2px #ffffff0a;
+  --knob-fill: linear-gradient(#383838, #232323);
+  --knob-rim: linear-gradient(#a6a6a6, #5a5a5a 22%, #2c2c2c 58%, #323232);
+  --knob-shadow: 0 0 0 2px #0d0d0d, 0 3px 7px #0000008c;
+  --cta-fill: var(--knob-fill); --cta-rim: var(--knob-rim); --cta-shadow: var(--knob-shadow); --cta-ink: #fff;
+  --knob-hover: 1.12; --knob-press: .96; --cta-hover: 1.12; --cta-press: .96;
+  --tile-fill: linear-gradient(#2e2e2e, #222);
+  --tile-shadow: inset 0 0 0 1px #ffffff0d, inset 0 1px 0 #ffffff1f, 0 2px 4px #0006;
+  --frame-fill: #171717; --frame-shadow: inset 0 0 0 1px var(--color-line), 0 1px 0 #ffffff05;
+  --line-fill: #1f1f1f; --line-fill-hover: #262626; --line-edge: #3a3a3a;
+  --groove-dark: #000c; --groove-lit: #ffffff0f;
+  --key-fill: linear-gradient(#2f2f2f, #232323);
+  --key-shadow: inset 0 1px 0 #ffffff21, 0 0 0 1px #000000bf, 0 1px 1px #00000080;
+  --metal-a: #fff; --metal-b: #a8a8a8; --metal-dim-a: #b8b8b8; --metal-dim-b: #6a6a6a;
+  --range-fill: #8f8f8f;
+  --range-track: linear-gradient(#0c0c0c, #1a1a1a);
+  --range-track-shadow: inset 0 1px 2px #000000bf, 0 1px 0 #2c2c2c;
+  --pop-fill: #1e1e1e; --pop-shadow: inset 0 0 0 1px #ffffff14, inset 0 1px 0 #ffffff14, 0 30px 70px #000000b3;
+  --panel-rim: inset 0 1px 0 #ffffff17, inset 0 0 0 1px #ffffff09;
+  --count-on: #0000004d;
+  --live-glow: 0 0 6px #b8f34a99;
+  --stage-dot: #fff1;
+  --mark-faint: #ffffff24; --mark-strong: #9a9a9a;
+  --stage: radial-gradient(ellipse 62% 340px at 50% 0, #ffffff0b, transparent);
+  --file-tile: linear-gradient(#b4b4b4, #8c8c8c); --file-tile-ink: #1b1b1b;
+  --file-tile-shadow: inset 0 1px 0 #ffffff8c, inset 0 -1px 0 #0000002e, 0 5px 10px #0000008c, 0 1px 2px #00000080;
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+  --color-shell: #e8e8e8; --color-panel: #fcfcfc; --color-well: #f1f1f1; --color-line: #e0e0e0;
+  --color-ink: #141414; --color-ink-2: #4f4f4f; --color-ink-3: #606060; --color-soft: #3a3a3a; --color-dim: #606060;
+  --color-live: #5f9e00; --color-error: #c4262e; --color-tint: #000; --color-seam: #0000001a;
+  --selection: #00000024; --focus: #141414; --scrim: #28282847;
+  --track-fill: linear-gradient(#dedede, #eee);
+  --track-shadow: inset 0 1px 2px #0003, inset 0 0 0 1px #0000000d, 0 1px 0 #fff;
+  --knob-fill: linear-gradient(#fff, #f3f3f3);
+  --knob-rim: linear-gradient(#fff, #fbfbfb 30%, #e4e4e4 70%, #d4d4d4);
+  --knob-shadow: 0 0 0 1px #0003, 0 1px 1px #00000024, 0 3px 7px #00000024;
+  --cta-fill: linear-gradient(#3b3b3b, #1d1d1d);
+  --cta-rim: linear-gradient(#8e8e8e, #4d4d4d 22%, #232323 58%, #1a1a1a);
+  --cta-shadow: 0 0 0 1px #0009, 0 1px 2px #0000004d, 0 5px 12px #00000038;
+  --cta-ink: #fff;
+  --knob-hover: .975; --knob-press: .94; --cta-hover: 1.35; --cta-press: .9;
+  --tile-fill: linear-gradient(#fff, #f2f2f2);
+  --tile-shadow: inset 0 0 0 1px #00000012, inset 0 1px 0 #fff, 0 1px 2px #0000001a;
+  --frame-fill: #f5f5f5; --frame-shadow: inset 0 0 0 1px var(--color-line), 0 1px 0 #fff;
+  --line-fill: #fff; --line-fill-hover: #f3f3f3; --line-edge: #d2d2d2;
+  --groove-dark: #0000001c; --groove-lit: #fffffff2;
+  --key-fill: linear-gradient(#fff, #efefef);
+  --key-shadow: inset 0 1px 0 #fff, 0 0 0 1px #00000024, 0 1px 1px #00000024;
+  --metal-a: #4a4a4a; --metal-b: #0d0d0d; --metal-dim-a: #8a8a8a; --metal-dim-b: #4f4f4f;
+  --range-fill: #5a5a5a;
+  --range-track: linear-gradient(#dedede, #eee);
+  --range-track-shadow: inset 0 1px 2px #00000038, 0 1px 0 #fff;
+  --pop-fill: #fbfbfb; --pop-shadow: inset 0 0 0 1px #00000012, inset 0 1px 0 #fff, 0 30px 70px #00000038, 0 4px 12px #00000014;
+  --panel-rim: inset 0 1px 0 #fff, inset 0 0 0 1px #00000012;
+  --count-on: #00000012;
+  --live-glow: 0 0 0 2px #5f9e0029;
+  --stage-dot: #0000001c;
+  --mark-faint: #00000021; --mark-strong: #6a6a6a;
+  --stage: radial-gradient(ellipse 62% 340px at 50% 0, #ffffffe6, transparent), #e9e9e9;
+  --file-tile: linear-gradient(#3b3b3b, #1f1f1f); --file-tile-ink: #fff;
+  --file-tile-shadow: inset 0 1px 0 #ffffff47, 0 0 0 1px #00000080, 0 5px 10px #0000003d, 0 1px 2px #0000004d;
+}
+
+html { background: var(--color-shell); font-synthesis-weight: none; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--selection); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (max-height: 879px) {
+  .sidebar-fit { --row: 30px; --row-gap: 2px; }
+  .sidebar-fit .groove { margin-block: 8px; }
+}
+@media (max-height: 759px) {
+  .sidebar-fit { --row: 28px; --row-gap: 1px; }
+  .sidebar-fit .groove { margin-block: 6px; }
+}
+
+/* Sidebar: the active row's tile glides between rows (CSS anchor positioning); without support the row itself gets the tile. */
+@property --rail-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .nav-rail { mask-image: linear-gradient(to bottom, #000 calc(100% - var(--rail-fade)), transparent); animation: linear both rail-fade; animation-timeline: scroll(self); }
+}
+@keyframes rail-fade { 0%, 88% { --rail-fade: 32px; } to { --rail-fade: 0px; } }
+.nav-rail { anchor-scope: --nav-on; position: relative; }
+.nav-rail [data-anchor] { anchor-name: --nav-on; }
+.nav-rail a:focus-visible { outline-offset: -2px; }
+.nav-pill { position-anchor: --nav-on; top: anchor(top); left: anchor(left); width: anchor-size(width); height: anchor-size(height); opacity: 0; pointer-events: none; transition: top .24s var(--ease-ui), height .24s var(--ease-ui), opacity .12s linear; position: absolute; }
+.nav-rail:has([aria-current=page]) .nav-pill { opacity: 1; }
+@supports not (anchor-name: --a) {
+  .nav-pill { display: none; }
+  .nav-rail [aria-current=page] { background: var(--tile-fill); box-shadow: var(--tile-shadow); }
+}
+
+.tool-arrive { animation: page-settle .22s var(--ease-ui) both; }
+@keyframes page-settle { 0% { opacity: 0; transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, :before, :after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Charts: same tokens, so they follow the theme. Series are white/grey "metal" like the active glyphs. */
+.viz { --bar: url(#bar-metal); --bar-dim: var(--mark-faint); --grid: var(--groove-dark); --grid-lit: var(--groove-lit); --axis: var(--color-ink-3); }
+:root[data-theme=light] .viz { --grid: #0000000f; }

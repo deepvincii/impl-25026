@@ -2,6 +2,7 @@
 
 @plugin "tailwindcss-animate";
 @import "tw-animate-css";
+@import "./metal.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -146,68 +147,37 @@
 }
 
 .dark {
-
-    --background: oklch(0.145 0 0);
-
-    --foreground: oklch(0.985 0 0);
-
-    --card: oklch(0.205 0 0);
-
-    --card-foreground: oklch(0.985 0 0);
-
-    --popover: oklch(0.205 0 0);
-
-    --popover-foreground: oklch(0.985 0 0);
-
-    --primary: oklch(0.922 0 0);
-
-    --primary-foreground: oklch(0.205 0 0);
-
-    --secondary: oklch(0.269 0 0);
-
-    --secondary-foreground: oklch(0.985 0 0);
-
-    --muted: oklch(0.269 0 0);
-
-    --muted-foreground: oklch(0.708 0 0);
-
-    --accent: oklch(0.269 0 0);
-
-    --accent-foreground: oklch(0.985 0 0);
-
-    --destructive: oklch(0.704 0.191 22.216);
-
-    --border: oklch(1 0 0 / 10%);
-
-    --input: oklch(1 0 0 / 15%);
-
-    --ring: oklch(0.556 0 0);
-
-    --chart-1: oklch(0.488 0.243 264.376);
-
-    --chart-2: oklch(0.696 0.17 162.48);
-
-    --chart-3: oklch(0.769 0.188 70.08);
-
-    --chart-4: oklch(0.627 0.265 303.9);
-
-    --chart-5: oklch(0.645 0.246 16.439);
-
-    --sidebar: oklch(0.205 0 0);
-
-    --sidebar-foreground: oklch(0.985 0 0);
-
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-
-    --sidebar-accent: oklch(0.269 0 0);
-
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-
-    --sidebar-border: oklch(1 0 0 / 10%);
-
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #0b0b0c;
+    --foreground: #ededef;
+    --card: #131315;
+    --card-foreground: #ededef;
+    --popover: #131315;
+    --popover-foreground: #ededef;
+    --primary: #ededef;
+    --primary-foreground: #0b0b0c;
+    --secondary: #1a1a1d;
+    --secondary-foreground: #ededef;
+    --muted: #1a1a1d;
+    --muted-foreground: #a0a0a8;
+    --accent: #1a1a1d;
+    --accent-foreground: #ededef;
+    --destructive: #e5645a;
+    --border: #232327;
+    --input: #232327;
+    --ring: #34343a;
+    --chart-1: #c3cedf;
+    --chart-2: #e8dfc9;
+    --chart-3: #57c785;
+    --chart-4: #e0a63c;
+    --chart-5: #a0a0a8;
+    --sidebar: #131315;
+    --sidebar-foreground: #ededef;
+    --sidebar-primary: #ededef;
+    --sidebar-primary-foreground: #0b0b0c;
+    --sidebar-accent: #1a1a1d;
+    --sidebar-accent-foreground: #ededef;
+    --sidebar-border: #232327;
+    --sidebar-ring: #34343a;
 }
 
 @layer base {
@@ -217,5 +187,65 @@
 
     body {
         @apply bg-background text-foreground;
+        font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background: #34343a;
+    }
+}
+
+/* ───────────── Setu bench tokens (legacy) ─────────────
+   Still used by the secondary pages' shell and the AI banner (ok).
+   The home page uses the mono-metal tokens from metal.css. */
+@theme {
+    --color-surface: #131315;
+    --color-raised: #1a1a1d;
+    --color-line-strong: #34343a;
+    --color-fg: #ededef;
+    --color-fg-2: #a0a0a8;
+    --color-fg-3: #62626b;
+    --color-namaste: #e8dfc9;
+    --color-icd: #c3cedf;
+    --color-ok: #57c785;
+    --color-warn: #e0a63c;
+    --color-bad: #e5645a;
+
+    --font-code: var(--font-jetbrains), ui-monospace, monospace;
+
+    --ease-out-snap: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility code {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: "zero" 1;
+}
+
+@utility caps {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Glyph colours (mapping states). Darker in white mode so green/amber hold contrast on white.
+   The AI banner keeps --color-ok directly and is unaffected. */
+:root {
+    --tone-ok: var(--color-ok);
+    --tone-warn: var(--color-warn);
+}
+:root[data-theme="light"] {
+    --tone-ok: color-mix(in oklab, var(--color-ok) 68%, black);
+    --tone-warn: color-mix(in oklab, var(--color-warn) 70%, black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

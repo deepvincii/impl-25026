@@ -1,52 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Nav from "./Nav";
-import AiSidebar from "./AiSidebar";
+import { useState } from "react";
+import { Menu } from "lucide-react";
+import Rail, { Mark, NavSheet } from "./Rail";
 
-interface AppLayoutProps {
-    children: React.ReactNode;
-}
-
-export default function AppLayout({ children }: AppLayoutProps) {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
-
-    useEffect(() => {
-        const checkScreenSize = () => {
-            setSidebarOpen(window.innerWidth >= 768);
-        };
-        checkScreenSize();
-        window.addEventListener("resize", checkScreenSize);
-        return () => window.removeEventListener("resize", checkScreenSize);
-    }, []);
-
+/** Shell for the secondary pages: the same rail as the home bench. */
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+    const [nav, setNav] = useState(false);
     return (
-        <div className="bg-[#F9FAFB] dark:bg-background min-h-screen">
-            {/* Fixed Nav */}
-            <div
-                className={`fixed top-0 left-0 z-10 bg-white border-b transition-all duration-300 ease-in-out dark:bg-card dark:border-border ${
-                    sidebarOpen ? "md:pr-[350px]" : ""
-                } w-full`}
-            >
-                <Nav toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+        <div className="min-h-screen bg-[#0b0b0c] text-fg">
+            <Rail />
+            <div className="sticky top-0 z-30 flex h-12 items-center gap-3 border-b border-line bg-[#0b0b0c] px-4 md:hidden">
+                <button onClick={() => setNav(true)} className="text-fg-2" aria-label="Open menu">
+                    <Menu className="size-4" />
+                </button>
+                <Mark className="text-fg" />
             </div>
-
-            {/* Main content area */}
-            <div className="flex pt-16">
-                {/* Left side: below the fixed nav */}
-                <div
-                    className={`flex-1 flex flex-col max-auto transition-all duration-300 ease-in-out ${
-                        sidebarOpen ? "md:mr-[350px]" : "mr-0"
-                    }`}
-                >
-                    <main className="flex-1 overflow-y-auto">
-                        {children}
-                    </main>
-                </div>
-
-                {/* Fixed sidebar on the right */}
-                <AiSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
-            </div>
+            <NavSheet open={nav} onClose={() => setNav(false)} />
+            <main className="md:pl-12">{children}</main>
         </div>
     );
 }

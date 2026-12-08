@@ -98,9 +98,9 @@ export default function CodeSearchDialog({
             />
             
             {/* Dialog */}
-            <div className="relative bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col border border-gray-200 dark:border-gray-700">
+            <div className="relative bg-white dark:bg-[#0e0e11] rounded-xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col border border-gray-200 dark:border-white/10">
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-white/10">
                     <div className="flex items-center space-x-3">
                         <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
                             <svg className="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@ export default function CodeSearchDialog({
                 </div>
 
                 {/* Search Input */}
-                <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+                <div className="p-6 border-b border-gray-200 dark:border-white/10">
                     <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function CodeSearchDialog({
                             placeholder="Search for medical codes..."
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-white/10 rounded-lg bg-white dark:bg-white/[0.03] text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-transparent transition-all duration-200"
                             autoFocus
                         />
                     </div>
@@ -176,7 +176,7 @@ export default function CodeSearchDialog({
                     
                     {!loading && !uniqueResults && query && (
                         <div className="flex flex-col items-center justify-center p-8 text-center">
-                            <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mb-4">
+                            <div className="w-16 h-16 bg-gray-100 dark:bg-white/[0.03] rounded-full flex items-center justify-center mb-4">
                                 <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.57" />
                                 </svg>
@@ -206,7 +206,7 @@ export default function CodeSearchDialog({
                                     onSelect(item);
                                     onOpenChange(false);
                                 }}
-                                        className="w-full text-left p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-300 dark:hover:border-blue-700 text-gray-900 dark:text-white transition-all duration-200 group"
+                                        className="w-full text-left p-4 rounded-lg border border-gray-200 dark:border-white/10 hover:bg-blue-50 dark:hover:bg-white/[0.05] hover:border-blue-300 dark:hover:border-white/20 text-gray-900 dark:text-white transition-all duration-200 group"
                             >
                                         <div className="flex items-start justify-between">
                                             <div className="flex-1 min-w-0">
@@ -214,7 +214,7 @@ export default function CodeSearchDialog({
                                 {item.display}
                                                 </div>
                                                 <div className="mt-1 flex items-center space-x-2">
-                                                    <code className="text-sm font-mono bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-gray-600 dark:text-gray-400">
+                                                    <code className="text-sm font-mono bg-gray-100 dark:bg-white/[0.03] px-2 py-1 rounded text-gray-600 dark:text-gray-400">
                                                         {item.code}
                                                     </code>
                                                     <Badge variant="outline" className="text-xs">
@@ -236,7 +236,7 @@ export default function CodeSearchDialog({
                 </div>
 
                 {/* Footer */}
-                <div className="p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 rounded-b-xl">
+                <div className="p-4 border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03]/50 rounded-b-xl">
                     <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                         <div className="flex items-center space-x-4">
                             <span>Press <kbd className="px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded text-xs">Esc</kbd> to close</span>
